@@ -108,6 +108,7 @@ body[data-mode=claude] .m-web,body[data-mode=web] .m-claude{display:none}
 @media(min-width:981px){.viewer{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
 @media(max-width:980px){.rv{grid-template-columns:minmax(0,1fr)}.viewer{max-height:60vh;overflow:auto}}
 mark{background:var(--mark);color:inherit;outline:2px solid var(--red)}
+mark.near{outline-style:dashed}
 .ov{background:var(--soft);padding:14px 18px;margin-top:16px}
 .ov ul{margin:4px 0;padding-inline-start:20px}
 .cr{display:grid;grid-template-columns:100px minmax(0,1fr);gap:4px 18px;padding:20px 0;border-bottom:1.5px solid var(--ink)}
@@ -992,10 +993,11 @@ const LIB={pdf:[CDN+'pdf.js/3.11.174/pdf.min.js',CDN+'pdf.js/3.11.174/pdf.worker
 const loaded={};
 const script=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error(src));document.head.append(s)});
 function need(k){return loaded[k]??=(async()=>{for(const u of LIB[k])await script(u);if(k==='pdf')pdfjsLib.GlobalWorkerOptions.workerSrc=LIB.pdf[1]})().catch(e=>{delete loaded[k];throw e})}
+function pdfText(items){let s='',prev=null;for(const it of items){if(prev&&!prev.hasEOL&&it.str&&!/\s$/.test(s)&&!/^\s/.test(it.str)){const t=it.transform,p=prev.transform,size=Math.hypot(p[2],p[3])||prev.height||10;if(Math.abs(t[5]-p[5])>size*0.5)s+=' ';else if(Math.min(Math.abs(t[4]-(p[4]+prev.width)),Math.abs(p[4]-(t[4]+it.width)))>size*0.2)s+=' '}s+=it.str+(it.hasEOL?'\n':'');if(it.str||it.hasEOL)prev=it}return s}
 const extOf=n=>(String(n).split('.').pop()||'').toLowerCase();
 const IMG_EXT=['jpg','jpeg','png','webp','gif'],TXT_EXT=['txt','md','csv'];
 async function pdfDoc(buf){await need('pdf');return pdfjsLib.getDocument({data:new Uint8Array(buf),isEvalSupported:false}).promise}
-async function pdfPages(doc){const out=[];for(let i=1;i<=doc.numPages;i++){const p=await doc.getPage(i);const tc=await p.getTextContent();out.push(tc.items.map(it=>it.str+(it.hasEOL?'\n':'')).join('').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim())}return out}
+async function pdfPages(doc){const out=[];for(let i=1;i<=doc.numPages;i++){const p=await doc.getPage(i);const tc=await p.getTextContent();out.push(pdfText(tc.items).replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim())}return out}
 async function pageImage(doc,n){const p=await doc.getPage(n);const v1=p.getViewport({scale:1});const v=p.getViewport({scale:Math.min(2.5,Math.sqrt(1200000/(v1.width*v1.height)))});const c=document.createElement('canvas');c.width=Math.ceil(v.width);c.height=Math.ceil(v.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await p.render({canvasContext:x,viewport:v}).promise;return new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
 async function docxText(buf){await need('docx');return(await mammoth.extractRawText({arrayBuffer:buf})).value}
 async function pptxPages(buf){await need('zip');const z=await JSZip.loadAsync(buf);const A='http://schemas.openxmlformats.org/drawingml/2006/main';const names=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>+a.match(/\d+/)[0]-+b.match(/\d+/)[0]);const out=[];for(const n of names){const x=new DOMParser().parseFromString(await z.file(n).async('string'),'application/xml');out.push([...x.getElementsByTagNameNS(A,'p')].map(p=>[...p.getElementsByTagNameNS(A,'t')].map(t=>t.textContent).join('')).filter(s=>s.trim()).join('\n'))}return out}
@@ -1057,6 +1059,31 @@ function findQuote(text,q){
   let j=T.out.indexOf(Q),len=Q.length;
   if(j<0){const h=Q.slice(0,Math.min(60,Q.length));j=T.out.indexOf(h);len=h.length;if(j<0||h.length<20)return null}
   return[T.map[j],T.map[Math.min(j+len,T.map.length)-1]+1];
+}
+
+/* أقرب نص مشابه: عندما لا يطابق الاقتباس العمل حرفياً، نبحث عن المقطع الأقرب بالحروف الثلاثية (يتحمّل اختلاف المسافات والإملاء، ويتجاهل الألف لأن ملفات PDF كثيراً ما تقلب «لا» إلى «ال») */
+const NEAR=new Map();let NEARC=null,NEART=null;
+function squash(s){const T=norm(s);let out='',map=[];for(let k=0;k<T.out.length;k++){const ch=T.out[k];if(ch!=='ا'&&/[\p{L}\p{N}]/u.test(ch)){out+=ch;map.push(T.map[k])}}return{out,map}}
+function nearQuote(text,q){
+  q=String(q||'').trim().replace(/^[«"“]+|[»"”]+$/g,'');if(!q||!text)return null;
+  if(NEARC!==text){NEARC=text;NEART=squash(text);NEAR.clear()}
+  if(NEAR.has(q))return NEAR.get(q);
+  const part=q.split(/\.{3}|…/).sort((a,b)=>b.length-a.length)[0];
+  const Q=squash(part).out,C=NEART.out,n=Q.length;let res=null;
+  if(n>=12&&C.length>=n){
+    const qc=new Map();for(let k=0;k+3<=n;k++){const t=Q.slice(k,k+3);qc.set(t,(qc.get(t)||0)+1)}
+    const wc=new Map();let m=0,best=-1,bi=0;
+    const add=t=>{const c=qc.get(t);if(!c)return;const w=(wc.get(t)||0)+1;wc.set(t,w);if(w<=c)m++};
+    const del=t=>{const c=qc.get(t);if(!c)return;const w=wc.get(t);if(w<=c)m--;wc.set(t,w-1)};
+    for(let k=0;k<n-2;k++)add(C.slice(k,k+3));
+    for(let i=0;;i++){if(m>best){best=m;bi=i}if(i+n>=C.length)break;del(C.slice(i,i+3));add(C.slice(i+n-2,i+n+1))}
+    const score=best/(n-2);
+    if(score>=0.45){let a=NEART.map[bi],b=NEART.map[bi+n-1]+1;
+      for(let k=0;k<40&&a>0&&!/\s/.test(text[a-1]);k++)a--;
+      for(let k=0;k<40&&b<text.length&&!/\s/.test(text[b]);k++)b++;
+      res=[a,b,score]}
+  }
+  NEAR.set(q,res);return res;
 }
 
 /* ---------- routing & steps ---------- */
@@ -1191,7 +1218,7 @@ const ul=(t,a)=>a?.length?`<h3>${esc(t)}</h3><ul>${a.map(x=>`<li>${esc(x)}</li>`
 let CORP='';
 function cardHTML(c){
   const r=S.results?.byCode?.[key(c.code)],d=S.decisions[c.id]||{d:'',note:''};
-  const ev=(r?.evidence||[]).map((e,i)=>{const found=e.quote?!!findQuote(CORP,e.quote):null;return `<div class="q">${e.quote?`<p>«${esc(e.quote)}»</p>`:''}<div class="meta">${e.where?`<span>${esc(e.where)}</span>`:''}${e.note?`<span>${esc(e.note)}</span>`:''}${e.quote?(found?`<button type="button" class="link" data-show="${esc(c.id)}" data-i="${i}">أرِني في العمل</button>`:`<span class="warn">${CORP?'لم يُعثر على هذا النص حرفياً في العمل — تحقّق بنفسك':'نص العمل غير محمّل'}</span>`):''}</div></div>`}).join('');
+  const ev=(r?.evidence||[]).map((e,i)=>{const found=e.quote?!!findQuote(CORP,e.quote):null,near=e.quote&&!found&&CORP?nearQuote(CORP,e.quote):null;return `<div class="q">${e.quote?`<p>«${esc(e.quote)}»</p>`:''}<div class="meta">${e.where?`<span>${esc(e.where)}</span>`:''}${e.note?`<span>${esc(e.note)}</span>`:''}${e.quote?(found?`<button type="button" class="link" data-show="${esc(c.id)}" data-i="${i}">أرِني في العمل</button>`:near?`<span class="warn">ليس نصاً حرفياً من العمل</span><button type="button" class="link" data-show="${esc(c.id)}" data-i="${i}" data-near="1">أرِني أقرب نص مشابه (${Math.round(near[2]*100)}%)</button>`:`<span class="warn">${CORP?'لم يُعثر على هذا النص ولا على نص يشبهه في العمل — تحقّق بنفسك':'نص العمل غير محمّل'}</span>`):''}</div></div>`}).join('');
   return `<article class="cr" data-id="${esc(c.id)}"><div class="code">${esc(c.code||'?')}</div><div><p class="ct">${esc(c.text)}</p>${r?`<div class="sug"><span class="mut">اقتراح الذكاء الاصطناعي:</span><span class="chip ${esc(r.verdict)}">${esc(VL[r.verdict])}</span><span class="mut">${esc(CL[r.confidence])}</span></div>${r.rationale?`<p class="rat">${esc(r.rationale)}</p>`:''}${ev}${r.gaps?`<p class="gap"><b>ما الناقص:</b> ${esc(r.gaps)}</p>`:''}`:(S.results?'<p class="mut">لم يُرجع التحليل نتيجة لهذا المعيار.</p>':'')}<div class="dec" role="group" aria-label="قرارك في ${esc(c.code)}">${['met','not',''].map(v=>`<button type="button" data-d="${v}" aria-pressed="${d.d===v}">${v===''?'لم أقرر':DECL[v]}</button>`).join('')}</div><label class="sm" for="dn-${esc(c.id)}">ملاحظتك على هذا المعيار (تظهر في السجل)</label><textarea class="dn" id="dn-${esc(c.id)}" rows="2">${esc(d.note)}</textarea></div></article>`;
 }
 function renderReview(){
@@ -1208,7 +1235,7 @@ $('#rv-list').addEventListener('click',e=>{
   const b=e.target.closest('[data-d]');
   if(b){const d=S.decisions[id]||(S.decisions[id]={d:'',note:''});d.d=b.dataset.d;$$('[data-d]',card).forEach(x=>x.setAttribute('aria-pressed',x===b));renderGbar();renderCounts();save();return}
   const s=e.target.closest('[data-show]');
-  if(s){const c=S.criteria.find(x=>x.id===id),q=S.results?.byCode?.[key(c?.code)]?.evidence?.[+s.dataset.i]?.quote,v=$('#viewer');v.textContent=CORP;const r=findQuote(CORP,q);if(!r||!v.firstChild)return;const rg=document.createRange();rg.setStart(v.firstChild,r[0]);rg.setEnd(v.firstChild,r[1]);const m=document.createElement('mark');rg.surroundContents(m);m.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  if(s){const c=S.criteria.find(x=>x.id===id),q=S.results?.byCode?.[key(c?.code)]?.evidence?.[+s.dataset.i]?.quote,v=$('#viewer');v.textContent=CORP;const nr=!!s.dataset.near,r=nr?nearQuote(CORP,q):findQuote(CORP,q);if(!r||!v.firstChild)return;const rg=document.createRange();rg.setStart(v.firstChild,r[0]);rg.setEnd(v.firstChild,r[1]);const m=document.createElement('mark');if(nr){m.className='near';m.title='أقرب نص مشابه، وليس اقتباساً حرفياً'}rg.surroundContents(m);m.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 });
 $('#rv-list').addEventListener('input',e=>{if(!e.target.matches('.dn'))return;const id=e.target.closest('.cr').dataset.id;(S.decisions[id]||(S.decisions[id]={d:'',note:''})).note=e.target.value;save()});
 
