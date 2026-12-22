@@ -512,7 +512,7 @@ async function copy(text,html){
 
 /* ---------- platform capabilities ---------- */
 // خارج Claude: يمر التحليل عبر وسيط Google Apps Script يحمل مفتاح Gemini (المفتاح لا يظهر في هذه الصفحة)
-const PROXY='';
+const PROXY='https://script.google.com/macros/s/AKfycbxu6rqT2jfi-48q7xAbFn3u0DE7yx8GKMv_Ec2DgzkgYFXkqnGNEBrSLYDoAL6uqpkDtw/exec';
 const IN_CLAUDE=!!window.claude;
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
 function parseLoose(t){t=String(t||'').trim();try{return JSON.parse(t)}catch{}const f=t.match(/```(?:json)?\s*([\s\S]*?)```/);if(f)try{return JSON.parse(f[1])}catch{}const i=t.search(/[\[{]/),j=Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'));if(i>=0&&j>i)try{return JSON.parse(t.slice(i,j+1))}catch{}return undefined}
