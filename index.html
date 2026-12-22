@@ -9,7 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f0f0f0);--mut:light-dark(#5d5d5d,#a8a8a8);--line:light-dark(#d6d6d6,#303030);--soft:light-dark(#f3f3f3,#1a1a1a);--red:light-dark(#e4002b,#ff4b5f);--mark:light-dark(#ffd9e0,#5c1522)}
+:root{color-scheme:light dark;--bg:#fff;--ink:#111;--mut:#5d5d5d;--line:#d6d6d6;--soft:#f3f3f3;--red:#e4002b;--mark:#ffd9e0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e0e0e;--ink:#f0f0f0;--mut:#a8a8a8;--line:#303030;--soft:#1a1a1a;--red:#ff4b5f;--mark:#5c1522}}
+:root[data-theme=dark]{--bg:#0e0e0e;--ink:#f0f0f0;--mut:#a8a8a8;--line:#303030;--soft:#1a1a1a;--red:#ff4b5f;--mark:#5c1522}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -40,7 +42,8 @@ button,.btn{font:inherit;font-weight:500;min-height:44px;padding:8px 16px;border
 .btn.ink{background:var(--ink);color:var(--bg)}
 .btn.big{width:100%;font-size:18px;min-height:56px;margin-top:8px}
 button:disabled{opacity:.4;cursor:not-allowed}
-:focus-visible,.btn:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
 .link{border:0;min-height:36px;padding:0 2px;text-decoration:underline;font-size:14px;background:none}
 .x{width:44px;padding:0;font-size:20px;border-color:var(--line)}
 input,textarea,select{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0}
@@ -204,7 +207,7 @@ h2.sep{margin-top:48px;padding-top:24px;border-top:3px solid var(--ink)}
 body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
 @media print{
   @page{size:A4;margin:14mm}
-  :root{color-scheme:light!important}
+  :root{color-scheme:light!important;--bg:#fff!important;--ink:#111!important;--mut:#5d5d5d!important;--line:#d6d6d6!important;--soft:#f3f3f3!important;--red:#e4002b!important;--mark:#ffd9e0!important}
   body.printing{font-size:11pt;background:#fff;color:#000}
   body.printing>*:not(#print-root){display:none!important}
   body.printing #print-root{display:block}
@@ -304,12 +307,13 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
           <button type="button" class="btn red" id="b-extract">استخرج المعايير</button>
         </div>
         <div class="run" id="rb-crit" hidden><span class="dot"></span><span class="msg"></span><span class="t lat"></span><button type="button">إيقاف</button></div>
-        <label for="crit-prev">أو استخدم معايير مهمة محفوظة في المكتبة</label>
+        <label for="crit-prev">أو اختر وحدة جاهزة أو مهمة محفوظة في مكتبتك</label>
         <select id="crit-prev"></select>
       </div>
       <div>
         <h2>المعايير المعتمدة <small id="crit-count" class="lat"></small></h2>
         <div id="crit-list"></div>
+        <p class="note" id="guide-note" hidden>حُمّلت إرشادات التقييم الرسمية لهذه الوحدة (الحد الأدنى المطلوب لكل درجة)، وتُرسل مع كل تحليل.</p>
         <div class="row"><button type="button" class="btn" id="b-addcrit">أضف معياراً</button><button type="button" class="btn ink" data-go="work">التالي: عمل الطالب</button></div>
         <p class="hint">الحرف قبل الرقم في الرمز يحدد مستوى المعيار: P نجاح، M استحقاق، D امتياز (مثل A.P1 أو 2A.M1).</p>
       </div>
@@ -686,7 +690,7 @@ const VERBS=[
 ['Critically evaluate','قيّم تقييماً ناقداً','قيّم بعمق مع مساءلة الافتراضات والمصادر والقيود، وبحكم مستقل مدعوم.','D']];
 
 /* ---------- state ---------- */
-function blank(){return{step:'crit',meta:{learner:'',classId:'',unit:'',assign:'',sector:'',level:''},critSrc:'',criteria:[],files:[],workText:'',deep:false,results:null,decisions:{},record:{date:today(),submitted:'',feedback:'',actions:'',resub:false,gender:'m'},recordId:null,unpack:null,unpackSrc:'',brief:null,iv:{date:'',a:{},comments:'',action:'',target:'',done:false},biv:null}}
+function blank(){return{step:'crit',meta:{learner:'',classId:'',unit:'',assign:'',sector:'',level:''},critSrc:'',criteria:[],guide:'',files:[],workText:'',deep:false,results:null,decisions:{},record:{date:today(),submitted:'',feedback:'',actions:'',resub:false,gender:'m'},recordId:null,unpack:null,unpackSrc:'',brief:null,iv:{date:'',a:{},comments:'',action:'',target:'',done:false},biv:null}}
 const DEMO_WORK=`دليل السلامة في صالون الأظافر
 إعداد: سارة خالد
 
@@ -890,7 +894,7 @@ Context: ${ctxLine()}
 
 ASSESSMENT CRITERIA (code: wording):
 ${S.criteria.map(c=>`- ${c.code}: ${c.text}`).join('\n')}
-
+${S.guide?`\nASSESSMENT GUIDANCE from the official unit specification. Use it to judge the depth and the minimum number of examples each grade needs, and name what is missing against it:\n<<<\n${S.guide}\n>>>\n`:''}
 STUDENT WORK (text extracted from the files the teacher uploaded; lines like [صفحة 3] or [شريحة 2] mark pages and slides; it may be Arabic or English):
 <<<
 ${work||'(no text: the work is in the attached images)'}
@@ -1090,6 +1094,8 @@ const MF={'m-unit':'unit','m-assign':'assign','m-sector':'sector','m-level':'lev
 for(const[id,k]of Object.entries(MF))$('#'+id).addEventListener('input',e=>{S.meta[k]=e.target.value;renderCounts();save()});
 $('#m-class').addEventListener('change',e=>{S.meta.classId=e.target.value;save()});
 $('#crit-src').addEventListener('input',e=>{S.critSrc=e.target.value;save()});
+/* وحدات جاهزة: معايير رسمية مع إرشادات التقييم من مواصفة الوحدة */
+const PRESETS=[{"name": "الشعر والتجميل · المستوى 2 · الوحدة 1", "meta": {"sector": "الشعر والتجميل", "level": "المستوى 2", "unit": "الوحدة 1"}, "criteria": [{"code": "A.P1", "text": "تحديد الاتجاهات الحالية في مجال الشعر والتجميل."}, {"code": "A.P2", "text": "تحديد ممارسات الصحة والسلامة في مجال الشعر والتجميل."}, {"code": "B.P3", "text": "وصف مجموعة متنوعة من علاجات وخدمات العناية بالشعر."}, {"code": "B.P4", "text": "وصف مجموعة متنوعة من علاجات وخدمات التجميل."}, {"code": "C.P5", "text": "تحديد المهارات المطلوبة لممارسة مجال العناية بالشعر والجمال."}, {"code": "C.P6", "text": "تحديد السمات الشخصية المفيدة لممارسة خدمات العناية بالشعر والتجميل."}, {"code": "D.P7", "text": "تحديد أماكن العمل في مجال الشعر والتجميل."}, {"code": "D.P8", "text": "تحديد الوظائف الممكنة في مجال الشعر والتجميل."}, {"code": "D.P9", "text": "إعداد خطة التطوير الشخصي من أجل العمل في مجال الشعر والتجميل."}, {"code": "A.M1", "text": "شرح الاتجاهات الحالية في مجال الشعر والتجميل وأهمية ممارسات الصحة والسلامة."}, {"code": "B.M2", "text": "شرح العلاجات والخدمات المختلفة للشعر والتجميل مستعينًا بالأمثلة."}, {"code": "C.M3", "text": "وصف كيفية تأثير المهارات والسمات الفردية في الأداء في مجال العناية بالشعر والتجميل."}, {"code": "D.M4", "text": "إعداد خطة التطوير الشخصي التي تشرح خياراتك بالنسبة لمكان العمل والمسار الوظيفي المحتمل."}, {"code": "AB.D1", "text": "تقييم مدى تأثير التوجهات الحالية على علاجات وخدمات ومنتجات العناية بالشعر والتجميل وسبب ضرورة مراعاة ممارسات الصحة والسلامة."}, {"code": "C.D2", "text": "تحليل كيفية تأثير المهارات والسمات المختلفة في أداء الشخص في مجال العناية بالشعر والتجميل."}, {"code": "D.D3", "text": "إعداد خطة التطوير الشخصي الخاصة بك والتي تُقيِّم اختياراتك للعمل في مجال الشعر والتجميل."}], "guide": "المعلومات الاساسية للتقييم \\معايير النجاح والجدارة والامتياز لهدف التعلم (أ&ب)\nلتحقيق معيار الامتياز (D) سيقوم المتعلمون بتقييم أربع اتجاهات عامة على الأقل في مجال العناية بالشعر والجمال، مع إعطاء أمثلة لتوضيح النقاط التي تم طرحها. سوف يناقشون كيف أثرت هذه الاتجاهات العامة على علاجات وخدمات ومنتجات العناية بالشعر والجمال والأظافر وغيرت في طريقة تقديمها، ويصفون أغراض ممارسات الصحة والسلامة الحالية في مجال العناية بالشعر والجمال.\nلتحقيق معيار الجدارة (M) سيُقدّم المتعلمون ما لا يقل عن أربعة شروحات مفصلة باستخدام أمثلة للاتجاهات العامة الحالية في مجال العناية بالشعر والجمال. وسيشرحون أهمية ممارسات الصحة والسلامة بالنسبة للأمثلة التي قدموها. سيشرح المتعلمون باستخدام الأمثلة، ما لا يقل عن اثنين من علاجات الشعر وأربعة من علاجات وخدمات التجميل المتاحة والأظافر ، مع وصف الغرض من كل منها.\nلتحقيق معيار النجاح (P) يجب على المتعلمين تحديد الاتجاهات العامة في مجال العناية بالشعر والجمال وممارسات الصحة والسلامة على حدٍ سواء. سيحدد المتعلمون ما لا يقل عن ثلاثة من الاتجاهات العامة الحالية التي تعكس ممارسات العناية بالشعر والجمال والأظافر. وسيحدد المتعلمون ممارسات الصحة والسلامة في مجال العناية بالشعر والجمال. وسيقدم المتعلمون أيضًا أوصافًا لما لا يقل عن اثنين من علاجات الشعر وثلاثة من علاجات تجميل، بما في ذلك علاجات الأظافر، التي تُقدم حاليًا في صالونات العناية بالشعر والتجميل\nالمعلومات الاساسية للتقييم \\معايير النجاح والجدارة والامتياز لهدف التعلم (ج)\nلتحقيق معيار الامتياز (D) ، سيحلل المتعلمون سبب الحاجة إلى امتلاك مجموعة من مهارات وسمات التواصل والمهارات الفنية المتطورة من أجل التفوق والتقدم الفعال في مجال العناية بالشعر والجمال. وينبغي أن يقدم المتعلمون أمثلة عن كيفية إظهار الممارسات الجيدة من جانب المعالج عند التعامل مع العملاء وكيف يؤثر ذلك على أدائه العام.\nلتحقيق معيار الجدارة (M) سيصف المتعلمون باستخدام الأمثلة، كيف يمكن أن يؤثر استخدام مزيج من المهارات والسمات الفردية على الأداء في مجال العناية بالشعر والجمال. وسيشرحون كيف يمكن للمهارات والسمات الفردية أن تساهم في تطور معالج الشعر والجمال الذي يمكنه التواصل بشكل جيد مع العملاء والزملاء والذي يظهر مهارات فنية تتسم بالكفاءة.\nلتحقيق معيار النجاح (P) سيُظهر المتعلمون فهمًا لمهارات التواصل والمهارات الفنية المطلوبة للعمل كمعالجين في مجال العناية بالشعر والجمال. سيقدم المتعلمون تلخيصًا لمجموعة السمات الشخصية التي قد تكون مفيدة عند العمل في مجال العناية بالشعر والجمال.\nالمعلومات الاساسية للتقييم \\معايير النجاح والجدارة والامتياز لهدف التعلم (د)\nلتحقيق معيار الامتياز (D) سيقوم المتعلمون بتحليل مهاراتهم ومعارفهم وتقييمها واستخدام هذا التحليل والتقييم وكذلك أبحاثهم لتوفير معلومات من أجل وضع خطة تطوير شخصي مفصلة وعقلانية ودقيقة تعكس قرارات واقعية للمسار المهني في مجال العناية بالشعر والجمال.\nلتحقيق معيار الجدارة (M) سيكمل المتعلمون خطة تطوير شخصي مفصلة وواقعية تشرح خيارين لمكان العمل ومسارين مهنيين مختارين. وسيُظهر المتعلمون أنهم أجروا أبحاثًا ذات صلة تخص أماكن العمل والمسارات المهنية لتوفير معلومات من أجل خطط التطوير الشخصي الخاصة بهم.\nلتحقيق معيار النجاح (P) سيحدد المتعلمون مكاني عمل يمكن أن يعمل فيهما معالج العناية بالشعر والجمال. وسيجري المتعلمون بحثًا ويحددوا مسارين مهنيين محتملين يثيرا اهتمامهم، ويرغبون في التقدم بشكل أكبر في مجال العناية بالشعر والجمال. وباستخدام هذه المعلومات، سيضع المتعلمون خطة التطوير الشخصي الخاصة بهم للعمل في هذا المجال.\nالدليل المطلوب لهدف التعلم (أ&ب&ج&د)\nالدليل المطلوب لجميع أهداف التعلم هو تقرير واحد فقط مكتوب يتضمن ما يلي :\nبحيث تكون عدد صفحات الواجب كحد اعلى 35-50 صفحة للامتياز )\nالنشاط 1 لهدف التعلم (أ&ب)\nحزمة المعلومات المتكاملة حول النشاط 1 لهدف التعلم (أ&ب)\nوذلك حسب الواجب بالتزامن مع المحتوى في وصف المادة صفحة (18-19) والمعلومات الاساسية صفحة (23)\nالنشاط 2 لهدف التعلم (ج)\nورقة المعلومات حول النشاط 2 لهدف التعلم (ج)\nوذلك حسب الواجب بالتزامن مع المحتوى في وصف المادة صفحة (19-20) والمعلومات الاساسية صفحة (23)\nالنشاط 3 لهدف التعلم (د) ويتضمن :\nنموذج خطة التطوير الشخصية (PDP) مع أهداف (SMART) و تحليل سوات (SWOT) الشخصي المرفقة مع الواجب.\nارفاق تقييم الاختيارات واتخاذ قرارات واقعية للمسار الوظيفي في قطاع الشعر والتجميل داخل التقرير.\nقبل بدأ الحل للنشاط الثالث المتلعق بهدف التعلم (د) يجب على الطالب القيام بعملية البحث عن اثنين من أماكن العمل المتاحة في مجال العناية بالشعر والجمال والوظائف المختلفة في هذا المجال ويجب علية الاحتفاظ بنتائج عملية البحث وإرفاقها ضمن الواجب.\nوذلك حسب الواجب بالتزامن مع المحتوى في وصف المادة صفحة (20-21) والمعلومات الاساسية صفحة (24)\nتوضيح افعال المعايير(Command Verbs) المذكورة في المهمة\nتحديد (Identify)\nتقديم معلومات موجزة حول موضوع أو عملية أو نشاط محدد.\nوصف (Describe)\nتحدث عن الموضوع أو النشاط مع تقديم معلومات مفصلة.\nتحديد (Outline)\nحدِّد أو صف بإيجاز النقاط الرئيسية.\nإعداد (Produce)\nصنع أو إنشاء أو إحضار أو العثور من خلال التعلم أو القدرة الإبداعية.\nشرح (Explain)\nتقديم تفاصيل واضحة مع اسباب.\nتقييم (Assess)\nأخد المعلومات في الاعتبار لإتخاذ القرارات.\nتحليل (Analyse)\nقسّم الموضوع إلى أجزاء منفصلة، ​​وادرس كل جزء. بيّن كيفية ترابط الأفكار الرئيسية وأهميتها."}];
 let PREV=[];
 function renderCrit(){
   $('#crit-src').value=S.critSrc;
@@ -1097,18 +1103,19 @@ function renderCrit(){
   $('#crit-list').innerHTML=S.criteria.length?S.criteria.map(c=>`<div class="ce" data-id="${esc(c.id)}"><input class="lat" aria-label="رمز المعيار" id="cc-${esc(c.id)}" data-f="code" value="${esc(c.code)}" placeholder="A.P1"><textarea aria-label="نص المعيار" id="ct-${esc(c.id)}" data-f="text" rows="2">${esc(c.text)}</textarea><button type="button" class="btn x" data-del="${esc(c.id)}" aria-label="احذف المعيار ${esc(c.code)}">×</button></div>`).join(''):'<p class="empty">لا معايير بعد. الصقها واضغط «استخرج المعايير»، أو أضفها يدوياً.</p>';
   const seen=new Map();for(const r of L.records){const k=taskKey(r);if(!seen.has(k))seen.set(k,r)}
   PREV=[...seen.entries()];
-  $('#crit-prev').innerHTML=PREV.length?'<option value="">— اختر مهمة —</option>'+PREV.map(([k],i)=>`<option value="${i}">${esc(k)}</option>`).join(''):'<option value="">لا مهام محفوظة بعد</option>';
+  $('#crit-prev').innerHTML='<option value="">— اختر وحدة أو مهمة —</option><optgroup label="وحدات جاهزة">'+PRESETS.map((p,i)=>`<option value="p${i}">${esc(p.name)}</option>`).join('')+'</optgroup>'+(PREV.length?'<optgroup label="من مكتبتك">'+PREV.map(([k],i)=>`<option value="l${i}">${esc(k)}</option>`).join('')+'</optgroup>':'');
+  $('#guide-note').hidden=!S.guide;
 }
 $('#crit-list').addEventListener('input',e=>{const c=S.criteria.find(x=>x.id===e.target.closest('.ce')?.dataset.id);if(!c)return;c[e.target.dataset.f]=e.target.value;renderCounts();save()});
 $('#crit-list').addEventListener('click',e=>{const id=e.target.closest('[data-del]')?.dataset.del;if(!id)return;S.criteria=S.criteria.filter(c=>c.id!==id);delete S.decisions[id];renderCrit();renderCounts();save()});
 $('#b-addcrit').onclick=()=>{const c={id:uid(),code:'',text:''};S.criteria.push(c);renderCrit();renderCounts();$('#cc-'+c.id).focus();save()};
-async function replaceCriteria(list,meta){
+async function replaceCriteria(list,meta,guide){
   if(Object.values(S.decisions).some(d=>d.d)&&!(await confirmBox('استبدال المعايير يمسح قراراتك الحالية في هذه المهمة. متابعة؟','استبدل')))return false;
-  S.criteria=list;S.decisions={};S.results=null;
+  S.criteria=list;S.decisions={};S.results=null;S.guide=guide||'';
   if(meta)for(const k of['unit','assign','sector','level'])if(meta[k])S.meta[k]=meta[k];
   renderAssess();save();return true;
 }
-$('#crit-prev').addEventListener('change',async e=>{const p=PREV[+e.target.value];e.target.value='';if(!p)return;const r=p[1];if(await replaceCriteria(r.criteria.map(c=>({id:uid(),code:c.code,text:c.text})),r.meta))toast('حُمّلت معايير المهمة.')});
+$('#crit-prev').addEventListener('change',async e=>{const v=e.target.value;e.target.value='';const r=v[0]==='p'?PRESETS[+v.slice(1)]:v[0]==='l'?PREV[+v.slice(1)]?.[1]:null;if(!r)return;if(await replaceCriteria(r.criteria.map(c=>({id:uid(),code:c.code,text:c.text})),r.meta,r.guide))toast(r.guide?'حُمّلت معايير الوحدة مع إرشادات التقييم.':'حُمّلت معايير المهمة.')});
 $('#crit-file').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   RB.crit.start(null,'يقرأ الملف…');
@@ -1157,7 +1164,7 @@ function parseLink(res){
   return{demo:false,byCode,overall:{summary:String(res.overall?.summary||''),strengths:arr(res.overall?.strengths),improvements:arr(res.overall?.improvements)},integrity:String(res.integrity||'')};
 }
 $('#b-link').onclick=async()=>{
-  if(!S.criteria.length){RB.link.show('أضف معايير المهمة أولاً من خطوة «المعايير».','err');return}
+  if(!S.criteria.length){RB.link.show('أضف معايير المهمة أولاً من خطوة «المعايير».','err');if(await confirmBox('قبل التحليل لازم تضيف معايير المهمة في الخطوة الأولى «المعايير»: الصق المعايير أو ارفع موجز المهمة ثم اضغط «استخرج المعايير»، أو اختر معايير محفوظة من القائمة.','اذهب إلى المعايير')){goStep('crit');scrollTo(0,$('.steps').offsetTop-10);$('#crit-src').focus()}return}
   if(S.files.some(f=>f.kind==='busy')){RB.link.show('انتظر حتى تنتهي قراءة الملفات.','err');return}
   let t=corpus();const imgs=workImages();
   if(!t.trim()&&!imgs.length){RB.link.show('ارفع عمل الطالب أو الصق نصه أولاً.','err');return}
@@ -1189,8 +1196,10 @@ function cardHTML(c){
 }
 function renderReview(){
   renderGbar();CORP=corpus();const R=S.results;
-  $('#overall').innerHTML=!R?'<p class="empty">لم يُحلَّل عمل بعد. يمكنك اتخاذ القرارات يدوياً هنا، أو ارجع إلى «عمل الطالب» واضغط «اربط الأدلة واقترح الأحكام».</p>':`<div class="ov">${R.overall?.summary?`<p>${esc(R.overall.summary)}</p>`:''}${ul('نقاط القوة',R.overall?.strengths)}${ul('ما يحتاج تحسيناً',R.overall?.improvements)}${R.integrity?`<p class="warn"><b>إشارات تستحق التحقق من الأصالة:</b> ${esc(R.integrity)}</p>`:''}${R.cut?'<p class="warn">العمل طويل، فحُلِّل أوله فقط. اختر صفحات أقل لتحليل الباقي.</p>':''}${R.imgNote?`<p class="hint">${esc(R.imgNote)}</p>`:''}</div>`;
-  $('#rv-list').innerHTML=S.criteria.map(cardHTML).join('')||'<p class="empty">أضف المعايير أولاً.</p>';
+  const noC=!S.criteria.length;
+  $('#overall').innerHTML=noC?'<div class="empty"><p>لا توجد معايير بعد، فلا يمكن التحليل ولا اتخاذ القرارات.</p><p>ابدأ من الخطوة الأولى: الصق معايير المهمة أو ارفع موجزها ثم اضغط «استخرج المعايير»، أو اختر معايير محفوظة من القائمة.</p><button type="button" class="btn red" data-go="crit">اذهب إلى خطوة المعايير</button></div>':!R?'<p class="empty">لم يُحلَّل عمل بعد. يمكنك اتخاذ القرارات يدوياً هنا، أو ارجع إلى «عمل الطالب» واضغط «اربط الأدلة واقترح الأحكام».</p>':`<div class="ov">${R.overall?.summary?`<p>${esc(R.overall.summary)}</p>`:''}${ul('نقاط القوة',R.overall?.strengths)}${ul('ما يحتاج تحسيناً',R.overall?.improvements)}${R.integrity?`<p class="warn"><b>إشارات تستحق التحقق من الأصالة:</b> ${esc(R.integrity)}</p>`:''}${R.cut?'<p class="warn">العمل طويل، فحُلِّل أوله فقط. اختر صفحات أقل لتحليل الباقي.</p>':''}${R.imgNote?`<p class="hint">${esc(R.imgNote)}</p>`:''}</div>`;
+  $('#rv-list').innerHTML=S.criteria.map(cardHTML).join('');
+  $$('#overall [data-go]').forEach(b=>b.onclick=()=>{goStep(b.dataset.go);scrollTo(0,$('.steps').offsetTop-10)});
   $('#b-adopt').hidden=!R||R.demo;
   $('#viewer').textContent=CORP||(S.recordId?'نص العمل لا يُحفظ في المكتبة. أعد رفع الملف لعرض الأدلة في مكانها.':'لا يوجد نص عمل محمّل.');
 }
@@ -1470,7 +1479,7 @@ $('#bt-go').onclick=async()=>{
       const o={signal:btCtl.signal,modelTier:deep?'complex':'default'};if(imgs.length)o.images=imgs.map(y=>y.blob);
       const R=parseLink(await s.json(P.link(t,imgs.map(y=>y.label)),o));
       if(!R){x.status='error';x.err='وصل رد بلا نتائج. حلّله مرة أخرى.';fail++;continue}
-      const rec={id:uid(),savedAt:Date.now(),pending:true,meta:{...S.meta,learner:x.name.trim(),classId:cls},criteria:S.criteria.map(c=>({id:c.id,code:c.code,text:c.text})),decisions:{},results:{byCode:R.byCode,overall:R.overall,integrity:R.integrity,cut},record:{...blank().record,assessor:me().assessor||''},grade:'-'};
+      const rec={id:uid(),savedAt:Date.now(),pending:true,meta:{...S.meta,learner:x.name.trim(),classId:cls},criteria:S.criteria.map(c=>({id:c.id,code:c.code,text:c.text})),guide:S.guide||'',decisions:{},results:{byCode:R.byCode,overall:R.overall,integrity:R.integrity,cut},record:{...blank().record,assessor:me().assessor||''},grade:'-'};
       L.records.unshift(rec);saveLib();x.recId=rec.id;x.sug=gradeCalc(S.criteria,c=>R.byCode[key(c.code)]?.verdict==='met');x.status='done';ok++;
     }catch(e){
       if(e?.code==='cancelled'){x.status='ready';break}
@@ -1489,7 +1498,7 @@ function saveRecord(){
   if(S.results?.demo){toast('هذا مثال توضيحي. ابدأ تقييماً حقيقياً أولاً.');return}
   if(!S.criteria.length){toast('أضف المعايير أولاً.');return}
   if(!S.meta.learner.trim()){toast('اكتب اسم الطالب أولاً.');goStep('work');$('#m-learner').focus();return}
-  const r={id:S.recordId||uid(),savedAt:Date.now(),meta:{...S.meta},criteria:S.criteria.map(c=>({id:c.id,code:c.code,text:c.text})),decisions:JSON.parse(JSON.stringify(S.decisions)),results:S.results?{byCode:S.results.byCode,overall:S.results.overall,integrity:S.results.integrity}:null,record:{...S.record,assessor:me().assessor||''},iv:JSON.parse(JSON.stringify(S.iv||{})),grade:gradeOf().g};
+  const r={id:S.recordId||uid(),savedAt:Date.now(),meta:{...S.meta},criteria:S.criteria.map(c=>({id:c.id,code:c.code,text:c.text})),guide:S.guide||'',decisions:JSON.parse(JSON.stringify(S.decisions)),results:S.results?{byCode:S.results.byCode,overall:S.results.overall,integrity:S.results.integrity}:null,record:{...S.record,assessor:me().assessor||''},iv:JSON.parse(JSON.stringify(S.iv||{})),grade:gradeOf().g};
   const i=L.records.findIndex(x=>x.id===r.id);if(i>=0)L.records[i]=r;else L.records.unshift(r);
   S.recordId=r.id;saveLib();save();toast(`حُفظ تقييم ${S.meta.learner} في المكتبة.`);
 }
@@ -1499,7 +1508,7 @@ $('#b-next').onclick=async()=>{
   if(S.results?.demo){clearImgs();S=blank();renderAssess();save();return}
   const dirty=Object.values(S.decisions).some(d=>d.d)||S.files.length||S.workText.trim();
   if(dirty&&!S.recordId&&!(await confirmBox('لم يُحفظ تقييم هذا الطالب في المكتبة. هل تنتقل للطالب التالي دون حفظ؟','انتقل دون حفظ')))return;
-  const keep={criteria:S.criteria,critSrc:S.critSrc,meta:{...S.meta,learner:''},deep:S.deep};
+  const keep={criteria:S.criteria,guide:S.guide,critSrc:S.critSrc,meta:{...S.meta,learner:''},deep:S.deep};
   clearImgs();S={...blank(),...keep,step:'work'};S.record.gender=blank().record.gender;renderAssess();save();$('#m-learner').focus();
 };
 $$('.steps [data-step]').forEach(b=>b.onclick=()=>goStep(b.dataset.step));
@@ -1536,7 +1545,7 @@ async function openRecord(r,text=''){
   const dirty=!S.recordId&&!S.results?.demo&&(Object.values(S.decisions).some(d=>d.d)||S.files.length||S.workText.trim());
   if(dirty&&!(await confirmBox('في مساحة التقييم تقييم غير محفوظ. فتح هذا التقييم يمسحه. متابعة؟','افتح')))return;
   clearImgs();const b=blank();
-  S={...b,meta:{...b.meta,...r.meta},criteria:r.criteria.map(c=>({...c})),decisions:JSON.parse(JSON.stringify(r.decisions||{})),results:r.results?{...r.results,demo:false}:null,record:{...b.record,...r.record},iv:{...b.iv,...(r.iv||{}),a:{...(r.iv?.a||{})}},workText:text,recordId:r.id,step:'review',brief:S.brief,biv:S.biv};
+  S={...b,meta:{...b.meta,...r.meta},criteria:r.criteria.map(c=>({...c})),decisions:JSON.parse(JSON.stringify(r.decisions||{})),results:r.results?{...r.results,demo:false}:null,record:{...b.record,...r.record},iv:{...b.iv,...(r.iv||{}),a:{...(r.iv?.a||{})}},guide:r.guide||'',workText:text,recordId:r.id,step:'review',brief:S.brief,biv:S.biv};
   save();location.hash='#assess';route();scrollTo(0,0);
 }
 const gradeCell=r=>r.pending?'بانتظار قرارك':GL[r.grade]||r.grade;
