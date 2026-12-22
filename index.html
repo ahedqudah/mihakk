@@ -151,7 +151,7 @@ th{font-size:14px;font-weight:700;border-bottom:1.5px solid var(--ink)}
 .flow b,.facts b{display:block;font-size:19px;margin-bottom:4px}
 .dlg{position:fixed;inset:0;background:rgb(0 0 0/.5);display:grid;place-items:center;padding:16px;z-index:10}
 .dlg .box{background:var(--bg);border-top:8px solid var(--ink);padding:22px;max-width:460px;width:100%}
-.dlg .box.wide{max-width:640px;max-height:92vh;overflow:auto}.dlg .box h3{margin:0 0 10px}.snd-how{padding-inline-start:20px;margin:12px 0}.snd-how li{margin:4px 0}.snd-alt{margin-top:14px}
+.dlg .box.wide{max-width:640px;max-height:92vh;overflow:auto}.dlg .box h3{margin:0 0 10px}.snd-how{padding-inline-start:20px;margin:12px 0}.snd-how li{margin:4px 0}.snd-alt{margin-top:14px}#snd-ms{border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}.auto-note{font-size:13px;color:var(--mut);margin:6px 0 0}
 #dlg-msg{white-space:pre-line}
 .toast{position:fixed;bottom:16px;inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:10px 18px;z-index:11}
 footer{background:var(--ink);color:var(--bg);margin-top:72px;padding:28px 0 36px;font-size:15px}
@@ -571,6 +571,8 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
     <div><label for="r-q">بحث</label><input id="r-q" placeholder="اسم طالب أو وحدة"></div>
   </div>
   <table class="stack"><thead><tr><th>الطالب</th><th>المهمة</th><th>الدرجة</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody id="recs"></tbody></table>
+  <div class="row" id="r-sendrow" hidden><button type="button" class="btn" id="r-sendall">أرسل التقييمات المعتمدة لطلاب هذه القائمة من بريدي</button></div>
+  <p class="stats" id="r-sendst" role="status"></p>
 
   <h2>الصفوف</h2>
   <form id="cls-form" class="g4">
@@ -589,6 +591,9 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
   <label for="bk-in">للاستعادة: الصق النسخة الاحتياطية هنا</label>
   <textarea id="bk-in" rows="3"></textarea>
   <div class="row"><button type="button" class="btn" id="bk-go">استعد (تستبدل المكتبة الحالية)</button></div>
+  <h2>بدء جديد</h2>
+  <p class="hint">يحذف كل التقييمات المحفوظة وأعمال الطلاب من هذا المتصفح، وتبقى الصفوف وقوائم الطلاب. خذ نسخة احتياطية أولاً إذا احتجتها.</p>
+  <div class="row"><button type="button" class="btn" id="r-wipe">امسح كل التقييمات المحفوظة</button></div>
 </section>
 
 <section id="v-pdf" class="view" hidden>
@@ -660,6 +665,7 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
 <div class="dlg" id="snd" hidden role="dialog" aria-modal="true" aria-labelledby="snd-t"><div class="box wide"><h3 id="snd-t">أرسل التقييم للطالب</h3>
 <label for="snd-to">بريد الطالب (Office 365)</label><input id="snd-to" type="email" dir="ltr" autocomplete="off" spellcheck="false">
 <label for="snd-sub">عنوان الرسالة</label><input id="snd-sub">
+<div id="snd-ms" hidden><p class="hint" id="snd-ms-who"></p><div class="row"><button type="button" class="btn red" id="snd-now">أرسل الآن من بريدي</button><button type="button" class="btn red" id="snd-login">سجّل الدخول بحساب Microsoft</button><button type="button" class="link" id="snd-logout">تسجيل الخروج</button></div><p class="hint">أو بالطريقة اليدوية:</p></div>
 <ol class="hint snd-how"><li>اضغط «انسخ التقرير وافتح Outlook»: يُنسخ التقرير كاملاً وتُفتح رسالة جديدة إلى الطالب في Outlook على الويب.</li><li>في الرسالة اضغط داخل مكان الكتابة ثم <b class="lat">Ctrl+V</b> لِلصق التقرير.</li><li>راجع الرسالة ثم أرسلها من حسابك.</li></ol>
 <div class="row"><a class="btn red" id="snd-go" href="#" target="_blank" rel="noopener">انسخ التقرير وافتح Outlook</a><button type="button" class="btn" id="snd-copy">انسخ التقرير فقط</button><button type="button" class="btn" id="snd-no">إغلاق</button></div>
 <p class="hint snd-alt"><a id="snd-app" href="#">أو افتح برنامج البريد على هذا الجهاز</a></p>
@@ -1313,22 +1319,22 @@ $('#b-link').onclick=async()=>{
   if(!res)return;
   const R=parseLink(res);
   if(!R){RB.link.show('وصل رد بلا نتائج. جرّب مرة أخرى.','err');return}
-  S.results={...R,cut,imgNote};
-  save();RB.link.show('اكتمل التحليل.');goStep('review');scrollTo(0,$('#gbar').offsetTop-20);
+  S.results={...R,cut,imgNote};S.decisions=autoDec(S.criteria,R.byCode,S.decisions);renderCounts();
+  save();RB.link.show('اكتمل التحليل، ووُضعت اقتراحاته كقرارات مبدئية لكل المعايير. اقرأها وعدّل ما تريد.');goStep('review');scrollTo(0,$('#gbar').offsetTop-20);
 };
 
 /* ---------- step: review ---------- */
 function bandBars(){const b={P:[0,0],M:[0,0],D:[0,0]};for(const c of S.criteria){const k=band(c.code);if(b[k]){b[k][1]++;if(S.decisions[c.id]?.d==='met')b[k][0]++}}return Object.entries(b).filter(([,v])=>v[1]).map(([k,[a,n]])=>`<div class="bb"><span class="lat">${k}</span><i><s style="width:${Math.round(a/n*100)}%"></s></i><span class="lat">${a}/${n}</span></div>`).join('')}
 function renderGbar(){
   const g=gradeOf(),prov=g.dec<g.n;
-  $('#gbar').innerHTML=`<div class="big">${g.g==='-'?'—':esc(g.g)}</div><div><p class="gl">${esc(GL[g.g])} <span class="lat">${esc(GE[g.g])}</span></p><p class="mut">${g.n?`قررتَ ${g.dec} من ${g.n} معايير${prov?'. الدرجة مؤقتة: المعيار غير المقرَّر يُحسب غير محقق.':'.'}`:'أضف المعايير أولاً.'}</p></div><div class="bars" aria-label="المعايير المحققة حسب المستوى">${bandBars()}</div>`;
+  $('#gbar').innerHTML=`<div class="big">${g.g==='-'?'—':esc(g.g)}</div><div><p class="gl">${esc(GL[g.g])} <span class="lat">${esc(GE[g.g])}</span></p><p class="mut">${g.n?`قررتَ ${g.dec} من ${g.n} معايير${prov?'. الدرجة مؤقتة: المعيار غير المقرَّر يُحسب غير محقق.':'.'}${autoN(S)?` منها ${nAuto(autoN(S))} من اقتراح الذكاء الاصطناعي لم تراجعها بعد.`:''}`:'أضف المعايير أولاً.'}</p></div><div class="bars" aria-label="المعايير المحققة حسب المستوى">${bandBars()}</div>`;
 }
 const ul=(t,a)=>a?.length?`<h3>${esc(t)}</h3><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
 let CORP='';
 function cardHTML(c){
   const r=S.results?.byCode?.[key(c.code)],d=S.decisions[c.id]||{d:'',note:''};
   const ev=(r?.evidence||[]).map((e,i)=>{const found=e.quote?!!findQuote(CORP,e.quote):null,near=e.quote&&!found&&CORP?nearQuote(CORP,e.quote):null;return `<div class="q">${e.quote?`<p>«${esc(e.quote)}»</p>`:''}<div class="meta">${e.where?`<span>${esc(e.where)}</span>`:''}${e.note?`<span>${esc(e.note)}</span>`:''}${e.quote?(found?`<button type="button" class="link" data-show="${esc(c.id)}" data-i="${i}">أرِني في العمل</button>`:near?`<span class="warn">ليس نصاً حرفياً من العمل</span><button type="button" class="link" data-show="${esc(c.id)}" data-i="${i}" data-near="1">أرِني أقرب نص مشابه (${Math.round(near[2]*100)}%)</button>`:`<span class="warn">${CORP?'لم يُعثر على هذا النص ولا على نص يشبهه في العمل — تحقّق بنفسك':'نص العمل غير محمّل'}</span>`):''}</div></div>`}).join('');
-  return `<article class="cr" data-id="${esc(c.id)}"><div class="code">${esc(c.code||'?')}</div><div><p class="ct">${esc(c.text)}</p>${r?`<div class="sug"><span class="mut">اقتراح الذكاء الاصطناعي:</span><span class="chip ${esc(r.verdict)}">${esc(VL[r.verdict])}</span><span class="mut">${esc(CL[r.confidence])}</span></div>${r.rationale?`<p class="rat">${esc(r.rationale)}</p>`:''}${ev}${r.gaps?`<p class="gap"><b>ما الناقص:</b> ${esc(r.gaps)}</p>`:''}`:(S.results?'<p class="mut">لم يُرجع التحليل نتيجة لهذا المعيار.</p>':'')}<div class="dec" role="group" aria-label="قرارك في ${esc(c.code)}">${['met','not',''].map(v=>`<button type="button" data-d="${v}" aria-pressed="${d.d===v}">${v===''?'لم أقرر':DECL[v]}</button>`).join('')}</div><label class="sm" for="dn-${esc(c.id)}">ملاحظتك على هذا المعيار (تظهر في السجل)</label><textarea class="dn" id="dn-${esc(c.id)}" rows="2">${esc(d.note)}</textarea></div></article>`;
+  return `<article class="cr" data-id="${esc(c.id)}"><div class="code">${esc(c.code||'?')}</div><div><p class="ct">${esc(c.text)}</p>${r?`<div class="sug"><span class="mut">اقتراح الذكاء الاصطناعي:</span><span class="chip ${esc(r.verdict)}">${esc(VL[r.verdict])}</span><span class="mut">${esc(CL[r.confidence])}</span></div>${r.rationale?`<p class="rat">${esc(r.rationale)}</p>`:''}${ev}${r.gaps?`<p class="gap"><b>ما الناقص:</b> ${esc(r.gaps)}</p>`:''}`:(S.results?'<p class="mut">لم يُرجع التحليل نتيجة لهذا المعيار.</p>':'')}<div class="dec" role="group" aria-label="قرارك في ${esc(c.code)}">${['met','not',''].map(v=>`<button type="button" data-d="${v}" aria-pressed="${d.d===v}">${v===''?'لم أقرر':DECL[v]}</button>`).join('')}</div>${d.auto?'<p class="auto-note">قرار مبدئي من اقتراح الذكاء الاصطناعي: اضغطه إذا وافقت عليه، أو غيّره.</p>':''}<label class="sm" for="dn-${esc(c.id)}">ملاحظتك على هذا المعيار (تظهر في السجل)</label><textarea class="dn" id="dn-${esc(c.id)}" rows="2">${esc(d.note)}</textarea></div></article>`;
 }
 function renderReview(){
   renderGbar();CORP=corpus();const R=S.results;
@@ -1336,13 +1342,13 @@ function renderReview(){
   $('#overall').innerHTML=noC?'<div class="empty"><p>لا توجد معايير بعد، فلا يمكن التحليل ولا اتخاذ القرارات.</p><p>ابدأ من الخطوة الأولى: الصق معايير المهمة أو ارفع موجزها ثم اضغط «استخرج المعايير»، أو اختر معايير محفوظة من القائمة.</p><button type="button" class="btn red" data-go="crit">اذهب إلى خطوة المعايير</button></div>':!R?'<p class="empty">لم يُحلَّل عمل بعد. يمكنك اتخاذ القرارات يدوياً هنا، أو ارجع إلى «عمل الطالب» واضغط «اربط الأدلة واقترح الأحكام».</p>':`<div class="ov">${R.overall?.summary?`<p>${esc(R.overall.summary)}</p>`:''}${ul('نقاط القوة',R.overall?.strengths)}${ul('ما يحتاج تحسيناً',R.overall?.improvements)}${R.integrity?`<p class="warn"><b>إشارات تستحق التحقق من الأصالة:</b> ${esc(R.integrity)}</p>`:''}${R.cut?'<p class="warn">العمل طويل، فحُلِّل أوله فقط. اختر صفحات أقل لتحليل الباقي.</p>':''}${R.imgNote?`<p class="hint">${esc(R.imgNote)}</p>`:''}</div>`;
   $('#rv-list').innerHTML=S.criteria.map(cardHTML).join('');
   $$('#overall [data-go]').forEach(b=>b.onclick=()=>{goStep(b.dataset.go);scrollTo(0,$('.steps').offsetTop-10)});
-  $('#b-adopt').hidden=!R||R.demo;
-  $('#viewer').textContent=CORP||(S.recordId?'نص العمل لا يُحفظ في المكتبة. أعد رفع الملف لعرض الأدلة في مكانها.':'لا يوجد نص عمل محمّل.');
+  updAdopt();
+  $('#viewer').textContent=CORP||(S.recordId?'لا يوجد نص عمل محفوظ لهذا الطالب. ارفع ملفه من «عمل الطالب» لعرض الأدلة في مكانها.':'لا يوجد نص عمل محمّل.');
 }
 $('#rv-list').addEventListener('click',e=>{
   const card=e.target.closest('.cr');if(!card)return;const id=card.dataset.id;
   const b=e.target.closest('[data-d]');
-  if(b){const d=S.decisions[id]||(S.decisions[id]={d:'',note:''});d.d=b.dataset.d;$$('[data-d]',card).forEach(x=>x.setAttribute('aria-pressed',x===b));renderGbar();renderCounts();save();return}
+  if(b){const d=S.decisions[id]||(S.decisions[id]={d:'',note:''});d.d=b.dataset.d;delete d.auto;card.querySelector('.auto-note')?.remove();$$('[data-d]',card).forEach(x=>x.setAttribute('aria-pressed',x===b));renderGbar();renderCounts();updAdopt();save();return}
   const s=e.target.closest('[data-show]');
   if(s){const c=S.criteria.find(x=>x.id===id),q=S.results?.byCode?.[key(c?.code)]?.evidence?.[+s.dataset.i]?.quote,v=$('#viewer');v.textContent=CORP;const nr=!!s.dataset.near,r=nr?nearQuote(CORP,q):findQuote(CORP,q);if(!r||!v.firstChild)return;const rg=document.createRange();rg.setStart(v.firstChild,r[0]);rg.setEnd(v.firstChild,r[1]);const m=document.createElement('mark');if(nr){m.className='near';m.title='أقرب نص مشابه، وليس اقتباساً حرفياً'}rg.surroundContents(m);m.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 });
@@ -1399,9 +1405,9 @@ function reviewParts(st=S,C=corpus(),stu=false){
   const li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
   const ov=R?`<h4>الملخص العام</h4>${R.overall?.summary?`<p>${esc(R.overall.summary)}</p>`:''}${R.overall?.strengths?.length?`<h5>نقاط القوة</h5>${li(R.overall.strengths)}`:''}${R.overall?.improvements?.length?`<h5>ما يحتاج تحسيناً</h5>${li(R.overall.improvements)}`:''}${R.integrity&&!stu?`<p><b>إشارات تستحق التحقق من الأصالة:</b> ${esc(R.integrity)}</p>`:''}${R.cut?'<p>العمل طويل، فحُلِّل أوله فقط.</p>':''}`:'<p>لم يُحلَّل العمل بالذكاء الاصطناعي، والقرارات أدناه من المقيّم.</p>';
   const nl=t=>esc(t).replace(/\n/g,'<br>'),fb=`${st.record?.feedback?.trim()?`<h4>ملاحظات المقيّم للطالب</h4><p>${nl(st.record.feedback.trim())}</p>`:''}${st.record?.actions?.trim()?`<h4>خطة التحسين</h4><p>${nl(st.record.actions.trim())}</p>`:''}`;
-  const sum=`<h4>ملخص المعايير</h4><table ${TB}><thead><tr><th>الرمز</th><th>المعيار</th><th>اقتراح الذكاء الاصطناعي</th><th>قرار المقيّم</th></tr></thead><tbody>${st.criteria.map(c=>{const r=R?.byCode?.[key(c.code)],d=st.decisions[c.id]||{};return `<tr><td class="lat">${esc(c.code)}</td><td>${esc(c.text)}</td><td>${r?`${esc(VL[r.verdict]||'—')}<br><small>${esc(CL[r.confidence]||'')}</small>`:'—'}</td><td><b>${esc(DECL[d.d||''])}</b></td></tr>`}).join('')}</tbody></table>`;
+  const sum=`<h4>ملخص المعايير</h4><table ${TB}><thead><tr><th>الرمز</th><th>المعيار</th><th>اقتراح الذكاء الاصطناعي</th><th>قرار المقيّم</th></tr></thead><tbody>${st.criteria.map(c=>{const r=R?.byCode?.[key(c.code)],d=st.decisions[c.id]||{};return `<tr><td class="lat">${esc(c.code)}</td><td>${esc(c.text)}</td><td>${r?`${esc(VL[r.verdict]||'—')}<br><small>${esc(CL[r.confidence]||'')}</small>`:'—'}</td><td><b>${esc(DECL[d.d||''])}</b>${d.auto?' <small>(مبدئي)</small>':''}</td></tr>`}).join('')}</tbody></table>`;
   const det=`<h4>التفاصيل لكل معيار</h4>${st.criteria.map(c=>{const r=R?.byCode?.[key(c.code)],d=st.decisions[c.id]||{},ev=(r?.evidence||[]).filter(e=>e.quote||e.where);
-    return `<section class="pc"><h5><span class="lat">${esc(c.code)}</span> — ${esc(c.text)}</h5>${r?`<p><b>اقتراح الذكاء الاصطناعي:</b> ${esc(VL[r.verdict]||'—')}${CL[r.confidence]?` (${esc(CL[r.confidence])})`:''}</p>${r.rationale?`<p><b>المبرر:</b> ${esc(r.rationale)}</p>`:''}${ev.length?`<p><b>الأدلة من العمل:</b></p><ul>${ev.map(e=>`<li>${e.quote?`«${esc(e.quote)}»`:''}${e.where?` <small>(${esc(e.where)})</small>`:''}${e.quote&&C&&!findQuote(C,e.quote)?' <small>— ليس نصاً حرفياً من العمل</small>':''}${e.note?`<br><small>${esc(e.note)}</small>`:''}</li>`).join('')}</ul>`:''}${r.gaps?`<p><b>ما الناقص:</b> ${esc(r.gaps)}</p>`:''}`:''}<p class="dcs"><b>قرار المقيّم:</b> ${esc(DECL[d.d||''])}${d.note?`<br><b>ملاحظة المقيّم:</b> ${esc(d.note)}`:''}</p></section>`}).join('')}`;
+    return `<section class="pc"><h5><span class="lat">${esc(c.code)}</span> — ${esc(c.text)}</h5>${r?`<p><b>اقتراح الذكاء الاصطناعي:</b> ${esc(VL[r.verdict]||'—')}${CL[r.confidence]?` (${esc(CL[r.confidence])})`:''}</p>${r.rationale?`<p><b>المبرر:</b> ${esc(r.rationale)}</p>`:''}${ev.length?`<p><b>الأدلة من العمل:</b></p><ul>${ev.map(e=>`<li>${e.quote?`«${esc(e.quote)}»`:''}${e.where?` <small>(${esc(e.where)})</small>`:''}${e.quote&&C&&!findQuote(C,e.quote)?' <small>— ليس نصاً حرفياً من العمل</small>':''}${e.note?`<br><small>${esc(e.note)}</small>`:''}</li>`).join('')}</ul>`:''}${r.gaps?`<p><b>ما الناقص:</b> ${esc(r.gaps)}</p>`:''}`:''}<p class="dcs"><b>قرار المقيّم:</b> ${esc(DECL[d.d||''])}${d.auto?' (مبدئي، من اقتراح الذكاء الاصطناعي)':''}${d.note?`<br><b>ملاحظة المقيّم:</b> ${esc(d.note)}`:''}</p></section>`}).join('')}`;
   return `${docHead('تقرير مراجعة التقييم','Assessment Review Report')}${kvTable(head)}${ov}${fb}${sum}${det}<p class="fine">اقتراحات الذكاء الاصطناعي للمساعدة فقط، والقرار النهائي للمقيّم.</p>`;
 }
 $$('[data-printrv]').forEach(b=>b.onclick=()=>{
@@ -1455,11 +1461,17 @@ $('#br-copy').onclick=()=>{const p=$('#br-paper');copy(p.innerText,`<div dir="rt
 $('#br-use').onclick=async()=>{const B=BR(),o=B.out;if(!o?.criteria.length){toast('لا معايير في الموجز.');return}if(await replaceCriteria(o.criteria.map(c=>({id:uid(),code:c.code,text:c.text})),{unit:B.f.unit,assign:o.title||B.f.title,sector:B.f.sector,level:B.f.level})){S.step='crit';save();location.hash='#assess';toast('نُقلت معايير الموجز إلى مساحة التقييم.')}};
 
 /* ---------- adopt suggestions ---------- */
+/* قرارات مبدئية: اقتراح «محقق» = محقق، وغير ذلك = غير محقق، ويبقى قرار المعلم اليدوي كما هو */
+function autoDec(crit,by,dec){const o=JSON.parse(JSON.stringify(dec||{}));for(const c of crit){const x=o[c.id];if(x?.d&&!x.auto)continue;o[c.id]={d:by?.[key(c.code)]?.verdict==='met'?'met':'not',note:x?.note||'',auto:1}}return o}
+const nAuto=n=>n===1?'قرار مبدئي واحد':n===2?'قراران مبدئيان':n<=10?`${n} قرارات مبدئية`:`${n} قراراً مبدئياً`;
+const autoN=st=>st.criteria.filter(c=>st.decisions?.[c.id]?.auto).length;
+const recAuto=r=>Object.values(r?.decisions||{}).some(d=>d?.auto);
+function updAdopt(){const b=$('#b-adopt'),R=S.results;if(!R||R.demo){b.hidden=true;return}const und=S.criteria.some(c=>!S.decisions[c.id]?.d),au=autoN(S);b.hidden=!und&&!au;b.dataset.m=und?'fill':'ok';b.textContent=und?'ضع الاقتراحات كقرارات مبدئية':`اعتمدتُ القرارات المبدئية بعد مراجعتها (${au})`}
 $('#b-adopt').onclick=()=>{
-  const R=S.results;if(!R)return;let n=0;
-  for(const c of S.criteria){const v=R.byCode?.[key(c.code)]?.verdict,d=S.decisions[c.id]||(S.decisions[c.id]={d:'',note:''});if(d.d)continue;if(v==='met'){d.d='met';n++}else if(v==='not_met'){d.d='not';n++}}
+  const R=S.results;if(!R)return;
+  if($('#b-adopt').dataset.m==='fill'){S.decisions=autoDec(S.criteria,R.byCode,S.decisions);toast('وُضعت الاقتراحات كقرارات مبدئية. اقرأها وعدّل ما تريد.')}
+  else{for(const d of Object.values(S.decisions))delete d.auto;toast('اعتُمدت كل القرارات.')}
   renderReview();renderCounts();save();
-  toast(n?`وُضع ${n} قرارات مبدئية. راجعها، والمعايير «الجزئية» بقيت لقرارك.`:'لا معايير بلا قرار لها اقتراح واضح.');
 };
 
 /* ---------- internal verification: assessment decision ---------- */
@@ -1602,7 +1614,7 @@ function renderBatch(){
   $('#bt-crit').innerHTML=c.length?`<p><b>${esc([S.meta.unit,S.meta.assign].filter(Boolean).join(' — ')||'مهمة بلا اسم')}</b></p><p class="lat">${c.map(x=>esc(x.code||'?')).join(' · ')}</p><p class="hint">${c.length} معايير من مساحة التقييم${S.results?.demo?' (هذه معايير المثال التوضيحي)':''}.</p>`:'<p class="warn">لا معايير بعد. أضف معايير المهمة في مساحة التقييم أولاً.</p>';
   fillClassSel($('#bt-class'),$('#bt-class').value||S.meta.classId);
   const ST={reading:'يقرأ الملف…',ready:'جاهز للتحليل',busy:'يحلّل…',bad:'',error:'',done:''};
-  $('#bt-rows').innerHTML=BT.length?BT.map(x=>{const r=batchRec(x);const st=x.status==='done'?(r?(r.pending?`${x.prev?'حُلِّل من قبل':'حُلِّل'} — بانتظار قرارك`:(x.prev?'حُلِّل من قبل — قرّرتَ':'قرّرتَ')):'حُذف من المكتبة'):(ST[x.status]||'')||x.err;const cls=x.status==='bad'||x.status==='error'?'err':x.status==='busy'||x.status==='reading'?'busy':'';const g=r?(r.pending?`مقترح: ${x.sug}`:`${r.grade} (${GL[r.grade]||''})`):'';return `<tr><td><input class="bt-name" data-bn="${esc(x.id)}" value="${esc(x.name)}" aria-label="اسم الطالب" ${x.status==='done'?'disabled':''}></td><td><span dir="auto">${esc(x.file)}</span>${x.note?`<br><span class="hint">${esc(x.note)}</span>`:''}</td><td><span class="st ${cls}">${esc(st)}</span></td><td class="lat">${esc(g)}</td><td>${r?`<button type="button" class="link" data-rv="${esc(x.id)}">${r.pending?'راجع وقرّر':'افتح'}</button>${btCtl||x.status!=='done'?'':` &nbsp; <button type="button" class="link" data-redo="${esc(x.id)}">أعد التحليل</button>`}`:x.status==='busy'?'':`<button type="button" class="link" data-rm="${esc(x.id)}">أزل</button>`}</td></tr>`}).join(''):'<tr><td class="empty" colspan="5">لم تُرفع أعمال بعد.</td></tr>';
+  $('#bt-rows').innerHTML=BT.length?BT.map(x=>{const r=batchRec(x);const st=x.status==='done'?(r?(r.pending?`${x.prev?'حُلِّل من قبل':'حُلِّل'} — بانتظار قرارك`:(recAuto(r)?`${x.prev?'حُلِّل من قبل':'حُلِّل'} — قرارات مبدئية، راجعها`:(x.prev?'حُلِّل من قبل — قرّرتَ':'قرّرتَ'))):'حُذف من المكتبة'):(ST[x.status]||'')||x.err;const cls=x.status==='bad'||x.status==='error'?'err':x.status==='busy'||x.status==='reading'?'busy':'';const g=r?(r.pending?`مقترح: ${x.sug}`:`${r.grade} (${GL[r.grade]||''})`):'';return `<tr><td><input class="bt-name" data-bn="${esc(x.id)}" value="${esc(x.name)}" aria-label="اسم الطالب" ${x.status==='done'?'disabled':''}></td><td><span dir="auto">${esc(x.file)}</span>${x.note?`<br><span class="hint">${esc(x.note)}</span>`:''}</td><td><span class="st ${cls}">${esc(st)}</span></td><td class="lat">${esc(g)}</td><td>${r?`<button type="button" class="link" data-rv="${esc(x.id)}">${r.pending||recAuto(r)?'راجع وقرّر':'افتح'}</button>${btCtl||x.status!=='done'?'':` &nbsp; <button type="button" class="link" data-redo="${esc(x.id)}">أعد التحليل</button>`}`:x.status==='busy'?'':`<button type="button" class="link" data-rm="${esc(x.id)}">أزل</button>`}</td></tr>`}).join(''):'<tr><td class="empty" colspan="5">لم تُرفع أعمال بعد.</td></tr>';
   const ready=BT.filter(x=>x.status==='ready'||x.status==='error').length,done=BT.filter(x=>x.status==='done').length;
   $('#bt-stats').textContent=BT.length?`${BT.length} ملفات · ${ready} جاهزة للتحليل · ${done} حُلِّلت${QUOTA?` · باقي لك اليوم ${QUOTA.remaining}`:''}`:'';
   $('#bt-go').disabled=!ready||!!btCtl;$('#bt-clear').disabled=!!btCtl;
@@ -1652,7 +1664,8 @@ $('#bt-go').onclick=async()=>{
       const old=batchRec(x)||prevRec(x.name.trim(),false);
       if(old){const dec=Object.values(old.decisions||{}).some(d=>d.d);Object.assign(old,{savedAt:Date.now(),meta:{...old.meta,...rec.meta,email:old.meta?.email||rec.meta.email},guide:rec.guide,results:rec.results,pending:!dec},dec?{}:{criteria:rec.criteria});if(S.recordId===old.id){S.results={...R,cut};save()}rec=old}
       else L.records.unshift(rec);
-      saveLib();x.recId=rec.id;x.prev=0;WDB.put(rec.id,batchWork(x)).catch(()=>{});x.sug=gradeCalc(S.criteria,c=>R.byCode[key(c.code)]?.verdict==='met');x.status='done';ok++;
+      rec.decisions=autoDec(rec.criteria,R.byCode,rec.decisions);rec.grade=gradeCalc(rec.criteria,c=>rec.decisions[c.id]?.d==='met');rec.pending=false;if(S.recordId===rec.id){S.decisions=JSON.parse(JSON.stringify(rec.decisions));save()}
+      saveLib();x.recId=rec.id;x.prev=0;WDB.put(rec.id,batchWork(x)).catch(()=>{});x.sug=rec.grade;x.status='done';ok++;
     }catch(e){
       if(e?.code==='cancelled'){x.status='ready';break}
       x.status='error';x.err=ERR[e?.code]||ERR.upstream_error;fail++;
@@ -1722,11 +1735,11 @@ async function openRecord(r,text=''){
   if(w)workLoad(w);else workSig='';
   save();location.hash='#assess';route();scrollTo(0,0);
 }
-const gradeCell=r=>r.pending?(r.results?'بانتظار قرارك':'لم يُحلَّل بعد'):GL[r.grade]||r.grade;
+const gradeCell=r=>r.pending?(r.results?'بانتظار قرارك':'لم يُحلَّل بعد'):`${GL[r.grade]||r.grade}${recAuto(r)?' · مبدئية':''}`;
 function renderRecs(){
   const cls=$('#r-class').value||'*',q=$('#r-q').value.trim();
   const rs=L.records.filter(r=>(cls==='*'||r.meta.classId===cls)&&(!q||[r.meta.learner,r.meta.unit,r.meta.assign].join(' ').includes(q)));
-  $('#recs').innerHTML=rs.length?rs.map(r=>`<tr><td>${esc(r.meta.learner)}</td><td>${esc(taskKey(r))}</td><td>${esc(gradeCell(r))}</td><td class="lat">${fmtDate(r.savedAt)}</td><td><button type="button" class="link" data-open="${esc(r.id)}">افتح</button> &nbsp; <button type="button" class="link" data-send="${esc(r.id)}">${r.sentAt?'أُرسل ✓':'أرسل'}</button> &nbsp; <button type="button" class="link" data-delrec="${esc(r.id)}">حذف</button></td></tr>`).join(''):`<tr><td class="empty" colspan="5">${L.records.length?'لا نتائج لهذا البحث.':'لا تقييمات محفوظة بعد. يُحفظ كل طالب هنا تلقائياً بمجرد كتابة اسمه ورفع عمله في مساحة التقييم.'}</td></tr>`;
+  RS=rs;$('#recs').innerHTML=rs.length?rs.map(r=>`<tr><td>${esc(r.meta.learner)}</td><td>${esc(taskKey(r))}</td><td>${esc(gradeCell(r))}</td><td class="lat">${fmtDate(r.savedAt)}</td><td><button type="button" class="link" data-open="${esc(r.id)}">افتح</button> &nbsp; <button type="button" class="link" data-send="${esc(r.id)}">${r.sentAt?'أُرسل ✓':'أرسل'}</button> &nbsp; <button type="button" class="link" data-delrec="${esc(r.id)}">حذف</button></td></tr>`).join(''):`<tr><td class="empty" colspan="5">${L.records.length?'لا نتائج لهذا البحث.':'لا تقييمات محفوظة بعد. يُحفظ كل طالب هنا تلقائياً بمجرد كتابة اسمه ورفع عمله في مساحة التقييم.'}</td></tr>`;
 }
 function renderTracker(){
   const cls=$('#t-class').value||'*',recs=L.records.filter(r=>cls==='*'||r.meta.classId===cls);
@@ -1826,7 +1839,7 @@ async function openSend(rid){
   $('#snd-t').textContent=`أرسل التقييم إلى ${st.meta.learner||'الطالب'}`;
   $('#snd-to').value=st.meta.email||rosterEmail(st.meta.learner,st.meta.classId)||'';
   $('#snd-sub').value=`تقييم ${[st.meta.unit,st.meta.assign].filter(Boolean).join(' — ')||'العمل'} — ${st.meta.learner||''}`;
-  const G=gradeOf(st);$('#snd-st').textContent=[G.dec<G.n?`تنبيه: قرّرتَ ${G.dec} من ${G.n} معايير فقط، فالدرجة في التقرير مؤقتة.`:'',r?.sentAt?`فُتحت رسالة لهذا الطالب سابقاً في ${fmtDate(r.sentAt)}.`:''].filter(Boolean).join(' ');
+  const G=gradeOf(st),au=autoN(st);$('#snd-st').textContent=[G.dec<G.n?`تنبيه: قرّرتَ ${G.dec} من ${G.n} معايير فقط، فالدرجة في التقرير مؤقتة.`:'',au?`تنبيه: ${au} من القرارات مبدئية من اقتراح الذكاء الاصطناعي ولم تراجعها بعد.`:'',r?.sentAt?`فُتحت رسالة لهذا الطالب سابقاً في ${fmtDate(r.sentAt)}.`:''].filter(Boolean).join(' ');
   sndLinks();$('#snd').hidden=false;($('#snd-to').value?$('#snd-go'):$('#snd-to')).focus();
 }
 function sndLinks(){const to=$('#snd-to').value.trim(),sub=$('#snd-sub').value.trim();$('#snd-go').href=`https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(sub)}`;$('#snd-app').href=`mailto:${EMRE.test(to)?to:''}?subject=${encodeURIComponent(sub)}`}
@@ -1853,6 +1866,116 @@ $('#ros-in').addEventListener('input',rosCount);
 $('#ros-ok').onclick=()=>{if(!ROS)return;ROS.students=parseRoster($('#ros-in').value);saveLib();$('#ros').hidden=true;renderLib();fillLearners();toast(`حُفظت قائمة ${ROS.name}: ${ROS.students.length} طالب.`);ROS=null};
 $('#ros-no').onclick=()=>{$('#ros').hidden=true;ROS=null};
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#snd').hidden)$('#snd-no').click();if(!$('#ros').hidden)$('#ros-no').click()});
+
+/* ---------- بدء جديد: حذف كل التقييمات من هذا المتصفح ---------- */
+$('#r-wipe').onclick=async()=>{
+  const n=L.records.length;if(!n){toast('لا توجد تقييمات محفوظة.');return}
+  if(!(await confirmBox(`سيُحذف نهائياً ${arN(n,'تقييم واحد','تقييمان','تقييمات','تقييماً')} من هذا المتصفح مع أعمال الطلاب، وتبقى الصفوف وقوائم الطلاب. لا يمكن التراجع عن ذلك إلا من نسخة احتياطية. متابعة؟`,'احذفها كلها')))return;
+  const ids=L.records.map(r=>r.id);L.records=[];saveLib();
+  for(const k of[...ids,'draft','batch'])WDB.del(k).catch(()=>{});
+  BT=[];const keep={criteria:S.results?.demo?[]:S.criteria,guide:S.guide,critSrc:S.critSrc,meta:{...blank().meta,unit:S.meta.unit,assign:S.meta.assign,sector:S.meta.sector,level:S.meta.level,classId:S.meta.classId},deep:S.deep};
+  clearImgs();S={...blank(),...keep,step:keep.criteria.length?'work':'crit'};workSig='';renderAssess();save();renderLib();renderBatch();
+  toast(`حُذف ${arN(n,'تقييم واحد','تقييمان','تقييمات','تقييماً')}. المكتبة فارغة الآن.`);
+};
+/* عدة تبويبات مفتوحة للموقع: كل تبويب يأخذ آخر نسخة من المكتبة فلا يعيد ما حُذف */
+addEventListener('storage',e=>{
+  if(e.key!==KL||!e.newValue)return;const n=ls.get(KL);if(!n||!Array.isArray(n.records)||!Array.isArray(n.classes))return;
+  L=n;if(S?.recordId&&!L.records.some(r=>r.id===S.recordId)){S.recordId=null;S.noAuto=1}
+  if(!$('#v-library').hidden)renderLib();if(!$('#v-batch').hidden)renderBatch();
+});
+
+/* ---------- الإرسال المباشر من بريد المعلم (Microsoft 365 / Outlook) عبر Microsoft Graph ---------- */
+const MS_CLIENT_ID='';
+const MS_ON=!!MS_CLIENT_ID&&!IN_CLAUDE&&window.isSecureContext&&!!window.crypto?.subtle;
+const MS_REDIRECT=location.origin+location.pathname.replace(/[^/]*$/,'')+'auth.html';
+const MS_SCOPE='openid profile offline_access User.Read Mail.Send',KMS='mihakk.ms.v1',KMSCB='mihakk.ms.cb';
+let MS=ls.get(KMS),MSP=null,RS=[];
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const rnd=n=>b64u(crypto.getRandomValues(new Uint8Array(n)));
+const msIn=()=>!!MS&&(Date.now()<MS.exp||(!!MS.rt&&Date.now()<MS.rtExp));
+const MSERR={ms_popup:'المتصفح منع نافذة تسجيل الدخول. اسمح بالنوافذ المنبثقة لهذا الموقع ثم جرّب مرة أخرى.',ms_closed:'أُغلقت نافذة تسجيل الدخول قبل أن يكتمل. إذا ظهرت لك رسالة «يحتاج موافقة المسؤول» فحساب مدرستك يحتاج موافقة قسم تقنية المعلومات أولاً، واستعمل «انسخ التقرير وافتح Outlook» إلى ذلك الحين.',ms_consent:'حساب مدرستك لا يسمح بربط التطبيقات إلا بموافقة مسؤول تقنية المعلومات. استعمل «انسخ التقرير وافتح Outlook» إلى ذلك الحين.',ms_auth:'تعذّر تسجيل الدخول بحساب Microsoft. جرّب مرة أخرى.',ms_login:'انتهت جلسة Microsoft. سجّل الدخول من جديد.',ms_busy:'خدمة Microsoft مشغولة الآن. انتظر دقيقة ثم جرّب.',ms_send:'رفضت Microsoft إرسال الرسالة.'};
+const msMsg=e=>(MSERR[e?.code]||MSERR.ms_send)+(e?.code==='ms_send'&&e.message?` (${e.message})`:'');
+async function msTok(body){
+  let r,j={};try{r=await fetch('https://login.microsoftonline.com/common/oauth2/v2.0/token',{method:'POST',body:new URLSearchParams({client_id:MS_CLIENT_ID,scope:MS_SCOPE,...body})});j=await r.json().catch(()=>({}))}catch{throw{code:'ms_auth'}}
+  if(!r.ok||!j.access_token)throw{code:/AADSTS65001|AADSTS90094|consent/i.test(j.error_description||'')?'ms_consent':'ms_auth',message:j.error_description||j.error||''};
+  return j;
+}
+function msKeep(j){MS={...(MS||{}),at:j.access_token,exp:Date.now()+((+j.expires_in||3600)-120)*1000,...(j.refresh_token?{rt:j.refresh_token,rtExp:Date.now()+23*3600e3}:{})};ls.set(KMS,MS)}
+async function msToken(){
+  if(MS?.at&&Date.now()<MS.exp)return MS.at;
+  if(MS?.rt&&Date.now()<MS.rtExp){try{msKeep(await msTok({grant_type:'refresh_token',refresh_token:MS.rt}));return MS.at}catch{}}
+  msOut();throw{code:'ms_login'};
+}
+function msOut(){MS=null;localStorage.removeItem(KMS);msUI()}
+async function msFinish(q){
+  const P=MSP;if(!P)return;q=new URLSearchParams(String(q||'').replace(/^[?#]/,''));
+  if(q.get('state')!==P.state)return;MSP=null;clearInterval(P.t);
+  try{
+    if(q.get('error'))throw{code:q.get('error')==='access_denied'||/AADSTS65001|AADSTS90094|consent|admin/i.test(q.get('error_description')||'')?'ms_consent':'ms_auth',message:q.get('error_description')||''};
+    MS=null;msKeep(await msTok({grant_type:'authorization_code',code:q.get('code'),redirect_uri:MS_REDIRECT,code_verifier:P.ver}));
+    try{const u=await(await fetch('https://graph.microsoft.com/v1.0/me?$select=displayName,mail,userPrincipalName',{headers:{Authorization:'Bearer '+MS.at}})).json();MS.email=u.mail||u.userPrincipalName||'';MS.name=u.displayName||'';ls.set(KMS,MS)}catch{}
+    msUI();P.res(MS);
+  }catch(e){msUI();P.rej(e)}
+}
+addEventListener('message',e=>{if(e.origin===location.origin&&typeof e.data?.ms==='string')msFinish(e.data.ms)});
+addEventListener('storage',e=>{if(e.key===KMSCB&&e.newValue){try{msFinish(JSON.parse(e.newValue).q)}catch{}localStorage.removeItem(KMSCB)}});
+function msLogin(){
+  return new Promise((res,rej)=>{
+    const w=window.open('about:blank','mihakk_ms','width=520,height=700');if(!w){rej({code:'ms_popup'});return}
+    const ver=rnd(48),state=rnd(16);if(MSP){clearInterval(MSP.t);MSP.rej({code:'ms_closed'})}
+    MSP={ver,state,res,rej,t:setInterval(()=>{if(w.closed&&MSP?.state===state){const P=MSP;setTimeout(()=>{if(MSP===P){clearInterval(P.t);MSP=null;P.rej({code:'ms_closed'})}},2500)}},800)};
+    crypto.subtle.digest('SHA-256',new TextEncoder().encode(ver)).then(h=>{w.location.href='https://login.microsoftonline.com/common/oauth2/v2.0/authorize?'+new URLSearchParams({client_id:MS_CLIENT_ID,response_type:'code',redirect_uri:MS_REDIRECT,response_mode:'query',scope:MS_SCOPE,state,code_challenge:b64u(h),code_challenge_method:'S256',prompt:'select_account'})});
+  });
+}
+async function msSend(to,subject,html){
+  const at=await msToken();
+  let r;try{r=await fetch('https://graph.microsoft.com/v1.0/me/sendMail',{method:'POST',headers:{Authorization:'Bearer '+at,'Content-Type':'application/json'},body:JSON.stringify({message:{subject,body:{contentType:'HTML',content:html},toRecipients:[{emailAddress:{address:to}}]},saveToSentItems:true})})}catch{throw{code:'ms_busy'}}
+  if(r.ok)return true;const j=await r.json().catch(()=>({}));
+  if(r.status===401){msOut();throw{code:'ms_login'}}
+  throw{code:r.status===429||r.status>=500?'ms_busy':'ms_send',message:j?.error?.message||String(r.status)};
+}
+function msUI(){
+  $('#snd-ms').hidden=!MS_ON;$('#r-sendrow').hidden=!MS_ON;if(!MS_ON)return;const on=msIn();
+  $('#snd-ms-who').textContent=on?`مسجّل الدخول بحساب Microsoft: ${MS.email||MS.name||''}. تُرسل التقييمات من بريدك مباشرة.`:'سجّل الدخول مرة واحدة بحساب Microsoft الخاص بالمدرسة، فتُرسل التقييمات من بريدك مباشرة دون نسخ ولصق.';
+  $('#snd-now').hidden=!on;$('#snd-logout').hidden=!on;$('#snd-login').hidden=on;$('#snd-go').classList.toggle('red',!on);
+}
+function sndKeep(to,sent){
+  if(!SND||!EMRE.test(to))return;const st=SND.st;st.meta.email=to;st.meta.emailAuto=false;
+  if(SND.rid&&SND.rid===S.recordId&&st!==S){S.meta.email=to;S.meta.emailAuto=false}if(st===S||SND.rid===S.recordId)$('#m-email').value=to;
+  rosterRemember(st.meta.learner||'',st.meta.classId,to);
+  if(sent){const r=L.records.find(x=>x.id===(SND.rid||S.recordId));if(r){r.sentAt=Date.now();r.meta.email=to}}
+  saveLib();save();if(!$('#v-library').hidden)renderLib();
+}
+$('#snd-login').onclick=()=>{$('#snd-st').textContent='أكمل تسجيل الدخول في النافذة التي فُتحت…';msLogin().then(()=>{$('#snd-st').textContent=`تم تسجيل الدخول: ${MS.email||''}`;$('#snd-now').focus()},e=>{$('#snd-st').textContent=msMsg(e)})};
+$('#snd-logout').onclick=()=>{msOut();$('#snd-st').textContent='سُجّل الخروج من حساب Microsoft على هذا الجهاز.'};
+$('#snd-now').onclick=async()=>{
+  if(!SND)return;const to=$('#snd-to').value.trim();if(!EMRE.test(to)){$('#snd-st').textContent='اكتب بريد الطالب الصحيح أولاً.';$('#snd-to').focus();return}
+  const b=$('#snd-now'),html=SND.html,sub=$('#snd-sub').value.trim()||'تقييم العمل';b.disabled=true;$('#snd-st').textContent='يُرسل…';
+  try{await msSend(to,sub,html);sndKeep(to,true);$('#snd-st').textContent=`أُرسل التقييم إلى ${to} من بريدك ✓ (تجده في «العناصر المرسلة»).`}
+  catch(e){$('#snd-st').textContent=msMsg(e)}finally{b.disabled=false}
+};
+$('#r-sendall').onclick=async()=>{
+  const go=async()=>{
+    const ok=[],noMail=[],notDone=[],sent=[];
+    for(const r of RS){const st={meta:r.meta,criteria:r.criteria||[],decisions:r.decisions||{}},G=gradeOf(st);if(!G.n||G.dec<G.n||recAuto(r)){notDone.push(r);continue}if(r.sentAt){sent.push(r);continue}const to=r.meta.email||rosterEmail(r.meta.learner,r.meta.classId);if(!EMRE.test(to||'')){noMail.push(r);continue}ok.push([r,to])}
+    if(!ok.length){$('#r-sendst').textContent=`لا يوجد ما يُرسل: ${notDone.length?`${notDone.length} لم تُعتمد قراراتهم كاملة بعد، `:''}${noMail.length?`${noMail.length} بلا إيميل، `:''}${sent.length?`${sent.length} أُرسل لهم من قبل.`:''}`.replace(/، $/,'.');return}
+    if(!(await confirmBox(`سيُرسل تقييم ${arN(ok.length,'طالب واحد','طالبين','طلاب','طالباً')} من بريدك ${MS.email||''}.${notDone.length?` لن يُرسل لـ ${notDone.length} لم تُعتمد قراراتهم كاملة بعد.`:''}${noMail.length?` ولـ ${noMail.length} بلا إيميل.`:''}${sent.length?` ولـ ${sent.length} أُرسل لهم من قبل (أعد الإرسال لهم من زر «أُرسل» بجانب كل طالب).`:''} متابعة؟`,'أرسل')))return;
+    const btn=$('#r-sendall');btn.disabled=true;let done=0,fail='';
+    for(const[r,to]of ok){
+      $('#r-sendst').textContent=`يُرسل ${done+1} من ${ok.length}: ${r.meta.learner}…`;
+      let C='';try{const w=await WDB.get(r.id);if(w)C=corpus(w.files||[],w.workText||'')}catch{}
+      const st={meta:r.meta,criteria:r.criteria||[],results:r.results,decisions:r.decisions||{},record:r.record||{}};
+      try{await msSend(to,`تقييم ${[r.meta.unit,r.meta.assign].filter(Boolean).join(' — ')||'العمل'} — ${r.meta.learner||''}`,mailHTML(st,C));r.sentAt=Date.now();r.meta.email=to;saveLib();done++}
+      catch(e){fail=msMsg(e);break}
+      await new Promise(z=>setTimeout(z,400));
+    }
+    btn.disabled=false;renderLib();$('#r-sendst').textContent=`أُرسل ${done} من ${ok.length}.${fail?` توقّف: ${fail}`:' ✓'}`;
+  };
+  if(msIn()){go();return}
+  $('#r-sendst').textContent='أكمل تسجيل الدخول في النافذة التي فُتحت…';
+  msLogin().then(()=>{$('#r-sendst').textContent='';go()},e=>{$('#r-sendst').textContent=msMsg(e)});
+};
+msUI();
 
 /* ---------- boot ---------- */
 function start(d){
