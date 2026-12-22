@@ -150,18 +150,72 @@ th{font-size:14px;font-weight:700;border-bottom:1.5px solid var(--ink)}
 .toast{position:fixed;bottom:16px;inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:10px 18px;z-index:11}
 footer{background:var(--ink);color:var(--bg);margin-top:72px;padding:28px 0 36px;font-size:15px}
 footer p{max-width:80ch}
+.sch{margin-top:18px;border:1.5px solid var(--line);padding:8px 14px 12px}
+.sch summary{cursor:pointer;font-weight:500;min-height:36px;display:flex;align-items:center}
+.doc .rh{display:flex;align-items:center;gap:16px;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
+.doc .rh img{max-height:64px;max-width:150px;object-fit:contain}
+.doc .rs{margin:0;font-weight:700;font-size:16px}
+.doc h3{font-size:20px;margin:0}
+.doc h3 .lat{font-size:14px;color:var(--mut);font-weight:500}
+.doc h4{font-size:16px;margin:18px 0 6px;border-bottom:1.5px solid var(--ink);padding-bottom:2px}
+.doc h5{font-size:15px;margin:14px 0 4px}
+.doc table{margin:8px 0}
+.doc td,.doc th{border:1px solid var(--line)}
+.doc .kv th{background:var(--soft)}
+.doc .sig td,.doc .sig th{height:60px}
+.doc ul{margin:4px 0;padding-inline-start:22px}
+.doc[contenteditable=true]{outline:none}
+.doc[contenteditable=true]:focus{box-shadow:0 0 0 2px var(--red)}
+#print-root{display:none}
+.acct{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-inline-start:auto;font-size:14px}
+.quota{font-weight:700;padding:4px 10px;border:1.5px solid var(--ink)}
+.quota.low{border-color:var(--red);color:var(--red)}
+.quota:empty{display:none}
+.who{color:var(--mut)}
+.lnk{min-height:36px;padding:4px 8px;border:0;text-decoration:underline;font-size:14px}
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.gbox{width:100%;max-width:420px;border-top:8px solid var(--ink);padding-top:18px}
+.gbox h1{font-size:30px;margin:10px 0 6px}
+.gbrand{margin:0;color:var(--mut);font-size:14px}.gbrand b{font-size:26px;color:var(--ink);margin-inline-end:8px}
+.gbox input{font-size:22px;letter-spacing:.12em;text-align:center;text-transform:uppercase}
+.gbox .btn{width:100%;margin-top:12px}
+.gmsg{min-height:1.6em;margin:12px 0 0;color:var(--red);font-weight:500}
+body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
+@media print{
+  @page{size:A4;margin:14mm}
+  :root{color-scheme:light!important}
+  body.printing{font-size:11pt;background:#fff;color:#000}
+  body.printing>*:not(#print-root){display:none!important}
+  body.printing #print-root{display:block}
+  #print-root .doc td,#print-root .doc th{border-color:#888}
+  #print-root .doc tr,#print-root .doc h5,#print-root .doc p{break-inside:avoid}
+  #print-root .doc h4{break-after:avoid}
+}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body data-ai="wait">
+<div id="gate" class="gate" hidden>
+  <form class="gbox" id="g-form" novalidate>
+    <p class="gbrand"><b>مِحَكّ</b>مساعد تقييم أعمال طلاب البيتك · الأردن</p>
+    <h1>ادخل بكودك</h1>
+    <p>المنصة مجانية للمعلمين المسجلين. لكل معلم كود شخصي يعمل على أجهزته فقط.</p>
+    <label for="g-code">كود الدخول</label>
+    <input id="g-code" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" placeholder="XXXX-XXXX" maxlength="24" aria-describedby="g-msg">
+    <button class="btn red" id="g-go" type="submit">ادخل</button>
+    <p class="gmsg" id="g-msg" role="alert"></p>
+    <p class="hint" id="g-contact">اطلب كود الدخول من مسؤول المنصة.</p>
+  </form>
+</div>
 <script>document.body.dataset.mode=window.claude?'claude':'web'</script>
 <header>
   <div class="wrap top">
     <a class="brand" href="#assess"><b>مِحَكّ</b><span>مساعد تقييم أعمال طلاب البيتك · الأردن</span></a>
     <nav aria-label="الأقسام">
-      <a href="#assess">التقييم</a><a href="#unpack">مفكك المعايير</a><a href="#library">المكتبة</a><a href="#pdf">أدوات PDF</a><a href="#about">كيف يعمل</a>
+      <a href="#assess">التقييم</a><a href="#unpack">مفكك المعايير</a><a href="#brief">موجز المهمة</a><a href="#library">المكتبة</a><a href="#pdf">أدوات PDF</a><a href="#about">كيف يعمل</a>
     </nav>
+    <div class="acct m-web" id="acct" hidden><span class="quota" id="quota" title="عدد التحليلات الذكية المتبقية لك اليوم"></span><span class="who" id="who"></span><button type="button" class="lnk" id="b-out">خروج</button></div>
   </div>
 </header>
 
@@ -235,7 +289,7 @@ footer p{max-width:80ch}
       <div>
         <h2>التحليل</h2>
         <p id="work-stats" class="stats"></p>
-        <label class="chk"><input type="checkbox" id="deep"> تحليل أعمق (أبطأ، ويستهلك من حدود حسابك أكثر)</label>
+        <label class="chk"><input type="checkbox" id="deep"> تحليل أعمق (أبطأ وأدق)</label>
         <button type="button" class="btn red big" id="b-link">اربط الأدلة واقترح الأحكام</button>
         <div class="run" id="rb-link" hidden><span class="dot"></span><span class="msg"></span><span class="t lat"></span><button type="button">إيقاف</button></div>
         <p class="hint"><span class="m-claude">يُرسل النص المستخرج (والصور إن وُجدت) إلى Claude من حسابك أنت، وفقط عند ضغطك الزر.</span><span class="m-web">يُرسل النص المستخرج (والصور إن وُجدت) إلى خدمة Gemini من Google فقط عند ضغطك الزر.</span> احذف أرقام الهويات وأي بيانات شخصية لا يحتاجها التقييم.</p>
@@ -261,10 +315,12 @@ footer p{max-width:80ch}
       <div>
         <div class="g2">
           <div><label for="rec-assessor">اسم المقيّم</label><input id="rec-assessor" autocomplete="name"></div>
-          <div><label for="rec-date">التاريخ</label><input id="rec-date" type="date"></div>
+          <div><label for="rec-date">تاريخ التقييم</label><input id="rec-date" type="date"></div>
+          <div><label for="rec-sub">تاريخ تسليم العمل</label><input id="rec-sub" type="date"></div>
           <div><label for="rec-gender">مخاطبة الطالب</label><select id="rec-gender"><option value="m">طالب</option><option value="f">طالبة</option></select></div>
-          <div><label class="chk"><input type="checkbox" id="rec-resub"> مؤهل لإعادة التسليم</label></div>
         </div>
+        <label class="chk"><input type="checkbox" id="rec-resub"> مؤهل لإعادة التسليم</label>
+        <div id="sch-rec"></div>
         <label for="rec-feedback">ملاحظات المقيّم للطالب</label>
         <textarea id="rec-feedback" rows="9"></textarea>
         <label for="rec-actions">خطة التحسين</label>
@@ -273,13 +329,14 @@ footer p{max-width:80ch}
         <div class="run" id="rb-rec" hidden><span class="dot"></span><span class="msg"></span><span class="t lat"></span><button type="button">إيقاف</button></div>
       </div>
       <div>
-        <div class="paper" id="paper"></div>
+        <div class="paper doc" id="paper"></div>
         <div class="row">
-          <button type="button" class="btn ink" id="b-copyrec">انسخ السجل</button>
-          <button type="button" class="btn" id="b-dlrec" hidden>نزّل السجل</button>
+          <button type="button" class="btn ink" id="b-printrec">اطبع / احفظ PDF</button>
+          <button type="button" class="btn" id="b-copyrec">انسخ لـ Word</button>
+          <button type="button" class="btn" id="b-dlrec" hidden>نزّل كصفحة</button>
           <button type="button" class="btn" id="b-save2">احفظ في المكتبة</button>
         </div>
-        <p class="hint">الصق السجل المنسوخ في Word أو Google Docs ثم اطبعه ووقّعه.</p>
+        <p class="hint">للحصول على ملف PDF: اضغط «اطبع / احفظ PDF» ثم اختر «حفظ بتنسيق PDF» من نافذة الطباعة.</p>
       </div>
     </div>
   </div>
@@ -305,6 +362,42 @@ footer p{max-width:80ch}
   </div>
   <div id="u-out"></div>
   <div class="row" id="u-acts" hidden><button type="button" class="btn ink" id="u-copy">انسخ نشرة للطلاب</button></div>
+</section>
+
+<section id="v-brief" class="view" hidden>
+  <h1>موجز المهمة</h1>
+  <p class="lead">اكتب الوحدة والمعايير، فيكتب الذكاء الاصطناعي موجز مهمة (Assignment Brief) كاملاً: سيناريو مهني من بيئة الأردن، ومهام مرتبطة بكل معيار، وما يجب تسليمه. راجعه وعدّل عليه قبل توزيعه.</p>
+  <p class="note ai-note"><b>كتابة الموجز بالذكاء الاصطناعي غير متاحة الآن.</b></p>
+  <div class="cols">
+    <div>
+      <div class="g2">
+        <div><label for="br-sector">التخصص</label><input id="br-sector" data-bf="sector" list="sectors"></div>
+        <div><label for="br-level">المستوى</label><input id="br-level" data-bf="level" list="levels"></div>
+        <div><label for="br-unit">الوحدة</label><input id="br-unit" data-bf="unit" placeholder="مثال: الوحدة 3 — الصحة والسلامة"></div>
+        <div><label for="br-aim">هدف التعلم</label><input id="br-aim" data-bf="aim" placeholder="مثال: A — فهم متطلبات السلامة"></div>
+        <div><label for="br-title">عنوان المهمة (اختياري)</label><input id="br-title" data-bf="title"></div>
+        <div><label for="br-assessor">المقيّم</label><input id="br-assessor" data-bf="assessor"></div>
+        <div><label for="br-issue">تاريخ التسليم للطلاب</label><input id="br-issue" data-bf="issue" type="date"></div>
+        <div><label for="br-due">الموعد النهائي</label><input id="br-due" data-bf="due" type="date"></div>
+      </div>
+    </div>
+    <div>
+      <label for="br-crit">المعايير التي تغطيها المهمة</label>
+      <textarea id="br-crit" data-bf="crit" rows="6" placeholder="A.P1 اشرح …&#10;A.M1 حلّل …&#10;A.D1 قيّم …"></textarea>
+      <label for="br-idea">فكرة أو سياق مهني (اختياري)</label>
+      <textarea id="br-idea" data-bf="idea" rows="2" placeholder="مثال: الطالب متدرّب في صالون تجميل في عمّان"></textarea>
+      <div class="row"><button type="button" class="btn" id="br-take">خذ المعايير من مساحة التقييم</button><button type="button" class="btn red" id="br-go">اكتب الموجز</button></div>
+      <div class="run" id="rb-br" hidden><span class="dot"></span><span class="msg"></span><span class="t lat"></span><button type="button">إيقاف</button></div>
+      <div id="sch-br"></div>
+    </div>
+  </div>
+  <div class="paper doc" id="br-paper" contenteditable="true" spellcheck="false" aria-label="الموجز (يمكنك تعديله مباشرة)" hidden></div>
+  <div class="row" id="br-acts" hidden>
+    <button type="button" class="btn ink" id="br-print">اطبع / احفظ PDF</button>
+    <button type="button" class="btn" id="br-copy">انسخ لـ Word</button>
+    <button type="button" class="btn" id="br-use">قيّم بهذه المعايير</button>
+  </div>
+  <p class="hint" id="br-hint" hidden>اكتب داخل الموجز مباشرة لتعديل أي جملة قبل الطباعة.</p>
 </section>
 
 <section id="v-library" class="view" hidden>
@@ -375,13 +468,17 @@ footer p{max-width:80ch}
     <li><b>المعايير</b>الصق معايير المهمة أو ارفع الموجز، فيستخرجها الذكاء الاصطناعي كما هي بلغتها الأصلية، ويمكنك تعديلها أو كتابتها يدوياً.</li>
     <li><b>عمل الطالب</b>ارفع PDF أو Word أو PowerPoint أو صوراً للعمل العملي. تُقرأ الملفات داخل متصفحك، وتختار الصفحات التي تريدها.</li>
     <li><b>الأدلة والاقتراح</b>يقتبس الذكاء الاصطناعي المواضع التي تدعم كل معيار، ويقترح «محقق» أو «جزئي» أو «غير محقق» مع السبب وما ينقص. كل اقتباس يُطابَق تلقائياً مع نص العمل، وما لا يطابق يُعلَّم لتتحقق منه.</li>
-    <li><b>قرارك والسجل</b>تقرر أنت كل معيار، فتُحسب الدرجة، وتحصل على سجل تقييم وملاحظات للطالب جاهزة للنسخ والحفظ.</li>
+    <li><b>قرارك والسجل</b>تقرر أنت كل معيار، فتُحسب الدرجة، وتحصل على سجل قرار تقييم رسمي بترويسة مدرستك وإقرارات وتواقيع الطالب والمقيّم والمحقق الداخلي، جاهز للطباعة أو الحفظ PDF.</li>
+    <li><b>موجز المهمة</b>اكتب الوحدة والمعايير، فيكتب لك موجز مهمة كاملاً بسيناريو مهني من بيئة الأردن ومهام مرتبطة بكل معيار، تعدّله ثم تطبعه للطلاب.</li>
   </ul>
   <h2>أسئلة سريعة</h2>
   <ul class="facts">
     <li class="m-claude"><b>لماذا هو مجاني؟</b>لا يوجد اشتراك ولا رصيد داخل الموقع. التحليل يتم عبر حساب Claude الخاص بالمعلم الذي يفتح الصفحة، ضمن حدود خطته.</li>
     <li class="m-claude"><b>أين تذهب ملفات الطلاب؟</b>تُقرأ داخل المتصفح. لا يُرسل شيء إلى Claude إلا عند ضغطك زر التحليل، ومن حسابك. المكتبة محفوظة على جهازك فقط.</li>
-    <li class="m-web"><b>لماذا هو مجاني؟</b>لا يوجد اشتراك ولا تسجيل. التحليل يتم عبر الخطة المجانية لخدمة Gemini من Google، ولها حد يومي للاستخدام؛ إذا امتلأ يعود التحليل في اليوم التالي.</li>
+    <li class="m-web"><b>لماذا هو مجاني؟</b>لا يوجد اشتراك ولا دفع. التحليل يتم عبر الخطة المجانية لخدمة Gemini من Google، ولها حد يومي للاستخدام.</li>
+    <li class="m-web"><b>ما هو كود الدخول؟</b>لكل معلم كود شخصي يعطيه له مسؤول المنصة، ويعمل على عدد محدود من أجهزته (عادة جهازان). لا تشارك كودك: إذا امتلأ عدد الأجهزة لن يعمل على جهاز جديد.</li>
+    <li class="m-web"><b>كم تحليلاً أستطيع كل يوم؟</b>يظهر أعلى الصفحة «باقي لك اليوم». كل ضغطة على زر ذكي (استخراج المعايير، الربط، الملاحظات، التفكيك، الموجز) تُحسب تحليلاً واحداً، والعدّاد يتجدد بعد منتصف الليل بتوقيت الأردن. باقي الأدوات بلا حد.</li>
+    <li class="m-web"><b>غيّرت جهازي أو مسحت المتصفح</b>اطلب من مسؤول المنصة «تصفير الأجهزة» لكودك، ثم ادخل من جديد.</li>
     <li class="m-web"><b>أين تذهب ملفات الطلاب؟</b>تُقرأ داخل متصفحك. عند ضغط زر التحليل فقط يُرسل النص المستخرج إلى Gemini، وقد تستخدم Google ما يُرسل عبر الخطة المجانية لتحسين خدماتها، فاحذف الأسماء الكاملة وأي بيانات شخصية. المكتبة محفوظة على جهازك فقط.</li>
     <li><b>كيف تُحسب الدرجة؟</b>من قراراتك على معايير هذه المهمة: نجاح إذا تحققت كل معايير P، واستحقاق إذا تحققت كل P وM، وامتياز إذا تحققت كل P وM وD، وإلا «غير مصنّف».</li>
     <li><b>هل يمكن الاعتماد عليه وحده؟</b>لا. قد يخطئ الذكاء الاصطناعي في الفهم أو يفوّت دليلاً، خصوصاً في الصور والخط اليدوي. استخدمه مساعداً للقراءة، والتزم بإجراءات التحقق الداخلي في مدرستك.</li>
@@ -400,6 +497,7 @@ footer p{max-width:80ch}
 <datalist id="sectors"><option value="تكنولوجيا المعلومات"><option value="الأعمال"><option value="الهندسة"><option value="الضيافة والسياحة"><option value="الشعر والتجميل"><option value="الصحة والرعاية الاجتماعية"><option value="الفنون والتصميم"><option value="الزراعة"><option value="الرياضة"></datalist>
 <datalist id="levels"><option value="المستوى 1"><option value="المستوى 2"><option value="المستوى 3"></datalist>
 
+<div id="print-root"></div>
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlg-msg"><div class="box"><p id="dlg-msg"></p><div class="row"><button type="button" class="btn red" id="dlg-ok"></button><button type="button" class="btn" id="dlg-no">إلغاء</button></div></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -410,6 +508,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const uid=()=>Math.random().toString(36).slice(2,10);
 const pad=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const fmtD=s=>{const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?`${m[3]}/${m[2]}/${m[1]}`:String(s||'')};
 const fmtDate=t=>{const d=new Date(t);return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`};
 const words=s=>{s=String(s||'').trim();return s?s.split(/\s+/).length:0};
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
@@ -444,7 +543,7 @@ const VERBS=[
 ['Critically evaluate','قيّم تقييماً ناقداً','قيّم بعمق مع مساءلة الافتراضات والمصادر والقيود، وبحكم مستقل مدعوم.','D']];
 
 /* ---------- state ---------- */
-function blank(){return{step:'crit',meta:{learner:'',classId:'',unit:'',assign:'',sector:'',level:''},critSrc:'',criteria:[],files:[],workText:'',deep:false,results:null,decisions:{},record:{date:today(),feedback:'',actions:'',resub:false,gender:'m'},recordId:null,unpack:null,unpackSrc:''}}
+function blank(){return{step:'crit',meta:{learner:'',classId:'',unit:'',assign:'',sector:'',level:''},critSrc:'',criteria:[],files:[],workText:'',deep:false,results:null,decisions:{},record:{date:today(),submitted:'',feedback:'',actions:'',resub:false,gender:'m'},recordId:null,unpack:null,unpackSrc:'',brief:null}}
 const DEMO_WORK=`دليل السلامة في صالون الأظافر
 إعداد: سارة خالد
 
@@ -501,7 +600,7 @@ function runBox(el){
     stop(){clearInterval(iv);t.textContent='';stop.hidden=true;if(el.dataset.s==='busy'){el.dataset.s='ok';msg.textContent=''}}
   };
 }
-const RB={crit:runBox($('#rb-crit')),link:runBox($('#rb-link')),rec:runBox($('#rb-rec')),unp:runBox($('#rb-unp')),x:runBox($('#rb-x')),m:runBox($('#rb-m'))};
+const RB={crit:runBox($('#rb-crit')),link:runBox($('#rb-link')),rec:runBox($('#rb-rec')),unp:runBox($('#rb-unp')),x:runBox($('#rb-x')),m:runBox($('#rb-m')),br:runBox($('#rb-br'))};
 async function copy(text,html){
   try{
     if(html&&window.ClipboardItem&&navigator.clipboard?.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})])}
@@ -514,6 +613,41 @@ async function copy(text,html){
 // خارج Claude: يمر التحليل عبر وسيط Google Apps Script يحمل مفتاح Gemini (المفتاح لا يظهر في هذه الصفحة)
 const PROXY='https://script.google.com/macros/s/AKfycbxu6rqT2jfi-48q7xAbFn3u0DE7yx8GKMv_Ec2DgzkgYFXkqnGNEBrSLYDoAL6uqpkDtw/exec';
 const IN_CLAUDE=!!window.claude;
+
+/* ---------- teacher code (web only) ---------- */
+const KA='mihakk.auth.v1',KV='mihakk.dev.v1';
+let AUTH=IN_CLAUDE?null:ls.get(KA),QUOTA=null,lastStatus=0;
+function devId(){let d=ls.get(KV);if(typeof d!=='string'||d.length<8){d=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');ls.set(KV,d)}return d}
+const normCode=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function post(body,signal){
+  let r,x;
+  try{r=await fetch(PROXY,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,code:AUTH?.code||body.code,device:devId()}),signal})}
+  catch(e){throw{code:e?.name==='AbortError'?'cancelled':'offline',message:String(e)}}
+  try{x=await r.json()}catch{throw{code:'upstream_error',message:'bad response'}}
+  if(x.usage)setQuota(x.usage);
+  if(x.error)throw{code:x.error.code||'upstream_error',message:x.error.message||''};
+  return x;
+}
+const GATE_ERR={bad_code:'الكود غير صحيح. تأكد منه أو اطلبه من مسؤول المنصة.',no_code:'اكتب كودك أولاً.',suspended:'هذا الكود موقوف. تواصل مع مسؤول المنصة.',device_limit:'هذا الكود مسجّل على العدد المسموح من الأجهزة. إذا غيّرت جهازك، اطلب من مسؤول المنصة «تصفير الأجهزة» لكودك.',device_unknown:'انتهت صلاحية دخولك على هذا الجهاز. أدخل كودك من جديد.',accounts_off:'المنصة قيد التجهيز. جرّب بعد قليل.',offline:'تعذّر الاتصال. تحقق من الإنترنت وجرّب مرة أخرى.'};
+const AUTH_FAIL=['bad_code','no_code','suspended','device_unknown','device_limit','accounts_off'];
+function setQuota(u){if(!u||typeof u.limit!=='number')return;QUOTA=u;const q=$('#quota');q.textContent=`باقي لك اليوم ${u.remaining} من ${u.limit}`;q.classList.toggle('low',u.remaining<=Math.min(3,u.limit))}
+function showAcct(){$('#acct').hidden=!AUTH;$('#who').textContent=AUTH?.name||''}
+function lockOut(code){AUTH=null;QUOTA=null;localStorage.removeItem(KA);showAcct();document.body.classList.add('locked');$('#gate').hidden=false;$('#g-msg').textContent=GATE_ERR[code]||'';$('#g-code').focus()}
+function unlock(){document.body.classList.remove('locked');$('#gate').hidden=true;showAcct()}
+async function refreshStatus(){if(!AUTH)return;lastStatus=Date.now();try{await post({action:'status'})}catch(e){if(AUTH_FAIL.includes(e.code)&&e.code!=='accounts_off')lockOut(e.code)}}
+if(!IN_CLAUDE){
+  $('#g-form').addEventListener('submit',async e=>{
+    e.preventDefault();const code=normCode($('#g-code').value),b=$('#g-go'),m=$('#g-msg');
+    if(code.length<6){m.textContent=GATE_ERR[code?'bad_code':'no_code'];return}
+    b.disabled=true;b.textContent='جاري التحقق…';m.textContent='';
+    try{const x=await post({action:'login',code});AUTH={code,name:x.teacher?.name||''};ls.set(KA,AUTH);lastStatus=Date.now();unlock();$('#g-code').value='';toast(AUTH.name?`أهلاً ${AUTH.name}`:'أهلاً بك')}
+    catch(x){m.textContent=GATE_ERR[x.code]||ERR[x.code]||GATE_ERR.offline}
+    finally{b.disabled=false;b.textContent='ادخل'}
+  });
+  $('#b-out').onclick=async()=>{if(await confirmBox('تسجيل الخروج من هذا الجهاز؟ ستحتاج كودك للدخول مرة أخرى، ويبقى الجهاز محسوباً من أجهزتك.','خروج'))lockOut('')};
+  addEventListener('visibilitychange',()=>{if(!document.hidden&&AUTH&&Date.now()-lastStatus>600000)refreshStatus()});
+  fetch(PROXY).then(r=>r.json()).then(x=>{if(x?.contact)$('#g-contact').textContent=x.contact}).catch(()=>{});
+}
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
 function parseLoose(t){t=String(t||'').trim();try{return JSON.parse(t)}catch{}const f=t.match(/```(?:json)?\s*([\s\S]*?)```/);if(f)try{return JSON.parse(f[1])}catch{}const i=t.search(/[\[{]/),j=Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'));if(i>=0&&j>i)try{return JSON.parse(t.slice(i,j+1))}catch{}return undefined}
 function proxyAI(url){
@@ -521,11 +655,10 @@ function proxyAI(url){
     const prompt=typeof input==='string'?input:input.map(m=>`${m.role==='user'?'User':'Assistant'}: ${m.content}`).join('\n\n');
     const list=o.images?(o.images instanceof Blob?[o.images]:[...o.images]).slice(0,10):[];
     const images=await Promise.all(list.map(async b=>({type:b.type||'image/jpeg',data:await b64(b)})));
-    let r,x;
-    try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({prompt,images,json:!!asJson,deep:o.modelTier==='complex'}),signal:o.signal})}
-    catch(e){throw{code:e?.name==='AbortError'?'cancelled':'upstream_error',message:String(e)}}
-    try{x=await r.json()}catch{throw{code:'upstream_error',message:'bad response'}}
-    if(x.error)throw{code:x.error.code||'upstream_error',message:x.error.message||''};
+    if(QUOTA&&QUOTA.remaining<=0)throw{code:'teacher_limit',message:''};
+    let x;
+    try{x=await post({action:'ai',prompt,images,json:!!asJson,deep:o.modelTier==='complex'},o.signal)}
+    catch(e){if(AUTH_FAIL.includes(e.code))lockOut(e.code);throw e.code==='offline'?{code:'upstream_error',message:e.message}:e}
     if(!String(x.text||'').trim())throw{code:'empty_completion',message:''};
     o.onText?.({text:x.text,delta:x.text});
     return x;
@@ -541,7 +674,7 @@ AI.then(async s=>{if(s)LIM=await s.limits().catch(()=>null);document.body.datase
 const webSave={async save({filename,data}){const ext=extOf(filename),type={pdf:'application/pdf',html:'text/html',json:'application/json'}[ext]||'application/octet-stream';const b=data instanceof Blob?data:new Blob([data],{type});const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return{status:'saved'}}};
 (async()=>{if(IN_CLAUDE){try{DL=await window.claude.use('downloads')??null}catch{DL=null}}else DL=webSave;setDL()})();
 function setDL(){$('#b-dlrec').hidden=!DL;$('#bk-dl').hidden=!DL;$('#dl-note').hidden=!!DL;updX();renderMerge()}
-const ERR={not_granted:'لم يُسمح للصفحة باستخدام Claude. أعد تحميل الصفحة واختر السماح.',sampling_disabled:'Claude غير متاح لهذا الحساب.',not_declared:'الميزة غير مفعّلة في هذه الصفحة.',capability_disabled:'الميزة غير متاحة في هذا العرض.',capability_removed:'حدّث تطبيق Claude لاستخدام هذه الميزة.',rate_limited:'وصل التحليل إلى حد الاستخدام مؤقتاً. جرّب بعد قليل، أو غداً إذا امتلأ الحد اليومي.',session_expired:'انتهت جلستك في Claude. سجّل الدخول من جديد.',prompt_too_large:'النص طويل جداً. اختر صفحات أقل.',refused:'لم يُقبل هذا الطلب. عدّل النص وجرّب مرة أخرى.',not_configured:'خدمة التحليل لم تُضبط بعد (مفتاح Gemini غير موجود في الوسيط).',invalid_request:'رفضت خدمة التحليل الطلب. جرّب نصاً أقصر أو صوراً أقل.',invalid_json:'وصل رد غير مكتمل. اضغط الزر مرة أخرى.',empty_completion:'لم يصل رد. جرّب نصاً أقصر.',image_rejected:'إحدى الصور غير مقبولة (النوع أو الحجم).',images_unavailable:'إرسال الصور غير متاح هنا.',upstream_error:'انقطع الاتصال. جرّب مرة أخرى.'};
+const ERR={not_granted:'لم يُسمح للصفحة باستخدام Claude. أعد تحميل الصفحة واختر السماح.',sampling_disabled:'Claude غير متاح لهذا الحساب.',not_declared:'الميزة غير مفعّلة في هذه الصفحة.',capability_disabled:'الميزة غير متاحة في هذا العرض.',capability_removed:'حدّث تطبيق Claude لاستخدام هذه الميزة.',rate_limited:'وصل التحليل إلى حد الاستخدام مؤقتاً. جرّب بعد قليل، أو غداً إذا امتلأ الحد اليومي.',session_expired:'انتهت جلستك في Claude. سجّل الدخول من جديد.',prompt_too_large:'النص طويل جداً. اختر صفحات أقل.',refused:'لم يُقبل هذا الطلب. عدّل النص وجرّب مرة أخرى.',not_configured:'خدمة التحليل لم تُضبط بعد (مفتاح Gemini غير موجود في الوسيط).',invalid_request:'رفضت خدمة التحليل الطلب. جرّب نصاً أقصر أو صوراً أقل.',invalid_json:'وصل رد غير مكتمل. اضغط الزر مرة أخرى.',empty_completion:'لم يصل رد. جرّب نصاً أقصر.',image_rejected:'إحدى الصور غير مقبولة (النوع أو الحجم).',images_unavailable:'إرسال الصور غير متاح هنا.',upstream_error:'انقطع الاتصال. جرّب مرة أخرى.',teacher_limit:'انتهت تحليلاتك المسموحة لهذا اليوم. تتجدد بعد منتصف الليل بتوقيت الأردن، وباقي الأدوات تعمل كالمعتاد.',bad_code:'انتهت صلاحية الدخول. أدخل كودك من جديد.',suspended:'هذا الكود موقوف. تواصل مع مسؤول المنصة.',device_unknown:'أدخل كودك من جديد.',device_limit:'أدخل كودك من جديد.',no_code:'أدخل كودك أولاً.',accounts_off:'المنصة قيد التجهيز. جرّب بعد قليل.'};
 const HIDE=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'];
 async function ask(box,fn){
   box.start(null,'جاري الاتصال بخدمة التحليل…');
@@ -624,7 +757,26 @@ Reply with only JSON:
 - checklist: 3-5 short items the learner checks before submitting.
 - pitfalls: 2-3 common mistakes that stop the criterion being met.
 - step_up: for Merit and Distinction criteria, what distinguishes it from the criterion below it; "" for Pass criteria.
-Write everything except code and verb_en in Modern Standard Arabic, in short sentences.`
+Write everything except code and verb_en in Modern Standard Arabic, in short sentences.`,
+brief:f=>`You help BTEC teachers in Jordan write assignment briefs for their learners.
+Sector: ${f.sector||'not given'}; level: ${f.level||'not given'}; unit: ${f.unit||'not given'}; learning aim: ${f.aim||'not given'}; teacher's title: ${f.title||'none, suggest one'}.
+CRITERIA this assignment must cover (as the teacher wrote them):
+<<<
+${String(f.crit||'').slice(0,20000)}
+>>>
+Teacher's idea or vocational context: ${f.idea||'none, choose a realistic one'}.
+Write a complete BTEC assignment brief for school learners in Jordan. Reply with only JSON:
+{"title":"","scenario":"","tasks":[{"title":"","instructions":"","criteria":[""],"evidence":""}],"evidence":[""],"criteria":[{"code":"","text":""}],"advice":[""],"sources":[""]}
+Rules:
+- title: a short assignment title (keep the teacher's title if given).
+- scenario: a realistic vocational scenario set in Jordan, 80-150 words, that gives the learner a work role, a clear purpose and an audience for the work.
+- tasks: 2 to 4 tasks addressed directly to the learner. Each task lists in "criteria" the codes it covers, exactly as given. Its instructions use the command verb of those criteria at the right depth (Pass, then Merit, then Distinction) and give clear numbered steps, one per line. Every criterion must be covered by at least one task.
+- evidence inside a task: what the learner hands in for that task (written report, presentation with speaker notes, observation record, photos of practical work, and so on).
+- evidence at the top level: the full list of items to submit.
+- criteria: every criterion exactly as given, with its code and its full wording verbatim in its original language.
+- advice: 2 to 4 short tips on what reaches Merit and Distinction.
+- sources: 2 to 5 kinds of sources or resources to use; never invent web addresses, book titles or authors.
+- Write everything except codes in clear Modern Standard Arabic. Do not mention artificial intelligence.`
 };
 
 /* ---------- grading ---------- */
@@ -712,12 +864,12 @@ function findQuote(text,q){
 }
 
 /* ---------- routing & steps ---------- */
-const VIEWS=['assess','unpack','library','pdf','about'];
+const VIEWS=['assess','unpack','brief','library','pdf','about'];
 function route(){
   const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'assess';
   for(const x of VIEWS)$('#v-'+x).hidden=x!==v;
   $$('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(v==='assess')renderAssess();if(v==='library')renderLib();
+  if(v==='assess')renderAssess();if(v==='library')renderLib();if(v==='brief')renderBrief();
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 function goStep(s){S.step=s;renderStep();save()}
@@ -854,19 +1006,29 @@ $('#rv-list').addEventListener('input',e=>{if(!e.target.matches('.dn'))return;co
 
 /* ---------- step: record ---------- */
 function className(id){return L.classes.find(c=>c.id===id)?.name||''}
+const TB='border="1" cellspacing="0" cellpadding="6"',DOTS='……………………';
+function docHead(t,en){const m=me();return `<div class="rh">${m.logo?`<img src="${esc(m.logo)}" alt="">`:''}<div>${m.school?`<p class="rs">${esc(m.school)}</p>`:''}<h3>${esc(t)} <span class="lat">${esc(en)}</span></h3></div></div>`}
+function kvTable(rows){return `<table class="kv" ${TB}>${rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v||'—')}</td></tr>`).join('')}</table>`}
 function recordParts(){
   const g=gradeOf().g,m=me(),R=S.record;
-  const head=[['الطالب',S.meta.learner],['الصف',className(S.meta.classId)],['التخصص والمستوى',[S.meta.sector,S.meta.level].filter(Boolean).join(' — ')],['الوحدة',S.meta.unit],['المهمة',S.meta.assign],['المقيّم',m.assessor],['التاريخ',R.date]];
+  const head=[['الطالب',S.meta.learner],['الصف',className(S.meta.classId)],['التخصص والمستوى',[S.meta.sector,S.meta.level].filter(Boolean).join(' — ')],['الوحدة',S.meta.unit],['المهمة',S.meta.assign],['تاريخ تسليم العمل',fmtD(R.submitted)],['تاريخ التقييم',fmtD(R.date)],['المقيّم',m.assessor]];
   const rows=S.criteria.map(c=>{const d=S.decisions[c.id]||{};return[c.code,c.text,DECL[d.d||''],d.note||'']});
   const grade=`${GL[g]}${GE[g]?` (${GE[g]})`:''}`;
-  const html=`<h3>سجل تقييم مهمة</h3><table class="kv">${head.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v||'—')}</td></tr>`).join('')}</table><table><thead><tr><th>الرمز</th><th>المعيار</th><th>القرار</th><th>ملاحظة</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="lat">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table><p><b>الدرجة حسب قرارات المقيّم:</b> ${esc(grade)}</p><h4>ملاحظات المقيّم للطالب</h4><p class="pre">${esc(R.feedback||'—')}</p><h4>خطة التحسين</h4><p class="pre">${esc(R.actions||'—')}</p><p>مؤهل لإعادة التسليم: ${R.resub?'نعم':'لا'}</p><p>توقيع المقيّم: ……………………&nbsp;&nbsp; توقيع الطالب: ……………………</p>`;
-  const text=['سجل تقييم مهمة',...head.map(([k,v])=>`${k}: ${v||'—'}`),'',...rows.map(r=>`${r[0]} — ${r[2]}${r[3]?` — ${r[3]}`:''}\n   ${r[1]}`),'',`الدرجة حسب قرارات المقيّم: ${grade}`,'','ملاحظات المقيّم للطالب:',R.feedback||'—','','خطة التحسين:',R.actions||'—','',`مؤهل لإعادة التسليم: ${R.resub?'نعم':'لا'}`].join('\n');
+  const html=`${docHead('سجل قرار التقييم','Assessment Record')}${kvTable(head)}<h4>قرارات المعايير</h4><table ${TB}><thead><tr><th>الرمز</th><th>المعيار</th><th>القرار</th><th>تعليق المقيّم</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="lat">${esc(r[0])}</td><td>${esc(r[1])}</td><td><b>${esc(r[2])}</b></td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table><p><b>الدرجة حسب قرارات المقيّم:</b> ${esc(grade)}</p><h4>ملاحظات المقيّم للطالب</h4><p class="pre">${esc(R.feedback||'—')}</p><h4>خطة التحسين</h4><p class="pre">${esc(R.actions||'—')}</p><p><b>مؤهل لإعادة التسليم:</b> ${R.resub?'نعم':'لا'}</p><h4>الإقرارات والتواقيع</h4><table class="sig" ${TB}><tr><th>الطالب</th><td>أقرّ بأن العمل الذي سلّمته من إنتاجي الشخصي، وأنني ذكرت مصادر كل ما استعنت به.</td><td>التوقيع: ${DOTS}<br>التاريخ: ${DOTS}</td></tr><tr><th>المقيّم${m.assessor?`<br>${esc(m.assessor)}`:''}</th><td>أقرّ بأن هذا التقييم تم وفق معايير الوحدة، وأن الأدلة تعود لهذا الطالب.</td><td>التوقيع: ${DOTS}<br>التاريخ: ${DOTS}</td></tr><tr><th>التحقق الداخلي${m.iv?`<br>${esc(m.iv)}`:''}</th><td>☐ أوافق على قرار التقييم &nbsp; ☐ يحتاج إلى إجراء<br>ملاحظات: ${DOTS}${DOTS}</td><td>التوقيع: ${DOTS}<br>التاريخ: ${DOTS}</td></tr></table>`;
+  const text=[m.school||'','سجل قرار التقييم',...head.map(([k,v])=>`${k}: ${v||'—'}`),'',...rows.map(r=>`${r[0]} — ${r[2]}${r[3]?` — ${r[3]}`:''}\n   ${r[1]}`),'',`الدرجة حسب قرارات المقيّم: ${grade}`,'','ملاحظات المقيّم للطالب:',R.feedback||'—','','خطة التحسين:',R.actions||'—','',`مؤهل لإعادة التسليم: ${R.resub?'نعم':'لا'}`,'',`توقيع الطالب: ${DOTS}   توقيع المقيّم: ${DOTS}   توقيع المحقق الداخلي: ${DOTS}`].filter((x,i)=>i||x).join('\n');
   return{html,text};
 }
+const DOC_CSS='body{font-family:Arial,Tahoma,sans-serif;max-width:820px;margin:24px auto;line-height:1.6;color:#111}table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid #999;padding:6px 8px;text-align:right;vertical-align:top}.kv th{width:1%;white-space:nowrap;background:#f3f3f3}.rh{display:flex;align-items:center;gap:16px;border-bottom:3px solid #111;padding-bottom:10px;margin-bottom:12px}.rh img{max-height:64px;max-width:150px}.rs{margin:0;font-weight:bold}h3{margin:0}h4{border-bottom:1.5px solid #111;margin:18px 0 6px}.pre{white-space:pre-wrap}.lat{direction:ltr;unicode-bidi:isolate}.sig td,.sig th{height:60px}';
+const docPage=(html,title)=>`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${DOC_CSS}</style></head><body>${html}</body></html>`;
+function printDoc(html,title){
+  const r=$('#print-root'),t=document.title;r.innerHTML=`<div class="doc">${html}</div>`;document.title=title;document.body.classList.add('printing');
+  const done=()=>{document.body.classList.remove('printing');document.title=t;r.innerHTML='';removeEventListener('afterprint',done)};
+  addEventListener('afterprint',done);try{print()}catch{done();toast('الطباعة غير متاحة في هذا العرض.')}
+}
 function updatePaper(){$('#paper').innerHTML=recordParts().html;renderCounts()}
-function renderRecord(){const R=S.record;$('#rec-assessor').value=me().assessor||'';$('#rec-date').value=R.date||today();$('#rec-gender').value=R.gender||'m';$('#rec-resub').checked=!!R.resub;$('#rec-feedback').value=R.feedback||'';$('#rec-actions').value=R.actions||'';updatePaper()}
+function renderRecord(){const R=S.record;$('#rec-assessor').value=me().assessor||'';$('#rec-date').value=R.date||today();$('#rec-sub').value=R.submitted||'';renderSchool();$('#rec-gender').value=R.gender||'m';$('#rec-resub').checked=!!R.resub;$('#rec-feedback').value=R.feedback||'';$('#rec-actions').value=R.actions||'';updatePaper()}
 $('#rec-assessor').addEventListener('input',e=>{ls.set(KM,{...me(),assessor:e.target.value});updatePaper()});
-for(const[id,k]of[['rec-date','date'],['rec-gender','gender'],['rec-feedback','feedback'],['rec-actions','actions']])$('#'+id).addEventListener('input',e=>{S.record[k]=e.target.value;updatePaper();save()});
+for(const[id,k]of[['rec-date','date'],['rec-sub','submitted'],['rec-gender','gender'],['rec-feedback','feedback'],['rec-actions','actions']])$('#'+id).addEventListener('input',e=>{S.record[k]=e.target.value;updatePaper();save()});
 $('#rec-resub').addEventListener('change',e=>{S.record.resub=e.target.checked;updatePaper();save()});
 $('#b-fb').onclick=async()=>{
   if(!S.criteria.length){RB.rec.show('لا معايير بعد.','err');return}
@@ -884,7 +1046,52 @@ async function saveFile(name,data,box){
   try{await DL.save({filename:name,data});box?box.show('حُفظ الملف.'):toast('حُفظ الملف.')}
   catch(e){const m=e?.code==='declined'?'أُلغي الحفظ.':'تعذّر حفظ الملف.';box?box.show(m,'err'):toast(m)}
 }
-$('#b-dlrec').onclick=()=>{const p=recordParts();saveFile(`سجل تقييم - ${S.meta.learner||'طالب'}.html`,`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>سجل تقييم</title><style>body{font-family:Arial,sans-serif;max-width:800px;margin:24px auto;line-height:1.6}table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid #999;padding:6px 8px;text-align:right;vertical-align:top}.pre{white-space:pre-wrap}</style></head><body>${p.html}</body></html>`)};
+$('#b-dlrec').onclick=()=>{const p=recordParts(),n=`سجل تقييم - ${S.meta.learner||'طالب'}`;saveFile(n+'.html',docPage(p.html,n))};
+$('#b-printrec').onclick=()=>printDoc(recordParts().html,`سجل تقييم - ${S.meta.learner||'طالب'}`);
+
+/* ---------- school letterhead ---------- */
+function schoolBlock(p){return `<details class="sch" data-sch><summary>بيانات المدرسة في الترويسة (الاسم والشعار)</summary><div class="g2"><div><label for="${p}-sn">اسم المدرسة</label><input id="${p}-sn" data-sc="school"></div><div><label for="${p}-iv">المحقق الداخلي (اختياري)</label><input id="${p}-iv" data-sc="iv"></div></div><div class="row"><label class="btn">ارفع شعار المدرسة<input type="file" data-sc="logo" accept="image/png,image/jpeg,image/webp" class="vh"></label><button type="button" class="btn" data-sc="rmlogo">أزل الشعار</button></div></details>`}
+$('#sch-rec').innerHTML=schoolBlock('rs');$('#sch-br').innerHTML=schoolBlock('bs');
+function renderSchool(){const m=me();$$('[data-sc=school]').forEach(i=>{if(document.activeElement!==i)i.value=m.school||''});$$('[data-sc=iv]').forEach(i=>{if(document.activeElement!==i)i.value=m.iv||''});$$('[data-sc=rmlogo]').forEach(b=>b.hidden=!m.logo);$$('[data-sch]').forEach(d=>{if(!m.school&&!d.dataset.touched)d.open=true})}
+function schoolChanged(){renderSchool();if(!$('#s-record').hidden)updatePaper();const B=S.brief;if(B?.out&&!B.edited){B.html=briefHTML();if(!$('#v-brief').hidden)renderBrief();save()}}
+async function logoData(f){const im=await createImageBitmap(f);let h=Math.min(180,im.height),w=Math.round(im.width*h/im.height);if(w>540){w=540;h=Math.round(im.height*w/im.width)}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);return c.toDataURL('image/png')}
+document.addEventListener('input',e=>{const k=e.target.dataset?.sc;if(k!=='school'&&k!=='iv')return;ls.set(KM,{...me(),[k]:e.target.value});schoolChanged()});
+document.addEventListener('toggle',e=>{if(e.target.matches?.('[data-sch]'))e.target.dataset.touched=1},true);
+document.addEventListener('change',async e=>{if(e.target.dataset?.sc!=='logo')return;const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=await logoData(f);if(!ls.set(KM,{...me(),logo:d})){toast('الشعار كبير جداً. جرّب صورة أصغر.');return}schoolChanged();toast('أُضيف الشعار.')}catch{toast('تعذّرت قراءة الصورة.')}});
+document.addEventListener('click',e=>{if(e.target.dataset?.sc!=='rmlogo')return;const m=me();delete m.logo;ls.set(KM,m);schoolChanged()});
+
+/* ---------- assignment brief ---------- */
+const BF=['sector','level','unit','aim','title','assessor','issue','due','crit','idea'];
+const BANDL={P:'نجاح',M:'استحقاق',D:'امتياز',L1:'المستوى 1',X:''};
+function BR(){if(!S.brief)S.brief={f:{sector:S.meta.sector,level:S.meta.level,unit:S.meta.unit,aim:'',title:S.meta.assign,assessor:me().assessor||'',issue:today(),due:'',crit:S.criteria.map(c=>`${c.code} ${c.text}`).join('\n'),idea:''},out:null,html:'',edited:false};return S.brief}
+function normBrief(r){const o=x=>String(x??'').trim();return{title:o(r?.title),scenario:o(r?.scenario),tasks:(Array.isArray(r?.tasks)?r.tasks:[]).map(t=>({title:o(t?.title).replace(/^(?:المهمة|Task)\s*[^\s:：\-–]*\s*[:：\-–]\s*/i,''),instructions:o(t?.instructions),criteria:arr(t?.criteria),evidence:o(t?.evidence)})).filter(t=>t.title||t.instructions),evidence:arr(r?.evidence),criteria:(Array.isArray(r?.criteria)?r.criteria:[]).map(c=>({code:o(c?.code),text:o(c?.text)})).filter(c=>c.text),advice:arr(r?.advice),sources:arr(r?.sources)}}
+const lis=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+function briefHTML(){
+  const B=BR(),f=B.f,o=B.out;if(!o)return'';const m=me();
+  const head=[['التخصص والمستوى',[f.sector,f.level].filter(Boolean).join(' — ')],['الوحدة',f.unit],['هدف التعلم',f.aim],['عنوان المهمة',o.title||f.title],['المقيّم',f.assessor||m.assessor],['المحقق الداخلي',m.iv],['تاريخ التسليم للطلاب',fmtD(f.issue)],['الموعد النهائي للتسليم',fmtD(f.due)]];
+  return `${docHead('موجز المهمة','Assignment Brief')}${kvTable(head)}<h4>السيناريو المهني</h4><p class="pre">${esc(o.scenario)}</p><h4>المهام</h4>${o.tasks.map((t,i)=>`<h5>المهمة ${i+1}: ${esc(t.title)}</h5><p class="pre">${esc(t.instructions)}</p>${t.criteria.length?`<p><b>المعايير التي تغطيها:</b> <span class="lat">${esc(t.criteria.join(' · '))}</span></p>`:''}${t.evidence?`<p><b>الدليل المطلوب:</b> ${esc(t.evidence)}</p>`:''}`).join('')}${o.evidence.length?`<h4>ما يجب تسليمه</h4>${lis(o.evidence)}`:''}<h4>معايير التقييم</h4><table ${TB}><thead><tr><th>الرمز</th><th>المعيار</th><th>المستوى</th></tr></thead><tbody>${o.criteria.map(c=>`<tr><td class="lat">${esc(c.code)}</td><td>${esc(c.text)}</td><td>${esc(BANDL[band(c.code)]||'')}</td></tr>`).join('')}</tbody></table>${o.advice.length?`<h4>للوصول إلى الاستحقاق والامتياز</h4>${lis(o.advice)}`:''}${o.sources.length?`<h4>مصادر مقترحة</h4>${lis(o.sources)}`:''}<h4>إقرار الطالب</h4><p>أقرّ بأن العمل الذي سأسلّمه من إنتاجي الشخصي، وأنني سأذكر مصادر كل ما أستعين به.</p><p>اسم الطالب: ${DOTS} &nbsp; التوقيع: ${DOTS} &nbsp; التاريخ: ${DOTS}</p>`;
+}
+function renderBrief(){
+  const B=BR();for(const k of BF){const el=$('#br-'+k);if(el&&document.activeElement!==el)el.value=B.f[k]||''}
+  const has=!!B.out;for(const id of['br-acts','br-paper','br-hint'])$('#'+id).hidden=!has;
+  if(has){if(!B.html)B.html=briefHTML();if($('#br-paper').innerHTML!==B.html)$('#br-paper').innerHTML=B.html}
+  renderSchool();
+}
+$('#v-brief').addEventListener('input',e=>{const k=e.target.dataset?.bf;if(!k)return;BR().f[k]=e.target.value;save()});
+$('#br-paper').addEventListener('input',()=>{const B=BR();B.html=$('#br-paper').innerHTML;B.edited=true;save()});
+$('#br-take').onclick=()=>{if(!S.criteria.length){toast('لا معايير في مساحة التقييم بعد.');return}const f=BR().f;f.crit=S.criteria.map(c=>`${c.code} ${c.text}`).join('\n');for(const k of['sector','level','unit'])if(!f[k])f[k]=S.meta[k];if(!f.title)f.title=S.meta.assign;renderBrief();save();toast('أُخذت المعايير من مساحة التقييم.')};
+$('#br-go').onclick=async()=>{
+  const B=BR(),f=B.f;if(!String(f.crit||'').trim()){RB.br.show('اكتب المعايير التي تغطيها المهمة، أو خذها من مساحة التقييم.','err');return}
+  if(B.out&&B.edited&&!(await confirmBox('كتابة موجز جديد تمسح تعديلاتك على الموجز الحالي. متابعة؟','اكتب موجزاً جديداً')))return;
+  const res=await ask(RB.br,(s,signal,box)=>s.json(P.brief(f),{signal,onText:({text})=>box.text(`يكتب الموجز… ${text.length} حرف`)}));
+  if(!res)return;const o=normBrief(res);
+  if(!o.tasks.length||!o.scenario){RB.br.show('وصل رد ناقص. اضغط الزر مرة أخرى.','err');return}
+  B.out=o;B.edited=false;B.html=briefHTML();renderBrief();save();RB.br.show('جاهز. راجعه وعدّل عليه مباشرة قبل الطباعة.');
+  $('#br-paper').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+};
+$('#br-print').onclick=()=>printDoc($('#br-paper').innerHTML,`موجز المهمة - ${BR().out?.title||''}`);
+$('#br-copy').onclick=()=>{const p=$('#br-paper');copy(p.innerText,`<div dir="rtl" style="font-family:Arial,sans-serif">${p.innerHTML}</div>`)};
+$('#br-use').onclick=async()=>{const B=BR(),o=B.out;if(!o?.criteria.length){toast('لا معايير في الموجز.');return}if(await replaceCriteria(o.criteria.map(c=>({id:uid(),code:c.code,text:c.text})),{unit:B.f.unit,assign:o.title||B.f.title,sector:B.f.sector,level:B.f.level})){S.step='crit';save();location.hash='#assess';toast('نُقلت معايير الموجز إلى مساحة التقييم.')}};
 
 /* ---------- save / next / reset ---------- */
 function taskKey(r){return[r.meta?.unit,r.meta?.assign].filter(Boolean).join(' — ')||'مهمة بلا اسم'}
@@ -1002,6 +1209,7 @@ function start(d){
   S=valid(d?.S)?merge(d.S):valid(draft)?merge(draft):demo();
   S.files=S.files.filter(f=>f.kind!=='img'&&f.kind!=='busy');
   $('#u-src').value=S.unpackSrc||'';renderUnpack();renderVerbs();route();
+  if(!IN_CLAUDE){if(AUTH){unlock();refreshStatus()}else lockOut('')}
 }
 window.claude?.hot?.snapshot?.(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
