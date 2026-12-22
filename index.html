@@ -167,6 +167,20 @@ footer p{max-width:80ch}
 .doc[contenteditable=true]{outline:none}
 .doc[contenteditable=true]:focus{box-shadow:0 0 0 2px var(--red)}
 #print-root{display:none}
+.checks{list-style:none;padding:0;margin:8px 0 0}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.checks .ck{font-weight:800}.checks .bad .ck,.checks .bad{color:var(--red)}
+.ivq{padding:12px 0;border-bottom:1px solid var(--line)}
+.ivq>p{margin:0 0 8px;font-weight:500}
+.ivq .ai{font-size:14px;color:var(--mut);margin:6px 0 0}
+.ivq input{margin-top:8px;font-size:15px;padding:8px 10px}
+.yn{display:flex;flex-wrap:wrap}
+.yn button{min-width:84px;border-inline-end-width:0}.yn button:last-child{border-inline-end-width:1.5px}
+.yn button[aria-pressed=true][data-a=y]{background:var(--ink);color:var(--bg)}
+.yn button[aria-pressed=true][data-a=n]{background:var(--red);border-color:var(--red);color:#fff}
+.bt-name{min-width:160px}
+.st{font-size:14px;font-weight:700}.st.err{color:var(--red)}.st.busy{color:var(--mut)}
+h2.sep{margin-top:48px;padding-top:24px;border-top:3px solid var(--ink)}
 .acct{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-inline-start:auto;font-size:14px}
 .quota{font-weight:700;padding:4px 10px;border:1.5px solid var(--ink)}
 .quota.low{border-color:var(--red);color:var(--red)}
@@ -213,7 +227,7 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
   <div class="wrap top">
     <a class="brand" href="#assess"><b>مِحَكّ</b><span>مساعد تقييم أعمال طلاب البيتك · الأردن</span></a>
     <nav aria-label="الأقسام">
-      <a href="#assess">التقييم</a><a href="#unpack">مفكك المعايير</a><a href="#brief">موجز المهمة</a><a href="#library">المكتبة</a><a href="#pdf">أدوات PDF</a><a href="#about">كيف يعمل</a>
+      <a href="#assess">التقييم</a><a href="#batch">تقييم صف</a><a href="#unpack">مفكك المعايير</a><a href="#brief">موجز المهمة</a><a href="#library">المكتبة</a><a href="#pdf">أدوات PDF</a><a href="#about">كيف يعمل</a>
     </nav>
     <div class="acct m-web" id="acct" hidden><span class="quota" id="quota" title="عدد التحليلات الذكية المتبقية لك اليوم"></span><span class="who" id="who"></span><button type="button" class="lnk" id="b-out">خروج</button></div>
   </div>
@@ -240,6 +254,7 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
     <button type="button" role="tab" data-step="work">عمل الطالب <small id="n-work"></small></button>
     <button type="button" role="tab" data-step="review">المراجعة والقرار <small id="n-review" class="lat"></small></button>
     <button type="button" role="tab" data-step="record">سجل التقييم <small id="n-record" class="lat"></small></button>
+    <button type="button" role="tab" data-step="iv">التحقق الداخلي <small id="n-iv" class="lat"></small></button>
   </div>
   <p id="demo-note" class="note" hidden><b>مثال توضيحي ببيانات وهمية</b> لترى شكل المراجعة. اضغط «ابدأ من الصفر» لتقييم حقيقي.</p>
 
@@ -304,7 +319,7 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
       <div>
         <div id="overall"></div>
         <div id="rv-list"></div>
-        <div class="row"><button type="button" class="btn ink" data-go="record">التالي: سجل التقييم</button></div>
+        <div class="row"><button type="button" class="btn" id="b-adopt" hidden>ضع الاقتراحات الواضحة كقرارات مبدئية</button><button type="button" class="btn ink" data-go="record">التالي: سجل التقييم</button></div>
       </div>
       <aside aria-label="نص عمل الطالب"><div class="viewer" id="viewer" tabindex="0"></div></aside>
     </div>
@@ -335,11 +350,73 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
           <button type="button" class="btn" id="b-copyrec">انسخ لـ Word</button>
           <button type="button" class="btn" id="b-dlrec" hidden>نزّل كصفحة</button>
           <button type="button" class="btn" id="b-save2">احفظ في المكتبة</button>
+          <button type="button" class="btn" data-go="iv">التالي: التحقق الداخلي</button>
         </div>
         <p class="hint">للحصول على ملف PDF: اضغط «اطبع / احفظ PDF» ثم اختر «حفظ بتنسيق PDF» من نافذة الطباعة.</p>
       </div>
     </div>
   </div>
+
+  <div class="step" id="s-iv" hidden>
+    <div class="cols">
+      <div>
+        <h2>فحص آلي قبل التحقق</h2>
+        <p class="hint">يراجع اتساق القرارات والسجل قبل أن يراه المحقق الداخلي. لا يستخدم الذكاء الاصطناعي ولا يُحسب من رصيدك.</p>
+        <ul class="checks" id="iv-checks"></ul>
+        <h2>نموذج التحقق الداخلي لقرار التقييم</h2>
+        <p class="hint">يعبّئه المحقق الداخلي (IV) بعد مراجعة عمل الطالب وقرارات المقيّم، ثم يُطبع ويوقَّع.</p>
+        <div class="g2">
+          <div><label for="iv-name">المحقق الداخلي</label><input id="iv-name" data-sc="iv" autocomplete="off"></div>
+          <div><label for="iv-date">تاريخ التحقق</label><input id="iv-date" type="date"></div>
+        </div>
+        <div id="iv-qs"></div>
+        <label for="iv-comments">ملاحظات المحقق للمقيّم</label>
+        <textarea id="iv-comments" rows="4"></textarea>
+        <label for="iv-action">الإجراء المطلوب من المقيّم (إن وجد)</label>
+        <textarea id="iv-action" rows="2"></textarea>
+        <div class="g2">
+          <div><label for="iv-target">الموعد المستهدف للإجراء</label><input id="iv-target" type="date"></div>
+          <div><label class="chk"><input type="checkbox" id="iv-done"> نُفِّذ الإجراء</label></div>
+        </div>
+      </div>
+      <div>
+        <div class="paper doc" id="iv-paper"></div>
+        <div class="row">
+          <button type="button" class="btn ink" id="iv-print">اطبع / احفظ PDF</button>
+          <button type="button" class="btn" id="iv-copy">انسخ لـ Word</button>
+          <button type="button" class="btn" id="b-save3">احفظ في المكتبة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="v-batch" class="view" hidden>
+  <h1>تقييم صف كامل</h1>
+  <p class="lead">ارفع أعمال طلاب الصف دفعة واحدة، ملفاً لكل طالب، فيربط الذكاء الاصطناعي الأدلة ويقترح الأحكام لكل طالب بالمعايير نفسها. بعدها تراجع كل طالب وتقرر بنفسك.</p>
+  <p class="note ai-note"><b>التحليل بالذكاء الاصطناعي غير متاح الآن.</b></p>
+  <div class="cols">
+    <div>
+      <h2>١. المهمة والمعايير</h2>
+      <div class="ov" id="bt-crit"></div>
+      <div class="row"><a class="btn" href="#assess" id="bt-edit">عدّل المعايير في مساحة التقييم</a></div>
+      <label for="bt-class">الصف</label>
+      <select id="bt-class"></select>
+      <label class="chk"><input type="checkbox" id="bt-deep"> تحليل أعمق (أبطأ وأدق)</label>
+    </div>
+    <div>
+      <h2>٢. أعمال الطلاب</h2>
+      <label class="drop" for="bt-in" id="bt-drop"><b>أفلت ملفات الطلاب هنا أو اضغط للاختيار</b><span>ملف لكل طالب، واسم الملف هو اسم الطالب (مثل: سارة خالد.pdf). PDF، ‏Word، ‏PowerPoint، نص أو صورة.</span></label>
+      <input type="file" id="bt-in" multiple accept=".pdf,.docx,.pptx,.txt,.md,image/jpeg,image/png,image/webp" class="vh">
+      <p class="hint">إذا كان عمل الطالب في عدة ملفات، ادمجها أولاً من «أدوات PDF» أو قيّمه من مساحة التقييم.</p>
+    </div>
+  </div>
+  <h2>٣. التحليل والمراجعة</h2>
+  <table class="stack"><thead><tr><th>الطالب</th><th>الملف</th><th>الحالة</th><th>الدرجة</th><th>إجراء</th></tr></thead><tbody id="bt-rows"></tbody></table>
+  <p class="stats" id="bt-stats"></p>
+  <div class="row"><button type="button" class="btn red" id="bt-go">حلّل الأعمال الجاهزة</button><button type="button" class="btn" id="bt-clear">امسح القائمة</button></div>
+  <div class="run" id="rb-bt" hidden><span class="dot"></span><span class="msg"></span><span class="t lat"></span><button type="button">إيقاف</button></div>
+  <p class="hint">كل طالب يُحسب تحليلاً واحداً من رصيدك اليومي. تُحفظ النتائج في المكتبة «بانتظار قرارك»، ولا تُعتمد أي درجة قبل أن تقرر بنفسك. الملفات تبقى في هذه الصفحة فقط: إذا أغلقتها تبقى النتائج في المكتبة، لكن عرض الأدلة داخل العمل يحتاج رفع الملف من جديد.</p>
 </section>
 
 <section id="v-unpack" class="view" hidden>
@@ -398,6 +475,41 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
     <button type="button" class="btn" id="br-use">قيّم بهذه المعايير</button>
   </div>
   <p class="hint" id="br-hint" hidden>اكتب داخل الموجز مباشرة لتعديل أي جملة قبل الطباعة.</p>
+
+  <h2 class="sep">التحقق الداخلي لموجز المهمة</h2>
+  <p class="lead">قبل توزيع أي موجز على الطلاب يراجعه محقق داخلي. افحص الموجز الذي كتبته هنا، أو أي موجز جاهز من ملف.</p>
+  <div class="cols">
+    <div>
+      <label for="biv-src">نص الموجز المراد فحصه</label>
+      <textarea id="biv-src" rows="7" placeholder="الصق نص الموجز هنا، أو خذه من الموجز أعلاه، أو ارفع ملفه."></textarea>
+      <div class="row">
+        <button type="button" class="btn" id="biv-take">خذ الموجز أعلاه</button>
+        <label class="btn">ارفع ملف الموجز<input type="file" id="biv-file" accept=".pdf,.docx,.pptx,.txt,.md" class="vh"></label>
+        <button type="button" class="btn red" id="biv-go">افحص الموجز</button>
+      </div>
+      <div class="run" id="rb-biv" hidden><span class="dot"></span><span class="msg"></span><span class="t lat"></span><button type="button">إيقاف</button></div>
+      <div class="g2">
+        <div><label for="biv-name">المحقق الداخلي</label><input id="biv-name" data-sc="iv" autocomplete="off"></div>
+        <div><label for="biv-date">تاريخ التحقق</label><input id="biv-date" type="date"></div>
+      </div>
+      <div id="biv-qs"></div>
+      <label for="biv-comments">ملاحظات المحقق</label>
+      <textarea id="biv-comments" rows="3"></textarea>
+      <label for="biv-action">الإجراء المطلوب قبل التوزيع</label>
+      <textarea id="biv-action" rows="3"></textarea>
+      <div class="g2">
+        <div><label for="biv-target">الموعد المستهدف</label><input id="biv-target" type="date"></div>
+        <div><label class="chk"><input type="checkbox" id="biv-ok"> الموجز معتمد للتوزيع</label></div>
+      </div>
+    </div>
+    <div>
+      <div class="paper doc" id="biv-paper"></div>
+      <div class="row">
+        <button type="button" class="btn ink" id="biv-print">اطبع / احفظ PDF</button>
+        <button type="button" class="btn" id="biv-copy">انسخ لـ Word</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="v-library" class="view" hidden>
@@ -469,6 +581,8 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
     <li><b>عمل الطالب</b>ارفع PDF أو Word أو PowerPoint أو صوراً للعمل العملي. تُقرأ الملفات داخل متصفحك، وتختار الصفحات التي تريدها.</li>
     <li><b>الأدلة والاقتراح</b>يقتبس الذكاء الاصطناعي المواضع التي تدعم كل معيار، ويقترح «محقق» أو «جزئي» أو «غير محقق» مع السبب وما ينقص. كل اقتباس يُطابَق تلقائياً مع نص العمل، وما لا يطابق يُعلَّم لتتحقق منه.</li>
     <li><b>قرارك والسجل</b>تقرر أنت كل معيار، فتُحسب الدرجة، وتحصل على سجل قرار تقييم رسمي بترويسة مدرستك وإقرارات وتواقيع الطالب والمقيّم والمحقق الداخلي، جاهز للطباعة أو الحفظ PDF.</li>
+    <li><b>التحقق الداخلي</b>نموذج «التحقق الداخلي لقرار التقييم» لكل طالب مع فحص آلي لاتساق القرارات، ونموذج «التحقق الداخلي لموجز المهمة» مع فحص ذكي للموجز قبل توزيعه.</li>
+    <li><b>تقييم صف كامل</b>ارفع أعمال الصف دفعة واحدة، فتُحلَّل واحداً تلو الآخر وتُحفظ في المكتبة بانتظار قرارك.</li>
     <li><b>موجز المهمة</b>اكتب الوحدة والمعايير، فيكتب لك موجز مهمة كاملاً بسيناريو مهني من بيئة الأردن ومهام مرتبطة بكل معيار، تعدّله ثم تطبعه للطلاب.</li>
   </ul>
   <h2>أسئلة سريعة</h2>
@@ -543,7 +657,7 @@ const VERBS=[
 ['Critically evaluate','قيّم تقييماً ناقداً','قيّم بعمق مع مساءلة الافتراضات والمصادر والقيود، وبحكم مستقل مدعوم.','D']];
 
 /* ---------- state ---------- */
-function blank(){return{step:'crit',meta:{learner:'',classId:'',unit:'',assign:'',sector:'',level:''},critSrc:'',criteria:[],files:[],workText:'',deep:false,results:null,decisions:{},record:{date:today(),submitted:'',feedback:'',actions:'',resub:false,gender:'m'},recordId:null,unpack:null,unpackSrc:'',brief:null}}
+function blank(){return{step:'crit',meta:{learner:'',classId:'',unit:'',assign:'',sector:'',level:''},critSrc:'',criteria:[],files:[],workText:'',deep:false,results:null,decisions:{},record:{date:today(),submitted:'',feedback:'',actions:'',resub:false,gender:'m'},recordId:null,unpack:null,unpackSrc:'',brief:null,iv:{date:'',a:{},comments:'',action:'',target:'',done:false},biv:null}}
 const DEMO_WORK=`دليل السلامة في صالون الأظافر
 إعداد: سارة خالد
 
@@ -576,7 +690,7 @@ function demo(){
   return s;
 }
 function valid(s){return s&&typeof s==='object'&&Array.isArray(s.criteria)&&Array.isArray(s.files)&&s.meta&&s.record}
-function merge(s){const b=blank();return{...b,...s,meta:{...b.meta,...s.meta},record:{...b.record,...s.record},decisions:s.decisions||{}}}
+function merge(s){const b=blank();return{...b,...s,meta:{...b.meta,...s.meta},record:{...b.record,...s.record},decisions:s.decisions||{},iv:{...b.iv,...(s.iv||{}),a:{...(s.iv?.a||{})}}}}
 
 let S=null;
 let L=ls.get(KL);if(!L||!Array.isArray(L.records)||!Array.isArray(L.classes))L={classes:[],records:[]};
@@ -600,7 +714,7 @@ function runBox(el){
     stop(){clearInterval(iv);t.textContent='';stop.hidden=true;if(el.dataset.s==='busy'){el.dataset.s='ok';msg.textContent=''}}
   };
 }
-const RB={crit:runBox($('#rb-crit')),link:runBox($('#rb-link')),rec:runBox($('#rb-rec')),unp:runBox($('#rb-unp')),x:runBox($('#rb-x')),m:runBox($('#rb-m')),br:runBox($('#rb-br'))};
+const RB={crit:runBox($('#rb-crit')),link:runBox($('#rb-link')),rec:runBox($('#rb-rec')),unp:runBox($('#rb-unp')),x:runBox($('#rb-x')),m:runBox($('#rb-m')),br:runBox($('#rb-br')),biv:runBox($('#rb-biv')),bt:runBox($('#rb-bt'))};
 async function copy(text,html){
   try{
     if(html&&window.ClipboardItem&&navigator.clipboard?.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})])}
@@ -776,19 +890,35 @@ Rules:
 - criteria: every criterion exactly as given, with its code and its full wording verbatim in its original language.
 - advice: 2 to 4 short tips on what reaches Merit and Distinction.
 - sources: 2 to 5 kinds of sources or resources to use; never invent web addresses, book titles or authors.
-- Write everything except codes in clear Modern Standard Arabic. Do not mention artificial intelligence.`
+- Write everything except codes in clear Modern Standard Arabic. Do not mention artificial intelligence.`,
+biv:src=>`You are an experienced BTEC internal verifier at a school in Jordan. Check this assignment brief before it is issued to learners.
+BRIEF (Arabic or English):
+<<<
+${String(src).slice(0,60000)}
+>>>
+Answer each check with "yes", "no" or "partly", and give a short note in Modern Standard Arabic saying why (quote the brief briefly when useful):
+${BIVQ.map(q=>`- ${q.id}: ${q.en}`).join('\n')}
+Reply with only JSON:
+{"checks":[{"id":"","answer":"yes|no|partly","note":""}],"summary":"","fixes":[""]}
+- Include every check once, with exactly these ids: ${BIVQ.map(q=>q.id).join(', ')}.
+- summary: one or two sentences with your overall judgement.
+- fixes: the concrete changes needed before the brief is issued, most important first; [] if none.
+Judge only what is in the text. Be strict but fair. If a date is missing, answer "no" for dates.`
 };
 
 /* ---------- grading ---------- */
 function band(code){const c=key(code);const m=c.match(/[PMD](?=\d)/g);if(m)return m[m.length-1];if(/^1[A-Z]*\.?\d/.test(c))return'L1';return'X'}
-function gradeOf(){
-  const by={P:[],M:[],D:[],L1:[]};let n=0,dec=0;
-  for(const c of S.criteria){const d=S.decisions[c.id]?.d||'';n++;if(d)dec++;const b=band(c.code);if(by[b])by[b].push(d==='met')}
-  if(!n)return{g:'-',n,dec};
+function gradeCalc(crit,isMet){
+  if(!crit.length)return'-';
+  const by={P:[],M:[],D:[],L1:[]};for(const c of crit){const b=band(c.code);if(by[b])by[b].push(!!isMet(c))}
   const all=a=>a.length>0&&a.every(Boolean);
-  let g;if(!all(by.P))g=all(by.L1)?'L1':'U';else if(!all(by.M))g='P';else if(all(by.D))g='D';else g='M';
-  return{g,n,dec};
+  if(!all(by.P))return all(by.L1)?'L1':'U';if(!all(by.M))return'P';return all(by.D)?'D':'M';
 }
+function gradeOf(){
+  const n=S.criteria.length,dec=S.criteria.filter(c=>S.decisions[c.id]?.d).length;
+  return{g:gradeCalc(S.criteria,c=>S.decisions[c.id]?.d==='met'),n,dec};
+}
+const aimOf=code=>key(code).replace(/[PMD]\d+[A-Z]?$/,'');
 
 /* ---------- files ---------- */
 const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
@@ -864,19 +994,19 @@ function findQuote(text,q){
 }
 
 /* ---------- routing & steps ---------- */
-const VIEWS=['assess','unpack','brief','library','pdf','about'];
+const VIEWS=['assess','batch','unpack','brief','library','pdf','about'];
 function route(){
   const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'assess';
   for(const x of VIEWS)$('#v-'+x).hidden=x!==v;
   $$('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(v==='assess')renderAssess();if(v==='library')renderLib();if(v==='brief')renderBrief();
+  if(v==='assess')renderAssess();if(v==='library')renderLib();if(v==='brief')renderBrief();if(v==='batch')renderBatch();
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 function goStep(s){S.step=s;renderStep();save()}
 function renderStep(){
   $$('.steps [data-step]').forEach(b=>b.setAttribute('aria-selected',b.dataset.step===S.step));
-  for(const s of['crit','work','review','record'])$('#s-'+s).hidden=s!==S.step;
-  ({crit:renderCrit,work:renderWork,review:renderReview,record:renderRecord})[S.step]?.();
+  for(const s of['crit','work','review','record','iv'])$('#s-'+s).hidden=s!==S.step;
+  ({crit:renderCrit,work:renderWork,review:renderReview,record:renderRecord,iv:renderIV})[S.step]?.();
 }
 function renderAssess(){
   for(const[id,k]of Object.entries(MF))$('#'+id).value=S.meta[k]||'';
@@ -888,6 +1018,7 @@ function renderCounts(){
   $('#n-work').textContent=[w?`${w} كلمة`:'',im?`${im} صورة`:''].filter(Boolean).join(' · ');
   $('#n-review').textContent=g.n?`${g.dec}/${g.n}`:'';
   $('#n-record').textContent=g.g!=='-'?g.g:'';
+  const ia=IVQ.filter(q=>S.iv?.a?.[q.id]).length;$('#n-iv').textContent=ia?`${ia}/${IVQ.length}`:'';
   $('#ctx').textContent=[S.meta.learner||'طالب بلا اسم',S.meta.unit,S.meta.assign].filter(Boolean).join(' · ');
   $('#demo-note').hidden=!S.results?.demo;
 }
@@ -956,23 +1087,28 @@ $('#work-files').addEventListener('click',e=>{const id=e.target.closest('[data-r
 $('#work-files').addEventListener('input',e=>{const f=S.files.find(x=>x.id===e.target.dataset.rng);if(!f)return;f.range=e.target.value;renderStats();renderCounts();save()});
 $('#work-text').addEventListener('input',e=>{S.workText=e.target.value;renderStats();renderCounts();save()});
 $('#deep').addEventListener('change',e=>{S.deep=e.target.checked;save()});
+function fitText(t){let cut=false;const enc=new TextEncoder();let b=enc.encode(t).length;while(b>190000){t=t.slice(0,Math.floor(t.length*190000/b*.97));b=enc.encode(t).length;cut=true}return{t,cut}}
+function parseLink(res){
+  const V=['met','partial','not_met'],C=['high','medium','low'],byCode={};
+  for(const r of Array.isArray(res?.criteria)?res.criteria:[]){const code=key(r?.code);if(!code)continue;byCode[code]={verdict:V.includes(r.verdict)?r.verdict:'partial',confidence:C.includes(r.confidence)?r.confidence:'medium',rationale:String(r.rationale||''),gaps:String(r.gaps||''),evidence:(Array.isArray(r.evidence)?r.evidence:[]).slice(0,4).map(e=>({quote:String(e?.quote||''),where:String(e?.where||''),note:String(e?.note||'')}))}}
+  if(!Object.keys(byCode).length)return null;
+  return{demo:false,byCode,overall:{summary:String(res.overall?.summary||''),strengths:arr(res.overall?.strengths),improvements:arr(res.overall?.improvements)},integrity:String(res.integrity||'')};
+}
 $('#b-link').onclick=async()=>{
   if(!S.criteria.length){RB.link.show('أضف معايير المهمة أولاً من خطوة «المعايير».','err');return}
   if(S.files.some(f=>f.kind==='busy')){RB.link.show('انتظر حتى تنتهي قراءة الملفات.','err');return}
   let t=corpus();const imgs=workImages();
   if(!t.trim()&&!imgs.length){RB.link.show('ارفع عمل الطالب أو الصق نصه أولاً.','err');return}
-  let cut=false;const enc=new TextEncoder();let b=enc.encode(t).length;
-  while(b>190000){t=t.slice(0,Math.floor(t.length*190000/b*.97));b=enc.encode(t).length;cut=true}
+  let cut;({t,cut}=fitText(t));
   let images=[],imgNote='';
   if(imgs.length){const max=LIM?.images?.maxCount||0;if(!max)imgNote='لم تُرسل الصور: إرسال الصور غير متاح في هذا العرض.';else{images=imgs.slice(0,max);if(imgs.length>max)imgNote=`أُرسلت أول ${max} صور فقط من ${imgs.length}.`}}
   if(!t.trim()&&!images.length){RB.link.show('العمل صور فقط، وإرسال الصور غير متاح هنا.','err');return}
   const opts={modelTier:S.deep?'complex':'default'};if(images.length)opts.images=images.map(x=>x.blob);
   const res=await ask(RB.link,(s,signal,box)=>s.json(P.link(t,images.map(x=>x.label)),{...opts,signal,onText:({text})=>box.text(`يكتب التحليل… ${text.length} حرف`)}));
   if(!res)return;
-  const V=['met','partial','not_met'],C=['high','medium','low'],byCode={};
-  for(const r of Array.isArray(res.criteria)?res.criteria:[]){const code=key(r?.code);if(!code)continue;byCode[code]={verdict:V.includes(r.verdict)?r.verdict:'partial',confidence:C.includes(r.confidence)?r.confidence:'medium',rationale:String(r.rationale||''),gaps:String(r.gaps||''),evidence:(Array.isArray(r.evidence)?r.evidence:[]).slice(0,4).map(e=>({quote:String(e?.quote||''),where:String(e?.where||''),note:String(e?.note||'')}))}}
-  if(!Object.keys(byCode).length){RB.link.show('وصل رد بلا نتائج. جرّب مرة أخرى.','err');return}
-  S.results={demo:false,byCode,overall:{summary:String(res.overall?.summary||''),strengths:arr(res.overall?.strengths),improvements:arr(res.overall?.improvements)},integrity:String(res.integrity||''),cut,imgNote};
+  const R=parseLink(res);
+  if(!R){RB.link.show('وصل رد بلا نتائج. جرّب مرة أخرى.','err');return}
+  S.results={...R,cut,imgNote};
   save();RB.link.show('اكتمل التحليل.');goStep('review');scrollTo(0,$('#gbar').offsetTop-20);
 };
 
@@ -993,6 +1129,7 @@ function renderReview(){
   renderGbar();CORP=corpus();const R=S.results;
   $('#overall').innerHTML=!R?'<p class="empty">لم يُحلَّل عمل بعد. يمكنك اتخاذ القرارات يدوياً هنا، أو ارجع إلى «عمل الطالب» واضغط «اربط الأدلة واقترح الأحكام».</p>':`<div class="ov">${R.overall?.summary?`<p>${esc(R.overall.summary)}</p>`:''}${ul('نقاط القوة',R.overall?.strengths)}${ul('ما يحتاج تحسيناً',R.overall?.improvements)}${R.integrity?`<p class="warn"><b>إشارات تستحق التحقق من الأصالة:</b> ${esc(R.integrity)}</p>`:''}${R.cut?'<p class="warn">العمل طويل، فحُلِّل أوله فقط. اختر صفحات أقل لتحليل الباقي.</p>':''}${R.imgNote?`<p class="hint">${esc(R.imgNote)}</p>`:''}</div>`;
   $('#rv-list').innerHTML=S.criteria.map(cardHTML).join('')||'<p class="empty">أضف المعايير أولاً.</p>';
+  $('#b-adopt').hidden=!R||R.demo;
   $('#viewer').textContent=CORP||(S.recordId?'نص العمل لا يُحفظ في المكتبة. أعد رفع الملف لعرض الأدلة في مكانها.':'لا يوجد نص عمل محمّل.');
 }
 $('#rv-list').addEventListener('click',e=>{
@@ -1053,7 +1190,7 @@ $('#b-printrec').onclick=()=>printDoc(recordParts().html,`سجل تقييم - ${
 function schoolBlock(p){return `<details class="sch" data-sch><summary>بيانات المدرسة في الترويسة (الاسم والشعار)</summary><div class="g2"><div><label for="${p}-sn">اسم المدرسة</label><input id="${p}-sn" data-sc="school"></div><div><label for="${p}-iv">المحقق الداخلي (اختياري)</label><input id="${p}-iv" data-sc="iv"></div></div><div class="row"><label class="btn">ارفع شعار المدرسة<input type="file" data-sc="logo" accept="image/png,image/jpeg,image/webp" class="vh"></label><button type="button" class="btn" data-sc="rmlogo">أزل الشعار</button></div></details>`}
 $('#sch-rec').innerHTML=schoolBlock('rs');$('#sch-br').innerHTML=schoolBlock('bs');
 function renderSchool(){const m=me();$$('[data-sc=school]').forEach(i=>{if(document.activeElement!==i)i.value=m.school||''});$$('[data-sc=iv]').forEach(i=>{if(document.activeElement!==i)i.value=m.iv||''});$$('[data-sc=rmlogo]').forEach(b=>b.hidden=!m.logo);$$('[data-sch]').forEach(d=>{if(!m.school&&!d.dataset.touched)d.open=true})}
-function schoolChanged(){renderSchool();if(!$('#s-record').hidden)updatePaper();const B=S.brief;if(B?.out&&!B.edited){B.html=briefHTML();if(!$('#v-brief').hidden)renderBrief();save()}}
+function schoolChanged(){renderSchool();if(!$('#s-record').hidden)updatePaper();if(!$('#s-iv').hidden)updateIVPaper();if(!$('#v-brief').hidden)updateBIVPaper();const B=S.brief;if(B?.out&&!B.edited){B.html=briefHTML();if(!$('#v-brief').hidden)renderBrief();save()}}
 async function logoData(f){const im=await createImageBitmap(f);let h=Math.min(180,im.height),w=Math.round(im.width*h/im.height);if(w>540){w=540;h=Math.round(im.height*w/im.width)}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);return c.toDataURL('image/png')}
 document.addEventListener('input',e=>{const k=e.target.dataset?.sc;if(k!=='school'&&k!=='iv')return;ls.set(KM,{...me(),[k]:e.target.value});schoolChanged()});
 document.addEventListener('toggle',e=>{if(e.target.matches?.('[data-sch]'))e.target.dataset.touched=1},true);
@@ -1075,7 +1212,7 @@ function renderBrief(){
   const B=BR();for(const k of BF){const el=$('#br-'+k);if(el&&document.activeElement!==el)el.value=B.f[k]||''}
   const has=!!B.out;for(const id of['br-acts','br-paper','br-hint'])$('#'+id).hidden=!has;
   if(has){if(!B.html)B.html=briefHTML();if($('#br-paper').innerHTML!==B.html)$('#br-paper').innerHTML=B.html}
-  renderSchool();
+  renderSchool();renderBIV();
 }
 $('#v-brief').addEventListener('input',e=>{const k=e.target.dataset?.bf;if(!k)return;BR().f[k]=e.target.value;save()});
 $('#br-paper').addEventListener('input',()=>{const B=BR();B.html=$('#br-paper').innerHTML;B.edited=true;save()});
@@ -1093,17 +1230,208 @@ $('#br-print').onclick=()=>printDoc($('#br-paper').innerHTML,`موجز المه�
 $('#br-copy').onclick=()=>{const p=$('#br-paper');copy(p.innerText,`<div dir="rtl" style="font-family:Arial,sans-serif">${p.innerHTML}</div>`)};
 $('#br-use').onclick=async()=>{const B=BR(),o=B.out;if(!o?.criteria.length){toast('لا معايير في الموجز.');return}if(await replaceCriteria(o.criteria.map(c=>({id:uid(),code:c.code,text:c.text})),{unit:B.f.unit,assign:o.title||B.f.title,sector:B.f.sector,level:B.f.level})){S.step='crit';save();location.hash='#assess';toast('نُقلت معايير الموجز إلى مساحة التقييم.')}};
 
+/* ---------- adopt suggestions ---------- */
+$('#b-adopt').onclick=()=>{
+  const R=S.results;if(!R)return;let n=0;
+  for(const c of S.criteria){const v=R.byCode?.[key(c.code)]?.verdict,d=S.decisions[c.id]||(S.decisions[c.id]={d:'',note:''});if(d.d)continue;if(v==='met'){d.d='met';n++}else if(v==='not_met'){d.d='not';n++}}
+  renderReview();renderCounts();save();
+  toast(n?`وُضع ${n} قرارات مبدئية. راجعها، والمعايير «الجزئية» بقيت لقرارك.`:'لا معايير بلا قرار لها اقتراح واضح.');
+};
+
+/* ---------- internal verification: assessment decision ---------- */
+const IVQ=[
+  {id:'crit',t:'هل المعايير المقيَّمة هي نفسها المستهدفة في موجز المهمة؟'},
+  {id:'accurate',t:'هل قرارات المقيّم دقيقة ومدعومة بأدلة في عمل الطالب؟'},
+  {id:'grade',t:'هل الدرجة الممنوحة صحيحة وفق قواعد BTEC؟'},
+  {id:'fbcrit',t:'هل ملاحظات المقيّم مرتبطة بالمعايير وتستخدم لغة التقييم الصحيحة؟'},
+  {id:'fbimp',t:'هل الملاحظات بنّاءة وتبيّن للطالب كيف يحسّن عمله؟'},
+  {id:'auth',t:'هل وُقِّع إقرار أصالة العمل من الطالب والمقيّم؟'},
+  {id:'act',t:'هل يلزم إجراء من المقيّم؟',inv:true}
+];
+const YN={y:'نعم',n:'لا'};
+function ivChecks(){
+  const out=[],add=(ok,t)=>out.push({ok,t});
+  if(!S.criteria.length){add(false,'لا معايير بعد.');return out}
+  const und=S.criteria.filter(c=>!S.decisions[c.id]?.d);
+  add(!und.length,und.length?`معايير بلا قرار: ${und.map(c=>c.code).join('، ')}`:'كل المعايير مقرَّرة.');
+  const met=c=>S.decisions[c.id]?.d==='met',aims={};let hier=0;
+  for(const c of S.criteria)(aims[aimOf(c.code)]??=[]).push(c);
+  for(const list of Object.values(aims)){
+    const P=list.filter(c=>band(c.code)==='P'),M=list.filter(c=>band(c.code)==='M'),D=list.filter(c=>band(c.code)==='D');
+    for(const m of M.filter(met))if(P.some(c=>!met(c))){add(false,`${m.code} محقق مع أن معايير النجاح في هدف التعلم نفسه غير محققة كلها.`);hier++}
+    for(const d of D.filter(met))if(M.some(c=>!met(c))){add(false,`${d.code} محقق مع أن معايير الاستحقاق في هدف التعلم نفسه غير محققة كلها.`);hier++}
+  }
+  if(!hier)add(true,'تسلسل المستويات سليم (لا معيار أعلى محقق فوق معيار أدنى غير محقق).');
+  if(S.results&&!S.results.demo){
+    const diff=S.criteria.filter(c=>{const v=S.results.byCode?.[key(c.code)]?.verdict,d=S.decisions[c.id]?.d;return(d==='met'&&v==='not_met')||(d==='not'&&v==='met')});
+    add(!diff.length,diff.length?`قرارك يخالف اقتراح التحليل بوضوح في: ${diff.map(c=>c.code).join('، ')}. تأكد أن الدليل يدعم قرارك.`:'لا تعارض واضح بين قراراتك واقتراحات التحليل.');
+    if(S.results.integrity)add(false,`إشارات أصالة تستحق التحقق: ${S.results.integrity}`);
+  }
+  const fb=String(S.record.feedback||'').trim();
+  if(!fb)add(false,'لم تُكتب ملاحظات المقيّم للطالب بعد.');
+  else{const k=key(fb);add(S.criteria.some(c=>c.code&&k.includes(key(c.code))),S.criteria.some(c=>c.code&&k.includes(key(c.code)))?'الملاحظات تذكر رموز المعايير.':'الملاحظات لا تذكر رموز المعايير. اربطها بالمعايير.')}
+  const g=gradeOf().g;if(fb&&g!=='D'&&!String(S.record.actions||'').trim())add(false,'لا توجد خطة تحسين للطالب.');
+  add(!!me().assessor,me().assessor?'اسم المقيّم مكتوب.':'اكتب اسم المقيّم في «سجل التقييم».');
+  add(!!S.record.submitted,S.record.submitted?'تاريخ تسليم العمل مسجَّل.':'سجّل تاريخ تسليم العمل في «سجل التقييم».');
+  return out;
+}
+function ynHTML(group,id,v){return `<div class="yn" role="group" data-g="${group}" data-q="${id}">${['y','n'].map(a=>`<button type="button" data-a="${a}" aria-pressed="${v===a}">${YN[a]}</button>`).join('')}</div>`}
+const box=(v,a)=>v===a?'☒':'☐';
+function ivHTML(){
+  const m=me(),I=S.iv,g=gradeOf().g;
+  const head=[['الطالب',S.meta.learner],['الصف',className(S.meta.classId)],['التخصص والمستوى',[S.meta.sector,S.meta.level].filter(Boolean).join(' — ')],['الوحدة',S.meta.unit],['المهمة',S.meta.assign],['المقيّم',m.assessor],['المحقق الداخلي',m.iv],['تاريخ التحقق',fmtD(I.date)],['الدرجة التي منحها المقيّم',`${GL[g]}${GE[g]?` (${GE[g]})`:''}`]];
+  return `${docHead('التحقق الداخلي لقرار التقييم','Internal Verification of Assessment Decisions')}${kvTable(head)}<h4>قرارات المقيّم</h4><table ${TB}><thead><tr><th>الرمز</th><th>القرار</th></tr></thead><tbody>${S.criteria.map(c=>`<tr><td class="lat">${esc(c.code)}</td><td>${esc(DECL[S.decisions[c.id]?.d||''])}</td></tr>`).join('')}</tbody></table><h4>قائمة التحقق</h4><table ${TB}><thead><tr><th>السؤال</th><th>نعم</th><th>لا</th></tr></thead><tbody>${IVQ.map(q=>`<tr><td>${esc(q.t)}</td><td>${box(I.a[q.id],'y')}</td><td>${box(I.a[q.id],'n')}</td></tr>`).join('')}</tbody></table><h4>ملاحظات المحقق للمقيّم</h4><p class="pre">${esc(I.comments||'—')}</p><h4>الإجراء المطلوب</h4><table ${TB}><thead><tr><th>الإجراء</th><th>الموعد المستهدف</th><th>نُفِّذ</th></tr></thead><tbody><tr><td class="pre">${esc(I.action||'—')}</td><td>${esc(fmtD(I.target)||'—')}</td><td>${I.done?'☒ نعم':'☐'}</td></tr></tbody></table><h4>التواقيع</h4><table class="sig" ${TB}><tr><th>المحقق الداخلي${m.iv?`<br>${esc(m.iv)}`:''}</th><td>أقرّ بأنني راجعت عمل الطالب وقرارات المقيّم.</td><td>التوقيع: ${DOTS}<br>التاريخ: ${DOTS}</td></tr><tr><th>المقيّم${m.assessor?`<br>${esc(m.assessor)}`:''}</th><td>أقرّ باطّلاعي على ملاحظات التحقق، وبتنفيذ الإجراء المطلوب إن وُجد.</td><td>التوقيع: ${DOTS}<br>التاريخ: ${DOTS}</td></tr></table>`;
+}
+function updateIVPaper(){$('#iv-paper').innerHTML=ivHTML();renderCounts()}
+function renderIV(){
+  const I=S.iv;$('#iv-date').value=I.date||'';$('#iv-comments').value=I.comments||'';$('#iv-action').value=I.action||'';$('#iv-target').value=I.target||'';$('#iv-done').checked=!!I.done;renderSchool();
+  $('#iv-checks').innerHTML=ivChecks().map(c=>`<li class="${c.ok?'':'bad'}"><span class="ck">${c.ok?'✓':'!'}</span><span>${esc(c.t)}</span></li>`).join('');
+  $('#iv-qs').innerHTML=IVQ.map(q=>`<div class="ivq"><p>${esc(q.t)}</p>${ynHTML('iv',q.id,I.a[q.id])}</div>`).join('');
+  updateIVPaper();
+}
+for(const[id,k]of[['iv-date','date'],['iv-comments','comments'],['iv-action','action'],['iv-target','target']])$('#'+id).addEventListener('input',e=>{S.iv[k]=e.target.value;updateIVPaper();save()});
+$('#iv-done').addEventListener('change',e=>{S.iv.done=e.target.checked;updateIVPaper();save()});
+$('#iv-print').onclick=()=>printDoc(ivHTML(),`تحقق داخلي - ${S.meta.learner||'طالب'}`);
+$('#iv-copy').onclick=()=>{const p=$('#iv-paper');copy(p.innerText,`<div dir="rtl" style="font-family:Arial,sans-serif">${p.innerHTML}</div>`)};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.yn [data-a]');if(!b)return;const w=b.parentElement,g=w.dataset.g,q=w.dataset.q;
+  const T=g==='iv'?S.iv:BIV();const v=T.a[q]===b.dataset.a?'':b.dataset.a;T.a[q]=v;
+  $$('[data-a]',w).forEach(x=>x.setAttribute('aria-pressed',x.dataset.a===v));
+  g==='iv'?updateIVPaper():updateBIVPaper();save();
+});
+
+/* ---------- internal verification: assignment brief ---------- */
+const BIVQ=[
+  {id:'crit',t:'هل المعايير المستهدفة منقولة حرفياً وصحيحة ومن الوحدة الصحيحة؟',en:'Are the targeted criteria stated in full, verbatim, and do they look correct for the unit?'},
+  {id:'cover',t:'هل تغطي المهام كل المعايير المستهدفة؟',en:'Does every targeted criterion have at least one task that generates evidence for it?'},
+  {id:'grades',t:'هل تسمح المهام للطالب بإنتاج أدلة لكل المستويات (نجاح، استحقاق، امتياز)؟',en:'Do the tasks let learners produce evidence at Pass, Merit and Distinction?'},
+  {id:'verbs',t:'هل تستخدم تعليمات المهام الأفعال الإجرائية للمعايير بالعمق الصحيح؟',en:'Do the task instructions use the criteria command verbs at the right depth, without asking for less or more than the criteria?'},
+  {id:'evidence',t:'هل يحدد الموجز بوضوح ما يجب تسليمه من أدلة؟',en:'Does the brief state clearly what evidence the learner must submit?'},
+  {id:'scenario',t:'هل السيناريو مهني وواقعي ومناسب للطلاب؟',en:'Is there a realistic vocational scenario or context suitable for school learners in Jordan?'},
+  {id:'dates',t:'هل تاريخ التسليم للطلاب والموعد النهائي واضحان وواقعيان؟',en:'Are the issue date and the hand-in deadline stated and realistic?'},
+  {id:'lang',t:'هل لغة الموجز واضحة ومناسبة لمستوى الطلاب؟',en:'Is the language clear and suitable for the learners level?'},
+  {id:'auth',t:'هل يتضمن الموجز إقرار أصالة العمل من الطالب؟',en:'Does the brief include a learner declaration that the work is their own?'}
+];
+function BIV(){if(!S.biv)S.biv={src:'',a:{},n:{},ai:{},date:'',comments:'',action:'',target:'',ok:false};return S.biv}
+function bivHTML(){
+  const T=BIV(),m=me(),f=S.brief?.f||{},o=S.brief?.out;
+  const head=[['التخصص والمستوى',[f.sector,f.level].filter(Boolean).join(' — ')],['الوحدة',f.unit],['عنوان المهمة',o?.title||f.title],['كاتب الموجز (المقيّم)',f.assessor||m.assessor],['المحقق الداخلي',m.iv],['تاريخ التحقق',fmtD(T.date)]];
+  return `${docHead('التحقق الداخلي لموجز المهمة','Internal Verification of Assignment Brief')}${kvTable(head)}<h4>قائمة التحقق</h4><table ${TB}><thead><tr><th>السؤال</th><th>نعم</th><th>لا</th><th>ملاحظات</th></tr></thead><tbody>${BIVQ.map(q=>`<tr><td>${esc(q.t)}</td><td>${box(T.a[q.id],'y')}</td><td>${box(T.a[q.id],'n')}</td><td>${esc(T.n[q.id]||'')}</td></tr>`).join('')}</tbody></table><h4>ملاحظات المحقق</h4><p class="pre">${esc(T.comments||'—')}</p><h4>الإجراء المطلوب قبل التوزيع</h4><table ${TB}><thead><tr><th>الإجراء</th><th>الموعد المستهدف</th></tr></thead><tbody><tr><td class="pre">${esc(T.action||'—')}</td><td>${esc(fmtD(T.target)||'—')}</td></tr></tbody></table><p><b>القرار:</b> ${T.ok?'☒':'☐'} الموجز معتمد للتوزيع &nbsp; ${T.ok?'☐':'☒'} يحتاج إلى تعديل قبل التوزيع</p><h4>التواقيع</h4><table class="sig" ${TB}><tr><th>المحقق الداخلي${m.iv?`<br>${esc(m.iv)}`:''}</th><td>التوقيع: ${DOTS}</td><td>التاريخ: ${DOTS}</td></tr><tr><th>المقيّم${(f.assessor||m.assessor)?`<br>${esc(f.assessor||m.assessor)}`:''}</th><td>التوقيع: ${DOTS}</td><td>التاريخ: ${DOTS}</td></tr></table>`;
+}
+function updateBIVPaper(){$('#biv-paper').innerHTML=bivHTML()}
+function renderBIV(){
+  const T=BIV();if(document.activeElement!==$('#biv-src'))$('#biv-src').value=T.src||'';
+  for(const k of['date','comments','action','target'])$('#biv-'+k).value=T[k]||'';$('#biv-ok').checked=!!T.ok;
+  $('#biv-qs').innerHTML=BIVQ.map(q=>`<div class="ivq"><p>${esc(q.t)}</p>${ynHTML('biv',q.id,T.a[q.id])}${T.ai[q.id]?`<p class="ai">رأي الفحص: ${esc(T.ai[q.id])}</p>`:''}<input data-bn="${q.id}" value="${esc(T.n[q.id]||'')}" placeholder="ملاحظة (تظهر في النموذج)" aria-label="ملاحظة على: ${esc(q.t)}"></div>`).join('');
+  updateBIVPaper();
+}
+$('#biv-src').addEventListener('input',e=>{BIV().src=e.target.value;save()});
+for(const k of['date','comments','action','target'])$('#biv-'+k).addEventListener('input',e=>{BIV()[k]=e.target.value;updateBIVPaper();save()});
+$('#biv-ok').addEventListener('change',e=>{BIV().ok=e.target.checked;updateBIVPaper();save()});
+$('#biv-qs').addEventListener('input',e=>{const q=e.target.dataset.bn;if(!q)return;BIV().n[q]=e.target.value;updateBIVPaper();save()});
+$('#biv-take').onclick=()=>{const t=$('#br-paper').innerText.trim();if(!S.brief?.out||!t){toast('اكتب موجزاً أعلاه أولاً، أو الصق موجزاً جاهزاً.');return}BIV().src=t;renderBIV();save();toast('أُخذ الموجز.')};
+$('#biv-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;RB.biv.start(null,'يقرأ الملف…');try{const t=(await readAsText(f)).trim();if(!t){RB.biv.show('الملف بلا نص قابل للقراءة (قد يكون ممسوحاً ضوئياً). الصق نصه يدوياً.','err');return}BIV().src=t;renderBIV();save();RB.biv.show(`قُرئ ${words(t)} كلمة من ${f.name}.`)}catch{RB.biv.show('تعذّرت قراءة الملف.','err')}});
+$('#biv-go').onclick=async()=>{
+  const T=BIV(),src=String(T.src||'').trim();
+  if(words(src)<40){RB.biv.show('ضع نص الموجز كاملاً أولاً (خذه من أعلى، أو الصقه، أو ارفع ملفه).','err');return}
+  const res=await ask(RB.biv,(s,signal,box)=>s.json(P.biv(src),{signal,onText:({text})=>box.text(`يفحص الموجز… ${text.length} حرف`)}));
+  if(!res)return;
+  const list=Array.isArray(res.checks)?res.checks:[];let n=0;
+  for(const q of BIVQ){const c=list.find(x=>String(x?.id)===q.id);if(!c)continue;n++;const a=String(c.answer||'').toLowerCase();T.a[q.id]=a==='yes'?'y':'n';const note=String(c.note||'').trim();T.ai[q.id]=(a==='partly'?'جزئياً: ':'')+note;if(!T.n[q.id])T.n[q.id]=a==='yes'?'':note}
+  if(!n){RB.biv.show('وصل رد بلا نتائج. اضغط الزر مرة أخرى.','err');return}
+  const fixes=arr(res.fixes);if(!T.action.trim()&&fixes.length)T.action=fixes.map((x,i)=>`${i+1}. ${x}`).join('\n');
+  if(!T.comments.trim()&&res.summary)T.comments=String(res.summary).trim();
+  if(!T.date)T.date=today();
+  renderBIV();save();RB.biv.show('اكتمل الفحص. الإجابات اقتراحات: المحقق يراجعها ويعدّلها قبل الطباعة.');
+};
+$('#biv-print').onclick=()=>printDoc(bivHTML(),`تحقق داخلي لموجز - ${S.brief?.out?.title||S.brief?.f?.title||''}`);
+$('#biv-copy').onclick=()=>{const p=$('#biv-paper');copy(p.innerText,`<div dir="rtl" style="font-family:Arial,sans-serif">${p.innerHTML}</div>`)};
+
+/* ---------- whole-class batch ---------- */
+let BT=[],btCtl=null;
+const nameFromFile=n=>String(n).replace(/\.[^.]+$/,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim();
+async function readStudent(x,f){
+  const ext=extOf(f.name);
+  try{
+    if(IMG_EXT.includes(ext)||/^image\//.test(f.type)){x.images=[{blob:f,label:f.name}]}
+    else if(ext==='pdf'){
+      const doc=await pdfDoc(await f.arrayBuffer()),pages=await pdfPages(doc);
+      if(pages.join('').replace(/\s/g,'').length<40*doc.numPages){x.note='ممسوح ضوئياً: يُرسل كصور';for(let i=1;i<=Math.min(doc.numPages,10);i++)x.images.push({blob:await pageImage(doc,i),label:`${f.name} ص${i}`})}
+      else x.text=`=== ${f.name} ===\n`+pages.map((t,i)=>`[صفحة ${i+1}]\n${t}`).join('\n\n');
+    }
+    else if(ext==='docx')x.text=`=== ${f.name} ===\n`+await docxText(await f.arrayBuffer());
+    else if(ext==='pptx')x.text=`=== ${f.name} ===\n`+(await pptxPages(await f.arrayBuffer())).map((t,i)=>`[شريحة ${i+1}]\n${t}`).join('\n\n');
+    else if(TXT_EXT.includes(ext))x.text=await f.text();
+    else{x.status='bad';x.err=ext==='doc'||ext==='ppt'?'صيغة قديمة: احفظه docx أو pptx':'نوع ملف غير مدعوم';return}
+    x.status=(x.text.trim()||x.images.length)?'ready':'bad';if(x.status==='bad')x.err='لا نص ولا صور في الملف';
+  }catch{x.status='bad';x.err='تعذّرت قراءة الملف'}
+}
+function batchRec(x){return x.recId&&L.records.find(r=>r.id===x.recId)}
+function renderBatch(){
+  const c=S.criteria;
+  $('#bt-crit').innerHTML=c.length?`<p><b>${esc([S.meta.unit,S.meta.assign].filter(Boolean).join(' — ')||'مهمة بلا اسم')}</b></p><p class="lat">${c.map(x=>esc(x.code||'?')).join(' · ')}</p><p class="hint">${c.length} معايير من مساحة التقييم${S.results?.demo?' (هذه معايير المثال التوضيحي)':''}.</p>`:'<p class="warn">لا معايير بعد. أضف معايير المهمة في مساحة التقييم أولاً.</p>';
+  fillClassSel($('#bt-class'),$('#bt-class').value||S.meta.classId);
+  const ST={reading:'يقرأ الملف…',ready:'جاهز للتحليل',busy:'يحلّل…',bad:'',error:'',done:''};
+  $('#bt-rows').innerHTML=BT.length?BT.map(x=>{const r=batchRec(x);const st=x.status==='done'?(r?(r.pending?'حُلِّل — بانتظار قرارك':'قرّرتَ'):'حُذف من المكتبة'):(ST[x.status]||'')||x.err;const cls=x.status==='bad'||x.status==='error'?'err':x.status==='busy'||x.status==='reading'?'busy':'';const g=r?(r.pending?`مقترح: ${x.sug}`:`${r.grade} (${GL[r.grade]||''})`):'';return `<tr><td><input class="bt-name" data-bn="${esc(x.id)}" value="${esc(x.name)}" aria-label="اسم الطالب" ${x.status==='done'?'disabled':''}></td><td><span dir="auto">${esc(x.file)}</span>${x.note?`<br><span class="hint">${esc(x.note)}</span>`:''}</td><td><span class="st ${cls}">${esc(st)}</span></td><td class="lat">${esc(g)}</td><td>${r?`<button type="button" class="link" data-rv="${esc(x.id)}">${r.pending?'راجع وقرّر':'افتح'}</button>`:x.status==='busy'?'':`<button type="button" class="link" data-rm="${esc(x.id)}">أزل</button>`}</td></tr>`}).join(''):'<tr><td class="empty" colspan="5">لم تُرفع أعمال بعد.</td></tr>';
+  const ready=BT.filter(x=>x.status==='ready'||x.status==='error').length,done=BT.filter(x=>x.status==='done').length;
+  $('#bt-stats').textContent=BT.length?`${BT.length} ملفات · ${ready} جاهزة للتحليل · ${done} حُلِّلت${QUOTA?` · باقي لك اليوم ${QUOTA.remaining}`:''}`:'';
+  $('#bt-go').disabled=!ready||!!btCtl;$('#bt-clear').disabled=!!btCtl;
+}
+dropZone($('#bt-drop'),$('#bt-in'),async fs=>{
+  const add=fs.map(f=>({id:uid(),name:nameFromFile(f.name),file:f.name,status:'reading',text:'',images:[],note:'',err:'',recId:'',sug:'',_f:f}));
+  BT.push(...add);renderBatch();
+  for(const x of add){await readStudent(x,x._f);delete x._f;renderBatch()}
+});
+$('#bt-rows').addEventListener('input',e=>{const id=e.target.dataset.bn;if(!id)return;const x=BT.find(y=>y.id===id);if(x)x.name=e.target.value});
+$('#bt-rows').addEventListener('click',e=>{
+  const rm=e.target.closest('[data-rm]')?.dataset.rm,rv=e.target.closest('[data-rv]')?.dataset.rv;
+  if(rm){BT=BT.filter(x=>x.id!==rm);renderBatch()}
+  if(rv){const x=BT.find(y=>y.id===rv),r=x&&batchRec(x);if(r)openRecord(r,x.text)}
+});
+$('#bt-clear').onclick=async()=>{if(!BT.length)return;if(BT.some(x=>x.status==='done')||await confirmBox('مسح قائمة الملفات؟','امسح')){BT=[];renderBatch()}};
+$('#bt-class').addEventListener('change',renderBatch);
+$('#bt-go').onclick=async()=>{
+  if(!S.criteria.length){RB.bt.show('أضف معايير المهمة في مساحة التقييم أولاً.','err');return}
+  if(S.results?.demo&&!(await confirmBox('المعايير الحالية هي معايير المثال التوضيحي. هل تريد التحليل بها فعلاً؟','حلّل بها')))return;
+  let todo=BT.filter(x=>x.status==='ready'||x.status==='error');
+  const noName=todo.find(x=>!x.name.trim());if(noName){RB.bt.show('اكتب اسم كل طالب قبل التحليل.','err');return}
+  if(QUOTA&&todo.length>QUOTA.remaining){if(!QUOTA.remaining){RB.bt.show(ERR.teacher_limit,'err');return}if(!(await confirmBox(`باقي لك اليوم ${QUOTA.remaining} تحليلات، والأعمال الجاهزة ${todo.length}. سيُحلَّل أول ${QUOTA.remaining} فقط، والباقي غداً. متابعة؟`,'حلّل')))return;todo=todo.slice(0,QUOTA.remaining)}
+  const s=await AI;if(!s||aiOff){RB.bt.show(IN_CLAUDE?'الاقتراحات الذكية تعمل عند فتح هذه الصفحة داخل Claude بعد تسجيل الدخول.':'خدمة التحليل غير مفعّلة في هذا الموقع بعد.','err');return}
+  btCtl=new AbortController();RB.bt.start(btCtl,'يبدأ التحليل…');renderBatch();
+  const deep=$('#bt-deep').checked,max=LIM?.images?.maxCount||0,cls=$('#bt-class').value;let ok=0,fail=0,stop='';
+  for(let i=0;i<todo.length;i++){
+    const x=todo[i];if(btCtl.signal.aborted)break;
+    x.status='busy';x.err='';renderBatch();RB.bt.text(`يحلّل عمل ${x.name} (${i+1} من ${todo.length})…`);
+    const{t,cut}=fitText(x.text),imgs=max?x.images.slice(0,max):[];
+    if(!t.trim()&&!imgs.length){x.status='error';x.err='العمل صور فقط، وإرسال الصور غير متاح هنا.';fail++;continue}
+    try{
+      const o={signal:btCtl.signal,modelTier:deep?'complex':'default'};if(imgs.length)o.images=imgs.map(y=>y.blob);
+      const R=parseLink(await s.json(P.link(t,imgs.map(y=>y.label)),o));
+      if(!R){x.status='error';x.err='وصل رد بلا نتائج. حلّله مرة أخرى.';fail++;continue}
+      const rec={id:uid(),savedAt:Date.now(),pending:true,meta:{...S.meta,learner:x.name.trim(),classId:cls},criteria:S.criteria.map(c=>({id:c.id,code:c.code,text:c.text})),decisions:{},results:{byCode:R.byCode,overall:R.overall,integrity:R.integrity,cut},record:{...blank().record,assessor:me().assessor||''},grade:'-'};
+      L.records.unshift(rec);saveLib();x.recId=rec.id;x.sug=gradeCalc(S.criteria,c=>R.byCode[key(c.code)]?.verdict==='met');x.status='done';ok++;
+    }catch(e){
+      if(e?.code==='cancelled'){x.status='ready';break}
+      x.status='error';x.err=ERR[e?.code]||ERR.upstream_error;fail++;
+      if(['teacher_limit','rate_limited','not_configured',...AUTH_FAIL,...HIDE].includes(e?.code)){stop=x.err;break}
+    }finally{renderBatch()}
+  }
+  const was=btCtl.signal.aborted;btCtl=null;
+  RB.bt.show(stop?`توقّف التحليل: ${stop}`:was?`أُوقف بعد تحليل ${ok} من ${todo.length}.`:`اكتمل تحليل ${ok} من ${todo.length}${fail?` (تعذّر ${fail})`:''}. اضغط «راجع وقرّر» لكل طالب.`,stop||fail?'err':'ok');
+  renderBatch();
+};
+
 /* ---------- save / next / reset ---------- */
 function taskKey(r){return[r.meta?.unit,r.meta?.assign].filter(Boolean).join(' — ')||'مهمة بلا اسم'}
 function saveRecord(){
   if(S.results?.demo){toast('هذا مثال توضيحي. ابدأ تقييماً حقيقياً أولاً.');return}
   if(!S.criteria.length){toast('أضف المعايير أولاً.');return}
   if(!S.meta.learner.trim()){toast('اكتب اسم الطالب أولاً.');goStep('work');$('#m-learner').focus();return}
-  const r={id:S.recordId||uid(),savedAt:Date.now(),meta:{...S.meta},criteria:S.criteria.map(c=>({id:c.id,code:c.code,text:c.text})),decisions:JSON.parse(JSON.stringify(S.decisions)),results:S.results?{byCode:S.results.byCode,overall:S.results.overall,integrity:S.results.integrity}:null,record:{...S.record,assessor:me().assessor||''},grade:gradeOf().g};
+  const r={id:S.recordId||uid(),savedAt:Date.now(),meta:{...S.meta},criteria:S.criteria.map(c=>({id:c.id,code:c.code,text:c.text})),decisions:JSON.parse(JSON.stringify(S.decisions)),results:S.results?{byCode:S.results.byCode,overall:S.results.overall,integrity:S.results.integrity}:null,record:{...S.record,assessor:me().assessor||''},iv:JSON.parse(JSON.stringify(S.iv||{})),grade:gradeOf().g};
   const i=L.records.findIndex(x=>x.id===r.id);if(i>=0)L.records[i]=r;else L.records.unshift(r);
   S.recordId=r.id;saveLib();save();toast(`حُفظ تقييم ${S.meta.learner} في المكتبة.`);
 }
-$('#b-save').onclick=saveRecord;$('#b-save2').onclick=saveRecord;
+$('#b-save').onclick=saveRecord;$('#b-save2').onclick=saveRecord;$('#b-save3').onclick=saveRecord;
 $('#b-reset').onclick=async()=>{if(!S.results?.demo&&!(await confirmBox('سيُمسح كل ما في مساحة التقييم الآن (المكتبة لا تتأثر). متابعة؟','امسح وابدأ')))return;clearImgs();S=blank();renderAssess();save()};
 $('#b-next').onclick=async()=>{
   if(S.results?.demo){clearImgs();S=blank();renderAssess();save();return}
@@ -1142,10 +1470,18 @@ function renderLib(){
   fillClassSel($('#r-class'),$('#r-class').value,true);fillClassSel($('#t-class'),$('#t-class').value,true);
   renderRecs();renderTracker();
 }
+async function openRecord(r,text=''){
+  const dirty=!S.recordId&&!S.results?.demo&&(Object.values(S.decisions).some(d=>d.d)||S.files.length||S.workText.trim());
+  if(dirty&&!(await confirmBox('في مساحة التقييم تقييم غير محفوظ. فتح هذا التقييم يمسحه. متابعة؟','افتح')))return;
+  clearImgs();const b=blank();
+  S={...b,meta:{...b.meta,...r.meta},criteria:r.criteria.map(c=>({...c})),decisions:JSON.parse(JSON.stringify(r.decisions||{})),results:r.results?{...r.results,demo:false}:null,record:{...b.record,...r.record},iv:{...b.iv,...(r.iv||{}),a:{...(r.iv?.a||{})}},workText:text,recordId:r.id,step:'review',brief:S.brief,biv:S.biv};
+  save();location.hash='#assess';route();scrollTo(0,0);
+}
+const gradeCell=r=>r.pending?'بانتظار قرارك':GL[r.grade]||r.grade;
 function renderRecs(){
   const cls=$('#r-class').value||'*',q=$('#r-q').value.trim();
   const rs=L.records.filter(r=>(cls==='*'||r.meta.classId===cls)&&(!q||[r.meta.learner,r.meta.unit,r.meta.assign].join(' ').includes(q)));
-  $('#recs').innerHTML=rs.length?rs.map(r=>`<tr><td>${esc(r.meta.learner)}</td><td>${esc(taskKey(r))}</td><td>${esc(GL[r.grade]||r.grade)}</td><td class="lat">${fmtDate(r.savedAt)}</td><td><button type="button" class="link" data-open="${esc(r.id)}">افتح</button> &nbsp; <button type="button" class="link" data-delrec="${esc(r.id)}">حذف</button></td></tr>`).join(''):`<tr><td class="empty" colspan="5">${L.records.length?'لا نتائج لهذا البحث.':'لا تقييمات محفوظة بعد. احفظ أي تقييم من مساحة التقييم.'}</td></tr>`;
+  $('#recs').innerHTML=rs.length?rs.map(r=>`<tr><td>${esc(r.meta.learner)}</td><td>${esc(taskKey(r))}</td><td>${esc(gradeCell(r))}</td><td class="lat">${fmtDate(r.savedAt)}</td><td><button type="button" class="link" data-open="${esc(r.id)}">افتح</button> &nbsp; <button type="button" class="link" data-delrec="${esc(r.id)}">حذف</button></td></tr>`).join(''):`<tr><td class="empty" colspan="5">${L.records.length?'لا نتائج لهذا البحث.':'لا تقييمات محفوظة بعد. احفظ أي تقييم من مساحة التقييم.'}</td></tr>`;
 }
 function renderTracker(){
   const cls=$('#t-class').value||'*',recs=L.records.filter(r=>cls==='*'||r.meta.classId===cls);
@@ -1155,7 +1491,7 @@ function renderTracker(){
   const by=new Map();for(const r of recs.filter(r=>taskKey(r)===sel.value).sort((a,b)=>a.savedAt-b.savedAt))by.set(r.meta.learner.trim(),r);
   const codes=[];for(const r of by.values())for(const c of r.criteria)if(!codes.some(x=>key(x)===key(c.code)))codes.push(c.code);
   const cell=(r,code)=>{const c=r.criteria.find(x=>key(x.code)===key(code));const d=c&&r.decisions?.[c.id]?.d;return d==='met'?'✓':d==='not'?'✗':'·'};
-  TRK=[['الطالب',...codes,'الدرجة'],...[...by.values()].map(r=>[r.meta.learner,...codes.map(k=>cell(r,k)),GL[r.grade]||r.grade])];
+  TRK=[['الطالب',...codes,'الدرجة'],...[...by.values()].map(r=>[r.meta.learner,...codes.map(k=>cell(r,k)),gradeCell(r)])];
   const sum=['المحققون',...codes.map((_,i)=>String(TRK.slice(1).filter(row=>row[i+1]==='✓').length)),''];
   $('#tracker').innerHTML=by.size?`<thead><tr>${TRK[0].map((h,i)=>`<th class="${i&&i<=codes.length?'lat':''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${TRK.slice(1).map(row=>`<tr>${row.map((v,i)=>`<td class="${i&&i<=codes.length?(v==='✓'?'y':v==='✗'?'n':''):''}">${esc(v)}</td>`).join('')}</tr>`).join('')}<tr class="sum">${sum.map(v=>`<td>${esc(v)}</td>`).join('')}</tr></tbody>`:'<tbody><tr><td class="empty">احفظ تقييمات في المكتبة لتظهر هنا: صف لكل طالب، وعمود لكل معيار.</td></tr></tbody>';
 }
@@ -1164,7 +1500,7 @@ $('#r-class').addEventListener('change',renderRecs);$('#r-q').addEventListener('
 $('#t-copy').onclick=()=>{if(TRK.length<2){toast('لا يوجد جدول بعد.');return}copy(TRK.map(r=>r.join('\t')).join('\n'))};
 $('#recs').addEventListener('click',async e=>{
   const o=e.target.closest('[data-open]')?.dataset.open,d=e.target.closest('[data-delrec]')?.dataset.delrec;
-  if(o){const r=L.records.find(x=>x.id===o);if(!r)return;clearImgs();const b=blank();S={...b,meta:{...b.meta,...r.meta},criteria:r.criteria.map(c=>({...c})),decisions:JSON.parse(JSON.stringify(r.decisions||{})),results:r.results?{...r.results,demo:false}:null,record:{...b.record,...r.record},recordId:r.id,step:'review'};save();location.hash='#assess';route();scrollTo(0,0)}
+  if(o){const r=L.records.find(x=>x.id===o);if(r)openRecord(r)}
   if(d){const r=L.records.find(x=>x.id===d);if(r&&await confirmBox(`حذف تقييم ${r.meta.learner} نهائياً من المكتبة؟`,'احذف')){L.records=L.records.filter(x=>x.id!==d);saveLib();renderLib()}}
 });
 $('#cls-form').addEventListener('submit',e=>{e.preventDefault();const name=$('#c-name').value.trim();if(!name)return;L.classes.push({id:uid(),name,sector:$('#c-sector').value.trim(),level:$('#c-level').value.trim(),year:$('#c-year').value.trim()});saveLib();e.target.reset();renderLib();toast('أُضيف الصف.')});
