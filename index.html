@@ -169,6 +169,9 @@ footer p{max-width:80ch}
 .doc .kv th{background:var(--soft)}
 .doc .sig td,.doc .sig th{height:60px}
 .doc ul{margin:4px 0;padding-inline-start:22px}
+.doc .pc{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}.doc .pc h5{margin-top:6px}.doc .pc p{margin:4px 0}
+.doc small{color:var(--mut)}.doc .dcs{background:var(--soft);padding:4px 8px}.doc .fine{font-size:12px;color:var(--mut);margin-top:18px}
+.rv-print{justify-content:flex-start;margin:0 0 12px}
 .doc[contenteditable=true]{outline:none}
 .doc[contenteditable=true]:focus{box-shadow:0 0 0 2px var(--red)}
 #print-root{display:none}
@@ -215,6 +218,7 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
   #print-root .doc td,#print-root .doc th{border-color:#888}
   #print-root .doc tr,#print-root .doc h5,#print-root .doc p{break-inside:avoid}
   #print-root .doc h4{break-after:avoid}
+  #print-root .doc .pc h5{break-after:avoid}#print-root .doc li{break-inside:avoid}
 }
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
@@ -349,11 +353,12 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
 
   <div class="step" id="s-review" hidden>
     <div class="gbar" id="gbar"></div>
+    <div class="row rv-print"><button type="button" class="btn" data-printrv>اطبع التقرير / احفظ PDF</button></div>
     <div class="rv">
       <div>
         <div id="overall"></div>
         <div id="rv-list"></div>
-        <div class="row"><button type="button" class="btn" id="b-adopt" hidden>ضع الاقتراحات الواضحة كقرارات مبدئية</button><button type="button" class="btn ink" data-go="record">التالي: سجل التقييم</button></div>
+        <div class="row"><button type="button" class="btn" id="b-adopt" hidden>ضع الاقتراحات الواضحة كقرارات مبدئية</button><button type="button" class="btn" data-printrv>اطبع التقرير / احفظ PDF</button><button type="button" class="btn ink" data-go="record">التالي: سجل التقييم</button></div>
       </div>
       <aside aria-label="نص عمل الطالب"><div class="viewer" id="viewer" tabindex="0"></div></aside>
     </div>
@@ -1052,36 +1057,66 @@ function clearImgs(){for(const a of IM.values())for(const x of a)URL.revokeObjec
 
 /* ---------- quote matching ---------- */
 function norm(s){let out='',map=[],sp=false;for(let i=0;i<s.length;i++){let ch=s[i];if(/[\u064B-\u0652\u0640\u200c-\u200f]/.test(ch))continue;if(/\s/.test(ch)){if(sp)continue;ch=' ';sp=true}else sp=false;ch=ch.replace(/[إأآ]/,'ا').replace('ى','ي').replace('ة','ه').replace(/[«»"“”]/,'"').toLowerCase();out+=ch;map.push(i)}return{out,map}}
+let FQC=null,FQT=null;
 function findQuote(text,q){
   q=String(q||'').trim().replace(/^[«"“]+|[»"”]+$/g,'');if(!q||!text)return null;
   const i=text.indexOf(q);if(i>=0)return[i,i+q.length];
-  const T=norm(text),Q=norm(q).out.trim();if(Q.length<8)return null;
-  let j=T.out.indexOf(Q),len=Q.length;
-  if(j<0){const h=Q.slice(0,Math.min(60,Q.length));j=T.out.indexOf(h);len=h.length;if(j<0||h.length<20)return null}
-  return[T.map[j],T.map[Math.min(j+len,T.map.length)-1]+1];
+  const Q=norm(q).out.trim();if(Q.length<8)return null;
+  if(FQC!==text){FQC=text;FQT=norm(text)}const T=FQT,j=T.out.indexOf(Q);if(j<0)return null;
+  return[T.map[j],T.map[j+Q.length-1]+1];
 }
 
-/* أقرب نص مشابه: عندما لا يطابق الاقتباس العمل حرفياً، نبحث عن المقطع الأقرب بالحروف الثلاثية (يتحمّل اختلاف المسافات والإملاء، ويتجاهل الألف لأن ملفات PDF كثيراً ما تقلب «لا» إلى «ال») */
+/* أقرب نص مشابه: محاذاة محلية بالكلمات وبترتيبها (مثل مقارنة النصوص)، تتحمّل كلمات زائدة أو ناقصة أو مختلفة
+   واختلاف الإملاء والسوابق (و، ال، بال، لل) واللواحق، وتتجاهل الألف لأن ملفات PDF كثيراً ما تقلب «لا» إلى «ال».
+   تقيس النسبة كم من كلمات الاقتباس المهمة وُجدت بالترتيب نفسه في مكان واحد، ولا تعرض مكاناً تحت 60%. */
 const NEAR=new Map();let NEARC=null,NEART=null;
-function squash(s){const T=norm(s);let out='',map=[];for(let k=0;k<T.out.length;k++){const ch=T.out[k];if(ch!=='ا'&&/[\p{L}\p{N}]/u.test(ch)){out+=ch;map.push(T.map[k])}}return{out,map}}
+const STOPW=['في','من','على','عن','الى','إلى','مع','ان','أن','إن','او','أو','ثم','هذا','هذه','ذلك','تلك','التي','الذي','الذين','كما','قد','لا','ما','هو','هي','هم','كان','كانت','يكون','تكون','يتم','كل','بين','عند','حيث','ايضا','أيضا','لكن','بعد','قبل','حتى','اذا','إذا','لم','لن','اللي','عشان','بس','و','the','a','an','of','to','in','and','or','is','are','for','on','with','as','by','at','be','this','that','it'];
+let STOPK=null;
+function wkey(w){w=norm(w).out;if(w.length>3&&w[0]==='و')w=w.slice(1);const m=w.match(/^(?:بال|كال|فال|ال|لل)/);if(m&&w.length-m[0].length>=3)w=w.slice(m[0].length);return w.replace(/ا/g,'')}
+function ed1(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,e=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++e>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return e+(a.length-i)+(b.length-j)<=1}
+function wsim(a,b){if(a===b)return 1;const S=a.length<b.length?a:b,L=a.length<b.length?b:a;if(S.length>=3&&L.startsWith(S)&&L.length-S.length<=3)return .8;if(S.length>=4&&ed1(a,b))return .8;return 0}
+function qwords(t){const W=[],re=/[\p{L}\p{N}\u064B-\u0652\u0640]+/gu;let m;while((m=re.exec(t)))W.push({k:wkey(m[0]),a:m.index,b:m.index+m[0].length});return W}
 function nearQuote(text,q){
   q=String(q||'').trim().replace(/^[«"“]+|[»"”]+$/g,'');if(!q||!text)return null;
-  if(NEARC!==text){NEARC=text;NEART=squash(text);NEAR.clear()}
+  if(!STOPK)STOPK=new Set(STOPW.map(wkey));
+  if(NEARC!==text){NEARC=text;const W=qwords(text),ids=new Map(),cid=new Int32Array(W.length);for(let j=0;j<W.length;j++){let id=ids.get(W[j].k);if(id===undefined){id=ids.size;ids.set(W[j].k,id)}cid[j]=id}const keys=[...ids.keys()],pre=new Map();keys.forEach((k,i)=>{const h=k.slice(0,2);let a=pre.get(h);if(!a)pre.set(h,a=[]);a.push(i)});NEART={W,cid,keys,pre};NEAR.clear()}
   if(NEAR.has(q))return NEAR.get(q);
   const part=q.split(/\.{3}|…/).sort((a,b)=>b.length-a.length)[0];
-  const Q=squash(part).out,C=NEART.out,n=Q.length;let res=null;
-  if(n>=12&&C.length>=n){
-    const qc=new Map();for(let k=0;k+3<=n;k++){const t=Q.slice(k,k+3);qc.set(t,(qc.get(t)||0)+1)}
-    const wc=new Map();let m=0,best=-1,bi=0;
-    const add=t=>{const c=qc.get(t);if(!c)return;const w=(wc.get(t)||0)+1;wc.set(t,w);if(w<=c)m++};
-    const del=t=>{const c=qc.get(t);if(!c)return;const w=wc.get(t);if(w<=c)m--;wc.set(t,w-1)};
-    for(let k=0;k<n-2;k++)add(C.slice(k,k+3));
-    for(let i=0;;i++){if(m>best){best=m;bi=i}if(i+n>=C.length)break;del(C.slice(i,i+3));add(C.slice(i+n-2,i+n+1))}
-    const score=best/(n-2);
-    if(score>=0.45){let a=NEART.map[bi],b=NEART.map[bi+n-1]+1;
-      for(let k=0;k<40&&a>0&&!/\s/.test(text[a-1]);k++)a--;
-      for(let k=0;k<40&&b<text.length&&!/\s/.test(text[b]);k++)b++;
-      res=[a,b,score]}
+  const Q=qwords(part).map(w=>w.k).filter(Boolean),m=Q.length,{W,cid,keys,pre}=NEART,N=W.length;
+  const stop=Q.map(k=>k.length<2||STOPK.has(k)),qc=stop.filter(x=>!x).length;let res=null;
+  if(m>=3&&qc>=2&&N){
+    // تشابه كل كلمة من الاقتباس مع كلمات العمل التي تبدأ بالحرفين نفسيهما فقط (أسرع بكثير)
+    const K=keys.length,sim=new Float32Array(m*K);
+    const byK=new Map();
+    for(let i=0;i<m;i++){const c=pre.get(Q[i].slice(0,2));if(c)for(const k of c){const v=wsim(Q[i],keys[k]);if(v){sim[i*K+k]=v;if(!stop[i]){let a=byK.get(k);if(!a)byK.set(k,a=[]);a.push(i)}}}}
+    // تصفية سريعة: لا نقارن بالترتيب إلا المقاطع التي فيها 60% على الأقل من كلمات الاقتباس المهمة
+    const need=Math.ceil(0.6*qc),Wn=2*m+10,cnt=new Int32Array(m),regs=[];let dist=0;
+    for(let j=0;j<N;j++){
+      const a=byK.get(cid[j]);if(a)for(const i of a)if(cnt[i]++===0)dist++;
+      if(j>=Wn){const b=byK.get(cid[j-Wn]);if(b)for(const i of b)if(--cnt[i]===0)dist--}
+      if(dist>=need){const s0=Math.max(0,j-Wn-4),e0=Math.min(N-1,j+4);if(regs.length&&s0<=regs[regs.length-1][1]+1)regs[regs.length-1][1]=e0;else regs.push([s0,e0])}
+    }
+    let bH=0,bS=-1,bE=-1,bC=0;
+    for(const[j0,j1]of regs){
+      let pH=new Float32Array(m+1),pS=new Int32Array(m+1),pC=new Float32Array(m+1),pE=new Int32Array(m+1);
+      let cH=new Float32Array(m+1),cS=new Int32Array(m+1),cC=new Float32Array(m+1),cE=new Int32Array(m+1);
+      for(let j=j0;j<=j1;j++){
+        cH[0]=0;
+        for(let i=1;i<=m;i++){
+          const v=sim[(i-1)*K+cid[j]],st=stop[i-1];
+          let h=0,S=0,C=0,E=-1;
+          const d=pH[i-1]+(v?(st?1:3*v):-1.5);
+          if(d>h){h=d;S=pH[i-1]>0?pS[i-1]:j;C=(pH[i-1]>0?pC[i-1]:0)+(v&&!st?v:0);E=v?j:pE[i-1]}
+          const u=cH[i-1]-1;if(u>h){h=u;S=cS[i-1];C=cC[i-1];E=cE[i-1]}
+          const l=pH[i]-1;if(l>h){h=l;S=pS[i];C=pC[i];E=pE[i]}
+          cH[i]=h;cS[i]=S;cC[i]=C;cE[i]=E;
+          if(h>bH&&E>=0){bH=h;bS=S;bE=E;bC=C}
+        }
+        [pH,cH]=[cH,pH];[pS,cS]=[cS,pS];[pC,cC]=[cC,pC];[pE,cE]=[cE,pE];
+      }
+    }
+    const score=Math.min(1,bC/qc);
+    if(bS>=0&&score>=0.6)res=[W[bS].a,W[bE].b,score];
   }
   NEAR.set(q,res);return res;
 }
@@ -1283,6 +1318,22 @@ async function saveFile(name,data,box){
 }
 $('#b-dlrec').onclick=()=>{const p=recordParts(),n=`سجل تقييم - ${S.meta.learner||'طالب'}`;saveFile(n+'.html',docPage(p.html,n))};
 $('#b-printrec').onclick=()=>printDoc(recordParts().html,`سجل تقييم - ${S.meta.learner||'طالب'}`);
+/* تقرير مراجعة التقييم: كل ما في صفحة «المراجعة والقرار» للطباعة أو الحفظ PDF */
+function reviewParts(){
+  const G=gradeOf(),g=G.g,m=me(),R=S.results,C=corpus();
+  const head=[['الطالب',S.meta.learner],['الصف',className(S.meta.classId)],['التخصص والمستوى',[S.meta.sector,S.meta.level].filter(Boolean).join(' — ')],['الوحدة',S.meta.unit],['المهمة',S.meta.assign],['تاريخ التقييم',fmtD(S.record.date)],['المقيّم',m.assessor],['الدرجة حسب قرارات المقيّم',`${GL[g]}${GE[g]?` (${GE[g]})`:''} — قُرِّر ${G.dec} من ${G.n} معايير`]];
+  const li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  const ov=R?`<h4>الملخص العام</h4>${R.overall?.summary?`<p>${esc(R.overall.summary)}</p>`:''}${R.overall?.strengths?.length?`<h5>نقاط القوة</h5>${li(R.overall.strengths)}`:''}${R.overall?.improvements?.length?`<h5>ما يحتاج تحسيناً</h5>${li(R.overall.improvements)}`:''}${R.integrity?`<p><b>إشارات تستحق التحقق من الأصالة:</b> ${esc(R.integrity)}</p>`:''}${R.cut?'<p>العمل طويل، فحُلِّل أوله فقط.</p>':''}`:'<p>لم يُحلَّل العمل بالذكاء الاصطناعي، والقرارات أدناه من المقيّم.</p>';
+  const sum=`<h4>ملخص المعايير</h4><table ${TB}><thead><tr><th>الرمز</th><th>المعيار</th><th>اقتراح الذكاء الاصطناعي</th><th>قرار المقيّم</th></tr></thead><tbody>${S.criteria.map(c=>{const r=R?.byCode?.[key(c.code)],d=S.decisions[c.id]||{};return `<tr><td class="lat">${esc(c.code)}</td><td>${esc(c.text)}</td><td>${r?`${esc(VL[r.verdict]||'—')}<br><small>${esc(CL[r.confidence]||'')}</small>`:'—'}</td><td><b>${esc(DECL[d.d||''])}</b></td></tr>`}).join('')}</tbody></table>`;
+  const det=`<h4>التفاصيل لكل معيار</h4>${S.criteria.map(c=>{const r=R?.byCode?.[key(c.code)],d=S.decisions[c.id]||{},ev=(r?.evidence||[]).filter(e=>e.quote||e.where);
+    return `<section class="pc"><h5><span class="lat">${esc(c.code)}</span> — ${esc(c.text)}</h5>${r?`<p><b>اقتراح الذكاء الاصطناعي:</b> ${esc(VL[r.verdict]||'—')}${CL[r.confidence]?` (${esc(CL[r.confidence])})`:''}</p>${r.rationale?`<p><b>المبرر:</b> ${esc(r.rationale)}</p>`:''}${ev.length?`<p><b>الأدلة من العمل:</b></p><ul>${ev.map(e=>`<li>${e.quote?`«${esc(e.quote)}»`:''}${e.where?` <small>(${esc(e.where)})</small>`:''}${e.quote&&C&&!findQuote(C,e.quote)?' <small>— ليس نصاً حرفياً من العمل</small>':''}${e.note?`<br><small>${esc(e.note)}</small>`:''}</li>`).join('')}</ul>`:''}${r.gaps?`<p><b>ما الناقص:</b> ${esc(r.gaps)}</p>`:''}`:''}<p class="dcs"><b>قرار المقيّم:</b> ${esc(DECL[d.d||''])}${d.note?`<br><b>ملاحظة المقيّم:</b> ${esc(d.note)}`:''}</p></section>`}).join('')}`;
+  return `${docHead('تقرير مراجعة التقييم','Assessment Review Report')}${kvTable(head)}${ov}${sum}${det}<p class="fine">اقتراحات الذكاء الاصطناعي للمساعدة فقط، والقرار النهائي للمقيّم.</p>`;
+}
+$$('[data-printrv]').forEach(b=>b.onclick=()=>{
+  if(S.results?.demo){toast('هذا مثال توضيحي. ابدأ تقييماً حقيقياً أولاً.');return}
+  if(!S.criteria.length){toast('أضف المعايير أولاً.');return}
+  printDoc(reviewParts(),`تقرير تقييم - ${S.meta.learner||'طالب'}`);
+});
 
 /* ---------- school letterhead ---------- */
 function schoolBlock(p){return `<details class="sch" data-sch><summary>بيانات المدرسة في الترويسة (الاسم والشعار)</summary><div class="g2"><div><label for="${p}-sn">اسم المدرسة</label><input id="${p}-sn" data-sc="school"></div><div><label for="${p}-iv">المحقق الداخلي (اختياري)</label><input id="${p}-iv" data-sc="iv"></div></div><div class="row"><label class="btn">ارفع شعار المدرسة<input type="file" data-sc="logo" accept="image/png,image/jpeg,image/webp" class="vh"></label><button type="button" class="btn" data-sc="rmlogo">أزل الشعار</button></div></details>`}
