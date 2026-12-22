@@ -147,6 +147,7 @@ th{font-size:14px;font-weight:700;border-bottom:1.5px solid var(--ink)}
 .flow b,.facts b{display:block;font-size:19px;margin-bottom:4px}
 .dlg{position:fixed;inset:0;background:rgb(0 0 0/.5);display:grid;place-items:center;padding:16px;z-index:10}
 .dlg .box{background:var(--bg);border-top:8px solid var(--ink);padding:22px;max-width:460px;width:100%}
+#dlg-msg{white-space:pre-line}
 .toast{position:fixed;bottom:16px;inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:10px 18px;z-index:11}
 footer{background:var(--ink);color:var(--bg);margin-top:72px;padding:28px 0 36px;font-size:15px}
 footer p{max-width:80ch}
@@ -194,6 +195,12 @@ h2.sep{margin-top:48px;padding-top:24px;border-top:3px solid var(--ink)}
 .gbox input{font-size:22px;letter-spacing:.12em;text-align:center;text-transform:uppercase}
 .gbox .btn{width:100%;margin-top:12px}
 .gmsg{min-height:1.6em;margin:12px 0 0;color:var(--red);font-weight:500}
+.gbox .row .btn{width:auto;flex:1;margin-top:0}
+.gbox.rf input{font-size:16px;letter-spacing:0;text-align:start;text-transform:none}
+.gbox.rf #r-phone{text-align:left}
+.gbox .ok{color:var(--ink);font-weight:500}
+.gsep{display:flex;align-items:center;gap:10px;margin:18px 0 0;color:var(--mut);font-size:14px}.gsep::before,.gsep::after{content:"";flex:1;border-top:1px solid var(--line)}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
 @media print{
   @page{size:A4;margin:14mm}
@@ -219,8 +226,30 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
     <input id="g-code" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" placeholder="XXXX-XXXX" maxlength="24" aria-describedby="g-msg">
     <button class="btn red" id="g-go" type="submit">ادخل</button>
     <p class="gmsg" id="g-msg" role="alert"></p>
+    <div id="g-reqbox" hidden><p class="gsep">ما عندك كود؟</p><button type="button" class="btn" id="g-req" style="width:100%">اطلب كوداً</button></div>
     <p class="hint" id="g-contact">اطلب كود الدخول من مسؤول المنصة.</p>
   </form>
+  <form class="gbox rf" id="r-form" novalidate hidden>
+    <p class="gbrand"><b>مِحَكّ</b>مساعد تقييم أعمال طلاب البيتك · الأردن</p>
+    <h1>اطلب كود دخول</h1>
+    <p>عبّئ بياناتك ويصل طلبك لمسؤول المنصة. عند الموافقة يفتح الموقع لك تلقائياً على هذا الجهاز.</p>
+    <label for="r-name">الاسم الكامل</label><input id="r-name" autocomplete="name" maxlength="60" required>
+    <label for="r-school">المدرسة</label><input id="r-school" autocomplete="organization" maxlength="80">
+    <label for="r-spec">التخصص</label><input id="r-spec" maxlength="60" placeholder="مثلاً: الشعر والتجميل">
+    <label for="r-phone">رقم الهاتف (واتساب)</label><input id="r-phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20" placeholder="07XXXXXXXX" required>
+    <label for="r-note">ملاحظة (اختياري)</label><input id="r-note" maxlength="200">
+    <div class="hp" aria-hidden="true"><label for="r-web">اتركه فارغاً</label><input id="r-web" tabindex="-1" autocomplete="off"></div>
+    <div class="row"><button class="btn red" id="r-go" type="submit">أرسل الطلب</button><button type="button" class="btn" id="r-back">عندي كود</button></div>
+    <p class="gmsg" id="r-msg" role="alert"></p>
+  </form>
+  <div class="gbox" id="r-wait" hidden>
+    <p class="gbrand"><b>مِحَكّ</b>مساعد تقييم أعمال طلاب البيتك · الأردن</p>
+    <h1>وصل طلبك</h1>
+    <p id="r-who"></p>
+    <p>طلبك عند مسؤول المنصة. عند الموافقة <b>يفتح الموقع لك تلقائياً على هذا الجهاز</b>، فاترك الصفحة مفتوحة أو ارجع إليها لاحقاً من نفس المتصفح. ويصلك الكود على واتساب لتدخل من أجهزتك الأخرى.</p>
+    <div class="row"><button type="button" class="btn red" id="r-check">تحقّق الآن</button><button type="button" class="btn" id="r-have">عندي كود</button></div>
+    <p class="gmsg ok" id="r-state" role="status" aria-live="polite"></p>
+  </div>
 </div>
 <script>document.body.dataset.mode=window.claude?'claude':'web'</script>
 <header>
@@ -703,7 +732,8 @@ function me(){return ls.get(KM)||{}}
 /* ---------- ui helpers ---------- */
 let tToast;
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tToast);tToast=setTimeout(()=>t.hidden=true,3600)}
-function confirmBox(msg,ok='تأكيد'){return new Promise(r=>{const d=$('#dlg');$('#dlg-msg').textContent=msg;$('#dlg-ok').textContent=ok;d.hidden=false;const end=v=>{d.hidden=true;r(v)};$('#dlg-ok').onclick=()=>end(true);$('#dlg-no').onclick=()=>end(false);$('#dlg-ok').focus()})}
+function confirmBox(msg,ok='تأكيد',one=false){return new Promise(r=>{const d=$('#dlg');$('#dlg-msg').textContent=msg;$('#dlg-ok').textContent=ok;$('#dlg-no').hidden=one;d.hidden=false;const end=v=>{d.hidden=true;$('#dlg-no').hidden=false;r(v)};$('#dlg-ok').onclick=()=>end(true);$('#dlg-no').onclick=()=>end(false);$('#dlg-ok').focus()})}
+const infoBox=msg=>confirmBox(msg,'حسناً',true);
 function runBox(el){
   let t0,iv,ctl;const msg=$('.msg',el),stop=$('button',el),t=$('.t',el);
   stop.onclick=()=>ctl?.abort();
@@ -746,21 +776,53 @@ const GATE_ERR={bad_code:'الكود غير صحيح. تأكد منه أو اط�
 const AUTH_FAIL=['bad_code','no_code','suspended','device_unknown','device_limit','accounts_off'];
 function setQuota(u){if(!u||typeof u.limit!=='number')return;QUOTA=u;const q=$('#quota');q.textContent=`باقي لك اليوم ${u.remaining} من ${u.limit}`;q.classList.toggle('low',u.remaining<=Math.min(3,u.limit))}
 function showAcct(){$('#acct').hidden=!AUTH;$('#who').textContent=AUTH?.name||''}
-function lockOut(code){AUTH=null;QUOTA=null;localStorage.removeItem(KA);showAcct();document.body.classList.add('locked');$('#gate').hidden=false;$('#g-msg').textContent=GATE_ERR[code]||'';$('#g-code').focus()}
-function unlock(){document.body.classList.remove('locked');$('#gate').hidden=true;showAcct()}
+function lockOut(code){AUTH=null;QUOTA=null;localStorage.removeItem(KA);showAcct();document.body.classList.add('locked');$('#gate').hidden=false;$('#g-msg').textContent=GATE_ERR[code]||'';if(ls.get(KR)&&!code){gateView('wait');checkReq()}else{gateView('login');$('#g-code').focus()}}
+function unlock(){document.body.classList.remove('locked');$('#gate').hidden=true;showAcct();clearInterval(reqTimer)}
+/* طلب كود من شاشة الدخول: يصل للمسؤول في جدوله، وعند الموافقة يدخل هذا الجهاز تلقائياً */
+const KR='mihakk.req.v1';let reqTimer=0;
+const REQ_ERR={req_closed:'طلب الأكواد من الموقع متوقف حالياً. تواصل مع مسؤول المنصة.',req_limit:'وصلت طلبات اليوم للحد المسموح. جرّب غداً.',name:'اكتب اسمك الكامل.',phone:'اكتب رقم هاتف صحيحاً، مثلاً 0791234567.'};
+function gateView(v){$('#g-form').hidden=v!=='login';$('#r-form').hidden=v!=='form';$('#r-wait').hidden=v!=='wait';clearInterval(reqTimer);if(v==='wait'){const r=ls.get(KR);$('#r-who').textContent=r?.name?`باسم: ${r.name}`:'';reqTimer=setInterval(()=>{if(!document.hidden)checkReq(true)},45000)}}
+async function login(code){const x=await post({action:'login',code});AUTH={code,name:x.teacher?.name||''};ls.set(KA,AUTH);lastStatus=Date.now();unlock();return x}
+async function checkReq(quiet){
+  const st=$('#r-state'),b=$('#r-check');if(!quiet){b.disabled=true;st.textContent='جاري التحقق…'}
+  try{
+    const x=await post({action:'reqstatus'});
+    if(x.status==='approved'&&x.code){
+      localStorage.removeItem(KR);await login(normCode(x.code));
+      await infoBox(`تمت الموافقة على طلبك. أهلاً ${AUTH.name||''}\n\nكودك: ${x.code}\nاحفظه لتدخل به من جهاز آخر (يعمل على جهازين فقط).`);
+    }else if(x.status==='rejected'){localStorage.removeItem(KR);gateView('login');$('#g-msg').textContent='اعتذر مسؤول المنصة عن طلبك. للاستفسار تواصل معه.'}
+    else if(x.status==='none'){localStorage.removeItem(KR);gateView('login')}
+    else if(!quiet)st.textContent='طلبك ما زال قيد المراجعة.';
+  }catch(e){if(!quiet)st.textContent=GATE_ERR[e.code]||ERR[e.code]||GATE_ERR.offline}
+  finally{b.disabled=false}
+}
 async function refreshStatus(){if(!AUTH)return;lastStatus=Date.now();try{await post({action:'status'})}catch(e){if(AUTH_FAIL.includes(e.code)&&e.code!=='accounts_off')lockOut(e.code)}}
 if(!IN_CLAUDE){
   $('#g-form').addEventListener('submit',async e=>{
     e.preventDefault();const code=normCode($('#g-code').value),b=$('#g-go'),m=$('#g-msg');
     if(code.length<6){m.textContent=GATE_ERR[code?'bad_code':'no_code'];return}
     b.disabled=true;b.textContent='جاري التحقق…';m.textContent='';
-    try{const x=await post({action:'login',code});AUTH={code,name:x.teacher?.name||''};ls.set(KA,AUTH);lastStatus=Date.now();unlock();$('#g-code').value='';toast(AUTH.name?`أهلاً ${AUTH.name}`:'أهلاً بك')}
+    try{await login(code);localStorage.removeItem(KR);$('#g-code').value='';toast(AUTH.name?`أهلاً ${AUTH.name}`:'أهلاً بك')}
     catch(x){m.textContent=GATE_ERR[x.code]||ERR[x.code]||GATE_ERR.offline}
     finally{b.disabled=false;b.textContent='ادخل'}
   });
   $('#b-out').onclick=async()=>{if(await confirmBox('تسجيل الخروج من هذا الجهاز؟ ستحتاج كودك للدخول مرة أخرى، ويبقى الجهاز محسوباً من أجهزتك.','خروج'))lockOut('')};
   addEventListener('visibilitychange',()=>{if(!document.hidden&&AUTH&&Date.now()-lastStatus>600000)refreshStatus()});
-  fetch(PROXY).then(r=>r.json()).then(x=>{if(x?.contact)$('#g-contact').textContent=x.contact}).catch(()=>{});
+  fetch(PROXY).then(r=>r.json()).then(x=>{if(x?.contact)$('#g-contact').textContent=x.contact;$('#g-reqbox').hidden=!x?.requests}).catch(()=>{});
+  $('#g-req').onclick=()=>{gateView('form');$('#r-msg').textContent='';$('#r-name').focus()};
+  $('#r-back').onclick=$('#r-have').onclick=()=>{gateView('login');$('#g-code').focus()};
+  $('#r-check').onclick=()=>checkReq();
+  addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#r-wait').hidden)checkReq(true)});
+  $('#r-form').addEventListener('submit',async e=>{
+    e.preventDefault();const m=$('#r-msg'),b=$('#r-go'),v=id=>$(id).value.trim();
+    const d={name:v('#r-name'),school:v('#r-school'),spec:v('#r-spec'),phone:v('#r-phone').replace(/[^\d]/g,''),note:v('#r-note'),website:$('#r-web').value};
+    if(d.name.length<3){m.textContent=REQ_ERR.name;$('#r-name').focus();return}
+    if(!/^\d{8,15}$/.test(d.phone)){m.textContent=REQ_ERR.phone;$('#r-phone').focus();return}
+    b.disabled=true;b.textContent='جاري الإرسال…';m.textContent='';
+    try{await post({action:'request',...d});ls.set(KR,{at:Date.now(),name:d.name});gateView('wait');$('#r-state').textContent='';$('#r-check').focus()}
+    catch(x){m.textContent=REQ_ERR[x.message]||REQ_ERR[x.code]||GATE_ERR[x.code]||ERR[x.code]||GATE_ERR.offline}
+    finally{b.disabled=false;b.textContent='أرسل الطلب'}
+  });
 }
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
 function parseLoose(t){t=String(t||'').trim();try{return JSON.parse(t)}catch{}const f=t.match(/```(?:json)?\s*([\s\S]*?)```/);if(f)try{return JSON.parse(f[1])}catch{}const i=t.search(/[\[{]/),j=Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'));if(i>=0&&j>i)try{return JSON.parse(t.slice(i,j+1))}catch{}return undefined}
