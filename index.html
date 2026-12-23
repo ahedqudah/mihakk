@@ -174,8 +174,6 @@ th{font-size:14px;font-weight:700;border-bottom:1.5px solid var(--ink)}
 .dlg .box.wide{max-width:640px;max-height:92vh;overflow:auto}.dlg .box h3{margin:0 0 10px}.snd-how{padding-inline-start:20px;margin:12px 0}.snd-how li{margin:4px 0}.snd-alt{margin-top:14px}.simp{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}.simp summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.simp .pp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.simp .pp blockquote{margin:0;padding:8px 10px;background:var(--soft);border-radius:8px;font-size:14px;white-space:pre-wrap;max-height:240px;overflow:auto}.simp .pp b{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}@media (max-width:640px){.simp .pp{grid-template-columns:1fr}}#snd-ms{border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}.auto-note{font-size:13px;color:var(--mut);margin:6px 0 0}
 #dlg-msg{white-space:pre-line}
 .toast{position:fixed;bottom:16px;inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:10px 18px;z-index:11}
-footer{background:var(--ink);color:var(--bg);margin-top:72px;padding:28px 0 36px;font-size:15px}
-footer p{max-width:80ch}
 .sch{margin-top:18px;border:1.5px solid var(--line);padding:8px 14px 12px}
 .sch summary{cursor:pointer;font-weight:500;min-height:36px;display:flex;align-items:center}
 .doc .rh{display:flex;align-items:center;gap:16px;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
@@ -345,9 +343,21 @@ table.stack{border-collapse:separate;border-spacing:0;background:var(--card);bor
 .dlg .box{border-radius:12px;background:var(--card)}
 .toast{border-radius:8px}
 .gbox{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--ink);border-radius:12px;padding:26px 24px}
+.gbox a{color:var(--ink);text-underline-offset:3px}
+.gbox a:hover{color:var(--red)}
 .flow,.facts{gap:14px}
 .flow li,.facts li{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:16px 18px}
-footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+footer{background:#0f0f0f;color:#d6d6d6;border-top:1px solid #262626;margin-top:72px;padding:40px 0 0;text-align:center;font-size:14.5px}
+footer .fin{display:flex;flex-direction:column;align-items:center}
+footer .fbrand{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:24px;line-height:1;margin-bottom:12px}
+footer .fbrand img{width:30px;height:30px;border-radius:8px;box-shadow:0 0 0 1px #333}
+footer p{max-width:68ch;margin:2px auto;color:#a3a3a3;line-height:1.8}
+footer .fbar{align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;border-top:1px solid #262626;margin-top:26px;padding:16px 0 20px;font-size:13.5px;color:#8c8c8c}
+footer .fbar a{color:#d6d6d6;text-decoration:none}
+footer .fbar a:hover{color:#fff;text-decoration:underline}
+footer .by{display:inline-flex;align-items:center;gap:9px}
+footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:.14em;color:#fff;border:1px solid #4d4d4d;border-radius:6px;padding:6px 7px 6px 9px}
+@media(max-width:600px){footer .fbar{justify-content:center}}
 /* home */
 .hello{margin:26px 0 16px}
 .hello h1{margin:0}
@@ -875,10 +885,11 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </main>
 
 <footer>
-  <div class="wrap">
-    <p><b>مِحَكّ</b> أداة مستقلة، غير تابعة لشركة Pearson ولا لوزارة التربية والتعليم. ‏BTEC علامة تجارية مملوكة لـ Pearson.</p>
+  <div class="wrap fin">
+    <div class="fbrand"><img src="icon.svg" alt="" width="30" height="30">مِحَكّ</div>
+    <p>أداة مستقلة، غير تابعة لشركة Pearson ولا لوزارة التربية والتعليم. ‏BTEC علامة تجارية مملوكة لـ Pearson.</p>
     <p>الذكاء الاصطناعي يقترح فقط؛ الحكم النهائي والتحقق الداخلي مسؤولية المعلم والمدرسة.</p>
-    <p><a href="privacy.html">الخصوصية وشروط الاستخدام</a> · صُمّم بواسطة: <b dir="ltr">AQ</b></p>
+    <div class="fbar"><span>© 2026 مِحَكّ · <a href="privacy.html">الخصوصية وشروط الاستخدام</a></span><span class="by">صُمّم بواسطة <b dir="ltr">AQ</b></span></div>
   </div>
 </footer>
 

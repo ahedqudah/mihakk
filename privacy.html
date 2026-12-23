@@ -41,7 +41,10 @@ ul{padding-inline-start:22px}
 .box{border-inline-start:4px solid var(--gold);background:var(--soft);padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0}
 a{color:var(--red)}
 .back{display:inline-block;margin:30px 0 10px;font-weight:600}
-footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 30px;color:var(--mut);font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 30px;color:var(--mut);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}
+footer .by{display:inline-flex;align-items:center;gap:9px}
+footer .by b{font:700 12px/1 Archivo,Arial,sans-serif;letter-spacing:.14em;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 7px 6px 9px}
 @media print{nav.toc,.back{display:none}body{font-size:12pt}}
 </style>
 </head>
@@ -110,7 +113,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 30px;colo
 
 <a class="back" href="./">← العودة إلى مِحَكّ</a>
 </main>
-<footer><div class="wrap">مِحَكّ · أداة مستقلة لمعلمي BTEC في الأردن · صُمّم بواسطة: <b dir="ltr">AQ</b></div></footer>
+<footer><div class="wrap"><span>© 2026 مِحَكّ · أداة مستقلة لمعلمي BTEC في الأردن</span><span class="by">صُمّم بواسطة <b dir="ltr">AQ</b></span></div></footer>
 <script>
 fetch('https://script.google.com/macros/s/AKfycbxu6rqT2jfi-48q7xAbFn3u0DE7yx8GKMv_Ec2DgzkgYFXkqnGNEBrSLYDoAL6uqpkDtw/exec').then(function(r){return r.json()}).then(function(x){if(x&&x.contact)document.getElementById('contact-line').textContent='لأي سؤال عن الخصوصية أو لطلب حذف بياناتك: '+x.contact}).catch(function(){});
 </script>
