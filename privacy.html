@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الخصوصية وشروط الاستخدام — مِحَكّ</title>
+<meta name="description" content="كيف يتعامل مِحَكّ مع بيانات المعلمين وأعمال الطلاب، وشروط استخدام المنصة.">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="مِحَكّ">
+<meta property="og:title" content="الخصوصية وشروط الاستخدام — مِحَكّ">
+<meta property="og:description" content="كيف يتعامل مِحَكّ مع بيانات المعلمين وأعمال الطلاب، وشروط استخدام المنصة.">
+<meta property="og:url" content="https://ahedqudah.github.io/mihakk/privacy.html">
+<meta property="og:image" content="https://ahedqudah.github.io/mihakk/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#111;--mut:#5d5d5d;--line:#d6d6d6;--soft:#f3f3f3;--red:#e4002b;--gold:#b9821a}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--ink:#f2f2f2;--mut:#a8a8a8;--line:#333;--soft:#1c1c1c;--red:#ff4d6a;--gold:#f2c14e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.85}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);padding:16px 0}
+.brand{display:inline-flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:9px;box-shadow:0 0 0 1px var(--line)}
+.brand b{font-size:28px;line-height:1}
+.brand span{font-size:14px;color:var(--mut)}
+h1{font-size:34px;line-height:1.3;margin:34px 0 6px}
+.upd{color:var(--mut);font-size:14px;margin:0 0 20px}
+.lead{font-size:19px;margin:0 0 10px}
+nav.toc{background:var(--soft);border-radius:12px;padding:12px 18px;margin:20px 0 10px}
+nav.toc a{color:inherit;margin-inline-end:18px;white-space:nowrap}
+h2{font-size:25px;margin:38px 0 6px;padding-top:10px;border-top:3px solid var(--ink)}
+h3{font-size:19px;margin:24px 0 4px}
+p,li{margin:6px 0}
+ul{padding-inline-start:22px}
+.box{border-inline-start:4px solid var(--gold);background:var(--soft);padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+a{color:var(--red)}
+.back{display:inline-block;margin:30px 0 10px;font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 30px;color:var(--mut);font-size:14px}
+@media print{nav.toc,.back{display:none}body{font-size:12pt}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./"><img src="icon.svg" alt="" width="36" height="36"><b>مِحَكّ</b><span>مساعد تقييم أعمال طلاب البيتك · الأردن</span></a></div></header>
+<main class="wrap">
+<h1>الخصوصية وشروط الاستخدام</h1>
+<p class="upd">آخر تحديث: 23 كانون الأول 2026</p>
+<p class="lead">مِحَكّ أداة لمعلمي برامج BTEC في المدارس الأردنية، تساعد في قراءة أعمال الطلاب وربطها بمعايير التقييم. هذه الصفحة تشرح بوضوح ما الذي يُحفظ وأين، ومن يرى ماذا، وما المتوقع منك عند استخدام المنصة.</p>
+<nav class="toc" aria-label="محتويات الصفحة"><a href="#privacy">الخصوصية</a><a href="#ai">التحليل بالذكاء الاصطناعي</a><a href="#terms">شروط الاستخدام</a><a href="#contact">التواصل</a></nav>
+
+<h2 id="privacy">الخصوصية</h2>
+<div class="box"><b>باختصار:</b> أعمال الطلاب وتقييماتهم ودرجاتهم تبقى على جهاز المعلم وفي متصفحه. لا يُرسل شيء منها إلا عند ضغط زر تحليل، وعندها يُرسل نص العمل لخدمة Gemini من Google لتحليله، ولا تحفظه المنصة.</div>
+
+<h3>ما نحفظه عن المعلم</h3>
+<ul>
+<li><b>عند طلب كود دخول:</b> الاسم، والمدرسة، والتخصص، ورقم الهاتف، وأي ملاحظة تكتبها، ومعرّف عشوائي للجهاز. نستخدمها لمراجعة الطلب والتواصل معك وإرسال الكود.</li>
+<li><b>عند الاستخدام:</b> كودك، وعدد التحليلات التي استخدمتها كل يوم، ومعرّفات الأجهزة المسجّلة على كودك، لتطبيق الحد اليومي ومنع مشاركة الكود.</li>
+<li>تُحفظ هذه البيانات في جدول إدارة خاص بمسؤول المنصة على Google، ولا تُباع ولا تُشارك مع أي جهة، ولا تُستخدم لأي إعلان.</li>
+</ul>
+
+<h3>أعمال الطلاب وتقييماتهم</h3>
+<ul>
+<li>تُقرأ ملفات الطلاب (PDF، Word، PowerPoint، الصور) داخل متصفحك على جهازك.</li>
+<li>المكتبة كلها محفوظة في متصفحك على جهازك فقط: التقييمات، والأعمال، والقرارات، والدرجات، والملاحظات، وقوائم الطلاب وإيميلاتهم. هذه البيانات لا تصل إلى المنصة، ولا يراها مسؤولها.</li>
+<li>لأنها على جهازك فقط، فإن مسح بيانات المتصفح أو تغيير الجهاز يحذفها. خذ نسخة احتياطية من «المكتبة» بانتظام، واحفظها في مكان آمن.</li>
+<li>زر «أرسل للطالب» ينسخ التقرير ويفتح بريدك أنت، فيُرسل التقرير من حسابك مباشرة ولا يمر عبر المنصة.</li>
+</ul>
+
+<h3>ما لا نستخدمه</h3>
+<ul>
+<li>لا إعلانات، ولا ملفات تتبّع، ولا أدوات تحليل لسلوك الزوار.</li>
+<li>يحمّل الموقع خطوطه من Google Fonts وبعض مكتباته من Cloudflare، وقد تسجّل هذه الخدمات عنوان IP كما يحدث عند فتح أي موقع.</li>
+</ul>
+
+<h3>حذف البيانات</h3>
+<ul>
+<li>تحذف تقييماتك كلها من «المكتبة ← امسح كل التقييمات المحفوظة»، أو تحذف أي طالب وحده من زر «حذف» بجانبه.</li>
+<li>لحذف بياناتك من جدول المعلمين (الاسم، والهاتف، والكود)، تواصل مع مسؤول المنصة، فتُحذف خلال مدة معقولة.</li>
+</ul>
+
+<h2 id="ai">التحليل بالذكاء الاصطناعي</h2>
+<ul>
+<li>عند ضغطك زر تحليل فقط (استخراج المعايير، ربط الأدلة، كتابة الملاحظات، الموجز، وغيرها)، يُرسل النص المطلوب، ومعه صور العمل إن وُجدت، إلى خدمة Gemini من Google عبر وسيط المنصة، ويعود الرد إليك.</li>
+<li>وسيط المنصة لا يحفظ نص العمل ولا الصور ولا الرد، ويسجّل فقط عدد التحليلات لكل معلم.</li>
+<li>وفق شروط Google الحالية لهذه الخدمة، قد تحتفظ Google بما يُرسل إليها، وقد يراجعه موظفوها لتحسين خدماتها.</li>
+</ul>
+<div class="box"><b>لذلك:</b> احذف الأسماء الكاملة وأرقام الهواتف والهويات وأي بيانات شخصية من أعمال الطلاب قبل التحليل، ولا ترفع أعمالاً فيها معلومات حساسة. فحص التشابه بين أعمال الطلاب وطباعة التقارير والسجلات تجري كلها داخل متصفحك، ولا يُرسل منها شيء.</div>
+
+<h2 id="terms">شروط الاستخدام</h2>
+<ol>
+<li><b>أداة مساعدة لا تحكم:</b> اقتراحات الذكاء الاصطناعي قد تخطئ في الفهم أو تفوّت دليلاً، خصوصاً في الصور والخط اليدوي. قرار كل معيار، ودرجة الطالب، والتحقق الداخلي، مسؤولية المعلم والمدرسة، وفق إجراءات BTEC المعتمدة في مدرستك.</li>
+<li><b>جهة مستقلة:</b> مِحَكّ غير تابع لشركة Pearson ولا لوزارة التربية والتعليم. BTEC علامة تجارية مملوكة لـ Pearson.</li>
+<li><b>الكود شخصي:</b> لا تشارك كود دخولك مع أحد. يعمل الكود على عدد محدود من أجهزتك، ويحق لمسؤول المنصة إيقاف أي كود عند إساءة الاستخدام أو مشاركته.</li>
+<li><b>الحد اليومي:</b> لكل معلم عدد محدد من التحليلات في اليوم، يتجدد الساعة 12 منتصف الليل بتوقيت الأردن. قد تتغير الحدود أو الميزات، وقد تتوقف الخدمة مؤقتاً للصيانة أو بسبب ضغط على خدمة Google.</li>
+<li><b>الاستخدام المسموح:</b> استخدم المنصة لأغراض التعليم والتقييم فقط، والتزم بأنظمة مدرستك وبالقوانين المعمول بها في حماية البيانات الشخصية للطلاب. لا ترفع محتوى لا تملك حق استخدامه.</li>
+<li><b>بياناتك على جهازك:</b> أنت المسؤول عن حفظ نسخة احتياطية من مكتبتك. لا تتحمل المنصة مسؤولية فقدان بيانات محفوظة في متصفحك، ولا قرارات تقييم بُنيت على اقتراحات الذكاء الاصطناعي دون مراجعتها.</li>
+<li><b>التغييرات:</b> قد نحدّث هذه الصفحة عند تغيّر المنصة، ويظهر تاريخ آخر تحديث أعلاها. استمرارك في استخدام المنصة بعد التحديث يعني موافقتك على الصيغة الجديدة.</li>
+</ol>
+
+<h2 id="contact">التواصل</h2>
+<p id="contact-line">لأي سؤال عن الخصوصية أو لطلب حذف بياناتك، تواصل مع مسؤول المنصة عبر الرقم الظاهر في شاشة الدخول.</p>
+
+<a class="back" href="./">← العودة إلى مِحَكّ</a>
+</main>
+<footer><div class="wrap">مِحَكّ · أداة مستقلة لمعلمي BTEC في الأردن · صُمّم بواسطة: <b dir="ltr">AQ</b></div></footer>
+<script>
+fetch('https://script.google.com/macros/s/AKfycbxu6rqT2jfi-48q7xAbFn3u0DE7yx8GKMv_Ec2DgzkgYFXkqnGNEBrSLYDoAL6uqpkDtw/exec').then(function(r){return r.json()}).then(function(x){if(x&&x.contact)document.getElementById('contact-line').textContent='لأي سؤال عن الخصوصية أو لطلب حذف بياناتك: '+x.contact}).catch(function(){});
+</script>
+</body>
+</html>

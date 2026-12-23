@@ -4,6 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مِحَكّ — مساعد تقييم البيتك</title>
+<meta name="description" content="مساعد لمعلمي BTEC في الأردن: يربط الأدلة في أعمال الطلاب بالمعايير ويقترح الأحكام، يقيّم صفاً كاملاً دفعة واحدة، ويجهّز التقارير والسجلات للطباعة.">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مِحَكّ">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="مِحَكّ — مساعد تقييم أعمال طلاب البيتك">
+<meta property="og:description" content="مساعد لمعلمي BTEC في الأردن: يربط الأدلة في أعمال الطلاب بالمعايير ويقترح الأحكام، يقيّم صفاً كاملاً دفعة واحدة، ويجهّز التقارير والسجلات للطباعة.">
+<meta property="og:url" content="https://ahedqudah.github.io/mihakk/">
+<meta property="og:image" content="https://ahedqudah.github.io/mihakk/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="شعار مِحَكّ: مساعد تقييم أعمال طلاب البيتك في الأردن">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="أداة عربية لمعلمي BTEC تساعد في تقييم أعمال الطلاب مقابل معايير النجاح والاستحقاق والامتياز. يرفع المعلم المعايير وعمل الطالب (PDF أو Word أو PowerPoint أو صور)، فيقتبس Claude الأدلة ويقترح حكماً لكل معيار، ثم يقرر المعلم ويحصل على سجل تقييم وملاحظات للطالب. فيها مفكك للمعايير وقاموس للأفعال الإجرائية ومكتبة صفوف وجدول متابعة وأدوات PDF. تشبه أدوات التصحيح المساعد ونماذج سجل التقييم.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +42,8 @@ header{border-top:8px solid var(--ink);border-bottom:1.5px solid var(--ink)}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:10px}
 .brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;color:inherit;text-decoration:none}
 .brand b{font-size:32px;line-height:1.1}
+.brand .logo{align-self:center;width:36px;height:36px;border-radius:9px;box-shadow:0 0 0 1px var(--line)}
+.glogo{display:block;width:44px;height:44px;border-radius:11px;margin:0 0 10px;box-shadow:0 0 0 1px var(--line)}
 .brand span{font-size:14px;color:var(--mut)}
 nav{display:flex;overflow-x:auto;margin-inline-start:auto}
 nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;color:inherit;text-decoration:none;font-weight:500;border-bottom:3px solid transparent}
@@ -151,7 +171,7 @@ th{font-size:14px;font-weight:700;border-bottom:1.5px solid var(--ink)}
 .flow b,.facts b{display:block;font-size:19px;margin-bottom:4px}
 .dlg{position:fixed;inset:0;background:rgb(0 0 0/.5);display:grid;place-items:center;padding:16px;z-index:10}
 .dlg .box{background:var(--bg);border-top:8px solid var(--ink);padding:22px;max-width:460px;width:100%}
-.dlg .box.wide{max-width:640px;max-height:92vh;overflow:auto}.dlg .box h3{margin:0 0 10px}.snd-how{padding-inline-start:20px;margin:12px 0}.snd-how li{margin:4px 0}.snd-alt{margin-top:14px}#snd-ms{border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}.auto-note{font-size:13px;color:var(--mut);margin:6px 0 0}
+.dlg .box.wide{max-width:640px;max-height:92vh;overflow:auto}.dlg .box h3{margin:0 0 10px}.snd-how{padding-inline-start:20px;margin:12px 0}.snd-how li{margin:4px 0}.snd-alt{margin-top:14px}.simp{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}.simp summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.simp .pp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.simp .pp blockquote{margin:0;padding:8px 10px;background:var(--soft);border-radius:8px;font-size:14px;white-space:pre-wrap;max-height:240px;overflow:auto}.simp .pp b{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}@media (max-width:640px){.simp .pp{grid-template-columns:1fr}}#snd-ms{border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}.auto-note{font-size:13px;color:var(--mut);margin:6px 0 0}
 #dlg-msg{white-space:pre-line}
 .toast{position:fixed;bottom:16px;inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:10px 18px;z-index:11}
 footer{background:var(--ink);color:var(--bg);margin-top:72px;padding:28px 0 36px;font-size:15px}
@@ -229,7 +249,7 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
 <body data-ai="wait">
 <div id="gate" class="gate" hidden>
   <form class="gbox" id="g-form" novalidate>
-    <p class="gbrand"><b>مِحَكّ</b>مساعد تقييم أعمال طلاب البيتك · الأردن</p>
+    <p class="gbrand"><img class="glogo" src="icon.svg" alt="" width="44" height="44"><b>مِحَكّ</b>مساعد تقييم أعمال طلاب البيتك · الأردن</p>
     <h1>ادخل بكودك</h1>
     <p>المنصة للمعلمين المسجلين. لكل معلم كود شخصي يعمل على أجهزته فقط.</p>
     <label for="g-code">كود الدخول</label>
@@ -238,9 +258,10 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
     <p class="gmsg" id="g-msg" role="alert"></p>
     <div id="g-reqbox" hidden><p class="gsep">ما عندك كود؟</p><button type="button" class="btn" id="g-req" style="width:100%">اطلب كوداً</button></div>
     <p class="hint" id="g-contact">اطلب كود الدخول من مسؤول المنصة.</p>
+    <p class="hint"><a href="privacy.html" target="_blank" rel="noopener">الخصوصية وشروط الاستخدام</a></p>
   </form>
   <form class="gbox rf" id="r-form" novalidate hidden>
-    <p class="gbrand"><b>مِحَكّ</b>مساعد تقييم أعمال طلاب البيتك · الأردن</p>
+    <p class="gbrand"><img class="glogo" src="icon.svg" alt="" width="44" height="44"><b>مِحَكّ</b>مساعد تقييم أعمال طلاب البيتك · الأردن</p>
     <h1>اطلب كود دخول</h1>
     <p>عبّئ بياناتك ويصل طلبك لمسؤول المنصة. عند الموافقة يفتح الموقع لك تلقائياً على هذا الجهاز.</p>
     <label for="r-name">الاسم الكامل</label><input id="r-name" autocomplete="name" maxlength="60" required>
@@ -250,10 +271,11 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
     <label for="r-note">ملاحظة (اختياري)</label><input id="r-note" maxlength="200">
     <div class="hp" aria-hidden="true"><label for="r-web">اتركه فارغاً</label><input id="r-web" tabindex="-1" autocomplete="off"></div>
     <div class="row"><button class="btn red" id="r-go" type="submit">أرسل الطلب</button><button type="button" class="btn" id="r-back">عندي كود</button></div>
+    <p class="hint">بإرسال الطلب توافق على <a href="privacy.html" target="_blank" rel="noopener">شروط الاستخدام وسياسة الخصوصية</a>.</p>
     <p class="gmsg" id="r-msg" role="alert"></p>
   </form>
   <div class="gbox" id="r-wait" hidden>
-    <p class="gbrand"><b>مِحَكّ</b>مساعد تقييم أعمال طلاب البيتك · الأردن</p>
+    <p class="gbrand"><img class="glogo" src="icon.svg" alt="" width="44" height="44"><b>مِحَكّ</b>مساعد تقييم أعمال طلاب البيتك · الأردن</p>
     <h1>وصل طلبك</h1>
     <p id="r-who"></p>
     <p>طلبك عند مسؤول المنصة. عند الموافقة <b>يفتح الموقع لك تلقائياً على هذا الجهاز</b>، فاترك الصفحة مفتوحة أو ارجع إليها لاحقاً من نفس المتصفح. ويصلك الكود على واتساب لتدخل من أجهزتك الأخرى.</p>
@@ -264,7 +286,7 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
 <script>document.body.dataset.mode=window.claude?'claude':'web'</script>
 <header>
   <div class="wrap top">
-    <a class="brand" href="#assess"><b>مِحَكّ</b><span>مساعد تقييم أعمال طلاب البيتك · الأردن</span></a>
+    <a class="brand" href="#assess"><img class="logo" src="icon.svg" alt="" width="36" height="36"><b>مِحَكّ</b><span>مساعد تقييم أعمال طلاب البيتك · الأردن</span></a>
     <nav aria-label="الأقسام">
       <a href="#assess">التقييم</a><a href="#batch">تقييم صف</a><a href="#unpack">مفكك المعايير</a><a href="#brief">موجز المهمة</a><a href="#library">المكتبة</a><a href="#pdf">أدوات PDF</a><a href="#about">كيف يعمل</a>
     </nav>
@@ -458,6 +480,10 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
   <table class="stack"><thead><tr><th>الطالب</th><th>الملف</th><th>الحالة</th><th>الدرجة</th><th>إجراء</th></tr></thead><tbody id="bt-rows"></tbody></table>
   <p class="stats" id="bt-stats"></p>
   <div class="row"><button type="button" class="btn red" id="bt-go">حلّل الأعمال الجاهزة</button><button type="button" class="btn" id="bt-clear">امسح القائمة</button></div>
+  <h2>٤. فحص التشابه بين أعمال الطلاب</h2>
+  <p class="hint">يقارن أعمال طلاب هذه المهمة بعضها ببعض: من في القائمة أعلاه ومن حُفظ في المكتبة للمهمة نفسها. يجري داخل متصفحك، ولا يُحسب من رصيد التحليلات. يتجاهل نص الموجز والمعايير والعبارات التي يكتبها أغلب الصف.</p>
+  <div class="row"><button type="button" class="btn" id="sim-go">افحص التشابه</button></div>
+  <div id="sim-out" aria-live="polite"></div>
   <div class="run" id="rb-bt" hidden><span class="dot"></span><span class="msg"></span><span class="t lat"></span><button type="button">إيقاف</button></div>
   <p class="hint">كل طالب يُحسب تحليلاً واحداً من رصيدك اليومي. تُحفظ النتائج في المكتبة «بانتظار قرارك»، ولا تُعتمد أي درجة قبل أن تقرر بنفسك. الملفات تبقى في هذه الصفحة فقط: إذا أغلقتها تبقى النتائج في المكتبة، لكن عرض الأدلة داخل العمل يحتاج رفع الملف من جديد.</p>
 </section>
@@ -656,6 +682,7 @@ body.locked>*:not(#gate):not(#toast):not(#dlg){display:none!important}
   <div class="wrap">
     <p><b>مِحَكّ</b> أداة مستقلة، غير تابعة لشركة Pearson ولا لوزارة التربية والتعليم. ‏BTEC علامة تجارية مملوكة لـ Pearson.</p>
     <p>الذكاء الاصطناعي يقترح فقط؛ الحكم النهائي والتحقق الداخلي مسؤولية المعلم والمدرسة.</p>
+    <p><a href="privacy.html">الخصوصية وشروط الاستخدام</a> · صُمّم بواسطة: <b dir="ltr">AQ</b></p>
   </div>
 </footer>
 
@@ -1997,6 +2024,54 @@ $('#r-printall').onclick=async()=>{
   const cls=$('#r-class').value;
   printDoc(parts,`تقارير التقييم - ${cls&&cls!=='*'?className(cls)||'الطلاب':'كل الطلاب'}`);
 };
+
+/* ---------- فحص التشابه بين أعمال طلاب المهمة نفسها: داخل المتصفح، بلا ذكاء اصطناعي ولا رصيد ----------
+   يقسّم كل عمل إلى مقاطع من 6 كلمات (بعد توحيد الإملاء وحذف «ال» والسوابق)، ويتجاهل ما في الموجز والمعايير
+   وما يكتبه أكثر من نصف الصف، ثم يقيس كم من عمل الطالب الأقصر موجود حرفياً في عمل الآخر. */
+const SIM_N=6;let SIMD=null;
+const simClean=t=>String(t||'').replace(/^=== .* ===$/gm,' ').replace(/^\[(?:صفحة|شريحة) \d+\]$/gm,' ');
+function simShingles(W){const m=new Map();for(let i=0;i+SIM_N<=W.length;i++){let k=W[i].k;for(let j=1;j<SIM_N;j++)k+=' '+W[i+j].k;if(!m.has(k))m.set(k,i)}return m}
+function simDoc(name,text){const t=simClean(text),W=qwords(t).filter(w=>w.k&&!/^\d+$/.test(w.k));return{name,t,W,S:simShingles(W)}}
+async function simStudents(){
+  const tk=taskKey({meta:S.meta}),cls=$('#bt-class').value||'',out=new Map();
+  for(const x of BT){const n=nName(x.name);if(!n)continue;let t=x.text||'';if(!t.trim()&&x.recId){try{const w=await WDB.get(x.recId);if(w)t=corpus(w.files||[],w.workText||'')}catch{}}if(t.trim()||!out.has(n))out.set(n,{name:x.name,t})}
+  for(const r of L.records){if(taskKey(r)!==tk||(cls&&r.meta.classId&&r.meta.classId!==cls))continue;const n=nName(r.meta.learner);if(!n||out.get(n)?.t?.trim())continue;let t='';try{const w=await WDB.get(r.id);if(w)t=corpus(w.files||[],w.workText||'')}catch{}out.set(n,{name:r.meta.learner,t})}
+  return[...out.values()];
+}
+function simLevel(p){return p>=.4?['not_met','عالٍ جداً']:p>=.2?['partial','مرتفع']:['','يستحق النظر']}
+function simPassages(A,B){
+  const cov=new Uint8Array(A.W.length);
+  for(const[k,i]of A.S){if(SIMD.drop.has(k)||!B.S.has(k))continue;for(let x=i;x<i+SIM_N;x++)cov[x]=1}
+  const runs=[];let st=-1;for(let x=0;x<=cov.length;x++){if(x<cov.length&&cov[x]){if(st<0)st=x}else if(st>=0){runs.push([st,x-1]);st=-1}}
+  const cut=t=>t.length>700?t.slice(0,700)+' …':t;
+  return runs.filter(r=>r[1]-r[0]+1>=10).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0])).slice(0,5).map(([s0,e0])=>{
+    let k=A.W[s0].k;for(let j=1;j<SIM_N;j++)k+=' '+A.W[s0+j].k;const j0=B.S.get(k),j1=Math.min(B.W.length-1,j0+(e0-s0));
+    return{a:cut(A.t.slice(A.W[s0].a,A.W[e0].b)),b:cut(B.t.slice(B.W[j0].a,B.W[j1].b)),n:e0-s0+1};
+  });
+}
+$('#sim-go').onclick=async()=>{
+  const b=$('#sim-go'),o=$('#sim-out');b.disabled=true;o.innerHTML='<p class="hint">يجمع أعمال الطلاب ويقارنها…</p>';
+  try{
+    const st=await simStudents();await new Promise(r=>setTimeout(r,30));
+    const docs=[],skip=[];for(const x of st){const d=simDoc(x.name,x.t);if(d.W.length>=80)docs.push(d);else skip.push(x.name)}
+    const skipTxt=skip.length?`<p class="hint">لم تُفحص أعمال: ${esc(skip.join('، '))} (عمل مصوّر أو بلا نص كافٍ، والفحص يحتاج نصاً).</p>`:'';
+    if(docs.length<2){o.innerHTML=`<p class="warn">يحتاج الفحص عملين بنص على الأقل لهذه المهمة. أضف ملفات الطلاب في القائمة أعلاه، أو حلّلهم من مساحة التقييم بالمهمة نفسها.</p>${skipTxt}`;SIMD=null;return}
+    const base=simDoc('',[S.critSrc,S.guide,...S.criteria.map(c=>c.text),S.brief?.html?String(S.brief.html).replace(/<[^>]+>/g,' '):''].join('\n')).S;
+    const cnt=new Map();docs.forEach((d,i)=>{for(const k of d.S.keys()){if(base.has(k))continue;let a=cnt.get(k);if(!a)cnt.set(k,a=[]);a.push(i)}});
+    const drop=new Set(base.keys()),pair=new Map(),size=docs.map(()=>0),N=docs.length;
+    for(const[k,a]of cnt){if(a.length>=3&&a.length>N/2){drop.add(k);continue}for(const i of a)size[i]++;if(a.length<2)continue;for(let x=0;x<a.length;x++)for(let y=x+1;y<a.length;y++){const pk=a[x]+','+a[y];pair.set(pk,(pair.get(pk)||0)+1)}}
+    const res=[];for(const[pk,c]of pair){const[i,j]=pk.split(',').map(Number),p=c/Math.max(1,Math.min(size[i],size[j]));if(c>=12&&p>=.1)res.push({i,j,p})}
+    res.sort((a,b)=>b.p-a.p);SIMD={docs,drop};
+    const tk=taskKey({meta:S.meta});
+    o.innerHTML=`<p class="stats">قورنت أعمال ${arN(N,'طالب واحد','طالبين','طلاب','طالباً')} في «${esc(tk)}».${res.length?` وُجد تشابه لافت بين ${arN(res.length,'زوج واحد','زوجين','أزواج','زوجاً')}:`:''}</p>${res.length?res.map(r=>{const[c,l]=simLevel(r.p);return`<details class="simp" data-i="${r.i}" data-j="${r.j}"><summary><b>${esc(docs[r.i].name)} ↔ ${esc(docs[r.j].name)}</b><span class="chip ${c}">${Math.round(r.p*100)}%</span><span class="mut">${l} · اضغط لعرض المقاطع المتشابهة</span></summary><div class="simd"></div></details>`}).join(''):'<p>لا يوجد تشابه لافت بين الأعمال (أقل من 10% بين كل طالبين).</p>'}${skipTxt}<p class="fine">النسبة = كم من عمل الطالب الأقصر موجود بالحرف تقريباً في عمل الآخر. التشابه مؤشر يستحق التحقق وليس دليلاً على النسخ: قد يكون من مصدر مشترك أو عمل جماعي مسموح.</p>`;
+  }catch(e){o.innerHTML='<p class="warn">تعذّر الفحص. أعد المحاولة.</p>'}
+  finally{b.disabled=false}
+};
+$('#sim-out').addEventListener('toggle',e=>{
+  const d=e.target;if(!d.matches?.('.simp')||!d.open||!SIMD)return;const box=d.querySelector('.simd');if(box.dataset.done)return;box.dataset.done=1;
+  const A=SIMD.docs[+d.dataset.i],B=SIMD.docs[+d.dataset.j],ps=simPassages(A,B);
+  box.innerHTML=ps.length?ps.map(x=>`<div class="pp"><div><b>${esc(A.name)}</b><blockquote>${esc(x.a)}</blockquote></div><div><b>${esc(B.name)}</b><blockquote>${esc(x.b)}</blockquote></div></div>`).join(''):'<p class="hint">التشابه موزّع في جمل قصيرة متفرقة، ولا يوجد مقطع طويل متطابق.</p>';
+},true);
 
 /* ---------- boot ---------- */
 function start(d){
