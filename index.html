@@ -171,7 +171,7 @@ th{font-size:14px;font-weight:700;border-bottom:1.5px solid var(--ink)}
 .flow b,.facts b{display:block;font-size:19px;margin-bottom:4px}
 .dlg{position:fixed;inset:0;background:rgb(0 0 0/.5);display:grid;place-items:center;padding:16px;z-index:10}
 .dlg .box{background:var(--bg);border-top:8px solid var(--ink);padding:22px;max-width:460px;width:100%}
-.dlg .box.wide{max-width:640px;max-height:92vh;overflow:auto}.dlg .box h3{margin:0 0 10px}.snd-how{padding-inline-start:20px;margin:12px 0}.snd-how li{margin:4px 0}.snd-alt{margin-top:14px}.simp{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}.simp summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.simp .pp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.simp .pp blockquote{margin:0;padding:8px 10px;background:var(--soft);border-radius:8px;font-size:14px;white-space:pre-wrap;max-height:240px;overflow:auto}.simp .pp b{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}@media (max-width:640px){.simp .pp{grid-template-columns:1fr}}#snd-ms{border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}.auto-note{font-size:13px;color:var(--mut);margin:6px 0 0}
+.dlg .box.wide{max-width:640px;max-height:92vh;overflow:auto}.dlg .box h3{margin:0 0 10px}.snd-how{padding-inline-start:20px;margin:12px 0}.snd-how li{margin:4px 0}.snd-alt{margin-top:14px}.snd-in{margin:10px 0 0}.sq-who{font-weight:700;margin:12px 0 4px}.sq-list{margin:14px 0 0;padding-inline-start:22px;max-height:240px;overflow:auto;font-size:14px}.sq-list li{margin:3px 0}.sq-list li.on{font-weight:700}.sq-list li.done{color:var(--mut)}.sq-list small{color:var(--mut)}.simp{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}.simp summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.simp .pp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.simp .pp blockquote{margin:0;padding:8px 10px;background:var(--soft);border-radius:8px;font-size:14px;white-space:pre-wrap;max-height:240px;overflow:auto}.simp .pp b{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}@media (max-width:640px){.simp .pp{grid-template-columns:1fr}}#snd-ms{border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}.auto-note{font-size:13px;color:var(--mut);margin:6px 0 0}
 #dlg-msg{white-space:pre-line}
 .toast{position:fixed;bottom:16px;inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:10px 18px;z-index:11}
 .sch{margin-top:18px;border:1.5px solid var(--line);padding:8px 14px 12px}
@@ -835,7 +835,7 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
     <div><label for="r-st">الحالة</label><select id="r-st"><option value="">كل الحالات</option><option value="wait">بانتظار المراجعة</option><option value="ok">معتمد ولم يُرسل</option><option value="sent">أُرسل</option><option value="new">لم يُحلَّل بعد</option></select></div>
     <div><label for="r-q">بحث</label><input id="r-q" placeholder="اسم طالب أو وحدة"></div>
   </div>
-  <div class="bulk"><b id="r-cnt"></b><span id="r-printrow" hidden><button type="button" class="btn" id="r-printall">اطبع تقارير الطلاب المعروضين</button></span><span id="r-sendrow" hidden><button type="button" class="btn" id="r-sendall">أرسل التقييمات المعتمدة لطلاب هذه القائمة من بريدي</button></span><button type="button" class="btn" id="r-xls">نزّل القائمة لـ Excel</button><a class="btn" href="#batch" id="r-sim">افحص التشابه</a></div>
+  <div class="bulk"><b id="r-cnt"></b><span id="r-printrow" hidden><button type="button" class="btn" id="r-printall">اطبع تقارير الطلاب المعروضين</button></span><span id="r-sendrow"><button type="button" class="btn" id="r-sendall">أرسل التقييمات المعتمدة بالبريد</button></span><button type="button" class="btn" id="r-xls">نزّل القائمة لـ Excel</button><a class="btn" href="#batch" id="r-sim">افحص التشابه</a></div>
   <table class="stack"><thead><tr><th>الطالب</th><th>المهمة</th><th>الحالة والدرجة</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody id="recs"></tbody></table>
   <p class="stats" id="r-sendst" role="status"></p>
   </div>
@@ -949,11 +949,19 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
 <label for="snd-to">بريد الطالب (Office 365)</label><input id="snd-to" type="email" dir="ltr" autocomplete="off" spellcheck="false">
 <label for="snd-sub">عنوان الرسالة</label><input id="snd-sub">
 <div id="snd-ms" hidden><p class="hint" id="snd-ms-who"></p><div class="row"><button type="button" class="btn red" id="snd-now">أرسل الآن من بريدي</button><button type="button" class="btn red" id="snd-login">سجّل الدخول بحساب Microsoft</button><button type="button" class="link" id="snd-logout">تسجيل الخروج</button></div><p class="hint">أو بالطريقة اليدوية:</p></div>
-<ol class="hint snd-how"><li>اضغط «انسخ التقرير وافتح Outlook»: يُنسخ التقرير كاملاً وتُفتح رسالة جديدة إلى الطالب في Outlook على الويب.</li><li>في الرسالة اضغط داخل مكان الكتابة ثم <b class="lat">Ctrl+V</b> لِلصق التقرير.</li><li>راجع الرسالة ثم أرسلها من حسابك.</li></ol>
-<div class="row"><a class="btn red" id="snd-go" href="#" target="_blank" rel="noopener">انسخ التقرير وافتح Outlook</a><button type="button" class="btn" id="snd-copy">انسخ التقرير فقط</button><button type="button" class="btn" id="snd-no">إغلاق</button></div>
+<ol class="hint snd-how" id="snd-how"><li>اضغط «افتح الرسالة جاهزة في Outlook»: تنفتح رسالة للطالب من بريدك، والتقييم مكتوب فيها.</li><li>راجعها واضغط «إرسال» في Outlook.</li></ol>
+<div class="row"><a class="btn red" id="snd-go" href="#" target="_blank" rel="noopener">افتح الرسالة جاهزة في Outlook</a><button type="button" class="btn" id="snd-copy">انسخ التقرير بجدول</button><button type="button" class="btn" id="snd-no">إغلاق</button></div>
+<p class="hint snd-in">أول مرة على هذا الجهاز، أو ظهرت لك رسالة خطأ من Microsoft؟ <a href="https://outlook.office.com/mail/" target="_blank" rel="noopener">افتح بريد المدرسة وسجّل دخولك</a> مرة واحدة، ثم ارجع واضغط الزر من جديد.</p>
 <p class="hint snd-alt"><a id="snd-app" href="#">أو افتح برنامج البريد على هذا الجهاز</a></p>
 <p class="snd-alt"><a class="btn wa" id="snd-wa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>أو أرسل ملخص النتيجة عبر واتساب</a></p>
 <p class="stats" id="snd-st" role="status"></p></div></div>
+<div class="dlg" id="sq" hidden role="dialog" aria-modal="true" aria-labelledby="sq-t"><div class="box wide"><h3 id="sq-t">أرسل التقييمات بالبريد</h3>
+<p class="hint" id="sq-info"></p>
+<ol class="hint snd-how"><li>اضغط الزر الأحمر: تنفتح رسالة الطالب جاهزة في Outlook.</li><li>اضغط «إرسال» في Outlook، ثم ارجع لهذه الصفحة.</li><li>الزر صار للطالب التالي. كرّر حتى تنتهي القائمة.</li></ol>
+<p class="sq-who" id="sq-who" role="status"></p>
+<div class="row"><a class="btn red" id="sq-go" href="#" target="_blank" rel="noopener">افتح الرسالة</a><button type="button" class="btn" id="sq-skip">تخطَّ هذا الطالب</button><button type="button" class="btn" id="sq-no">إغلاق</button></div>
+<p class="hint snd-in sq-in">أول مرة على هذا الجهاز، أو ظهرت لك رسالة خطأ من Microsoft؟ <a href="https://outlook.office.com/mail/" target="_blank" rel="noopener">افتح بريد المدرسة وسجّل دخولك</a> مرة واحدة، ثم ارجع واضغط الزر من جديد.</p>
+<ol class="sq-list" id="sq-list"></ol></div></div>
 <div class="dlg" id="ros" hidden role="dialog" aria-modal="true" aria-labelledby="ros-t"><div class="box wide"><h3 id="ros-t">طلاب الصف</h3>
 <p class="hint">سطر لكل طالب: الاسم ثم الإيميل. يمكنك نسخ عمودَي الاسم والإيميل من Excel ولصقهما هنا مباشرة.</p>
 <textarea id="ros-in" rows="12" dir="auto" spellcheck="false"></textarea><p class="stats" id="ros-n"></p>
@@ -2224,6 +2232,26 @@ function mailHTML(st,C){
     .replace(/<h4>/g,'<h3 style="margin:18px 0 6px;border-bottom:2px solid #111;padding-bottom:4px">').replace(/<\/h4>/g,'</h3>').replace(/<small>/g,'<small style="color:#555">');
   return `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;font-size:14px;line-height:1.7;color:#111;text-align:right"><p>${who?`مرحباً ${esc(who)}،`:'مرحباً،'}</p><p>هذا تقييم عملك${st.meta.unit?` في ${esc(st.meta.unit)}`:''}${st.meta.assign?` (${esc(st.meta.assign)})`:''} مع الملاحظات على كل معيار.</p>${h}${m.assessor?`<p>${esc(m.assessor)}</p>`:''}</div>`;
 }
+/* نص التقييم داخل رابط Outlook نفسه: تنفتح الرسالة مكتوبة، فلا نسخ ولا لصق. Outlook يقبل الرابط حتى ~32 ألف حرف إذا كانت المعلمة داخلة على بريدها */
+const OWA_MAX=20000;
+function mailText(st,lv=0){
+  const G=gradeOf(st),g=G.g,R=st.results,m=me(),au=autoN(st),cut=(x,n)=>{x=String(x||'').replace(/\s+/g,' ').trim();return x.length>n?x.slice(0,n-1)+'…':x};
+  const o=[st.meta.learner?`مرحباً ${st.meta.learner}،`:'مرحباً،','',`هذا تقييم عملك${st.meta.unit?` في ${st.meta.unit}`:''}${st.meta.assign?` (${st.meta.assign})`:''}.`,'',`الدرجة: ${GL[g]||g}${GE[g]?` (${GE[g]})`:''}${au?' — مبدئية':G.dec<G.n?' — مؤقتة':''}`,'','المعايير:'];
+  for(const c of st.criteria||[]){const d=st.decisions?.[c.id]||{},r=R?.byCode?.[key(c.code)],ok=d.d==='met';
+    o.push(`${ok?'✅':d.d==='not'?'⬜':'•'} ${c.code||''} — ${ok?'محقق':d.d==='not'?'لم يتحقق بعد':'لم يُقرَّر بعد'}`);
+    if(lv<3){const n=d.note||(!ok&&r?.gaps)||'';if(n)o.push(`      ${d.note?'':'الناقص: '}${cut(n,lv<2?260:110)}`)}}
+  const ov=R?.overall;
+  if(lv<1&&ov?.strengths?.length)o.push('','نقاط القوة:',...ov.strengths.slice(0,4).map(x=>'• '+cut(x,200)));
+  if(lv<1&&ov?.improvements?.length)o.push('','ما يحتاج تحسيناً:',...ov.improvements.slice(0,4).map(x=>'• '+cut(x,200)));
+  const fb=String(st.record?.feedback||'').trim(),ac=String(st.record?.actions||'').trim();
+  if(fb)o.push('','ملاحظات المعلم:',lv<4?fb:cut(fb,500));
+  if(ac&&lv<4)o.push('','خطة التحسين:',ac);
+  o.push('',...[m.assessor,m.school].filter(Boolean));
+  return o.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function mailBody(st,max=OWA_MAX){for(let lv=0;lv<5;lv++){const x=mailText(st,lv);if(encodeURIComponent(x).length<=max)return x}return''}
+const subjOf=st=>`تقييم ${[st.meta.unit,st.meta.assign].filter(Boolean).join(' — ')||'العمل'} — ${st.meta.learner||''}`;
+const owaURL=(to,sub,body)=>`https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(sub)}${body?`&body=${encodeURIComponent(body)}`:''}`;
 function htmlText(h){const d=document.createElement('div');d.style.cssText='position:fixed;left:-10000px;top:0;width:700px';d.innerHTML=h;document.body.appendChild(d);const t=d.innerText;d.remove();return t}
 function copyRich(html,text){
   let ok=false;const on=e=>{try{e.clipboardData.setData('text/html',html);e.clipboardData.setData('text/plain',text);e.preventDefault();ok=true}catch{}};
@@ -2243,24 +2271,24 @@ async function openSend(rid){
     st=S;C=corpus();r=L.records.find(x=>x.id===S.recordId)||null;
   }
   if(!st.results&&!Object.values(st.decisions).some(d=>d.d)){toast('لا تقييم لهذا الطالب بعد: حلّل عمله أو قرّر المعايير أولاً.');return}
-  const html=mailHTML(st,C);SND={rid:r?.id||null,st,html,text:htmlText(html)};
+  const html=mailHTML(st,C);SND={rid:r?.id||null,st,html,text:htmlText(html),body:mailBody(st),short:mailBody(st,1800)};
   $('#snd-t').textContent=`أرسل التقييم إلى ${st.meta.learner||'الطالب'}`;
   $('#snd-to').value=st.meta.email||rosterEmail(st.meta.learner,st.meta.classId)||'';
-  $('#snd-sub').value=`تقييم ${[st.meta.unit,st.meta.assign].filter(Boolean).join(' — ')||'العمل'} — ${st.meta.learner||''}`;
+  $('#snd-sub').value=subjOf(st);
   const G=gradeOf(st),au=autoN(st);$('#snd-st').textContent=[G.dec<G.n?`تنبيه: قرّرتَ ${G.dec} من ${G.n} معايير فقط، فالدرجة في التقرير مؤقتة.`:'',au?`تنبيه: ${au} من القرارات مبدئية من اقتراح الذكاء الاصطناعي ولم تراجعها بعد.`:'',r?.sentAt?`فُتحت رسالة لهذا الطالب سابقاً في ${fmtDate(r.sentAt)}.`:''].filter(Boolean).join(' ');
   sndLinks();$('#snd-wa').href=waURL(st);$('#snd').hidden=false;($('#snd-to').value?$('#snd-go'):$('#snd-to')).focus();
 }
-function sndLinks(){const to=$('#snd-to').value.trim(),sub=$('#snd-sub').value.trim();$('#snd-go').href=`https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(sub)}`;$('#snd-app').href=`mailto:${EMRE.test(to)?to:''}?subject=${encodeURIComponent(sub)}`}
+function sndLinks(){const to=$('#snd-to').value.trim(),sub=$('#snd-sub').value.trim(),b=SND?.body||'';$('#snd-go').href=owaURL(to,sub,b);$('#snd-go').textContent=b?'افتح الرسالة جاهزة في Outlook':'انسخ التقرير وافتح Outlook';$('#snd-app').href=`mailto:${EMRE.test(to)?to:''}?subject=${encodeURIComponent(sub)}${SND?.short?`&body=${encodeURIComponent(SND.short)}`:''}`}
 function sndDo(e,open){
   if(!SND){e?.preventDefault();return}
   const to=$('#snd-to').value.trim();
   if(open&&!EMRE.test(to)){e.preventDefault();$('#snd-st').textContent='اكتب بريد الطالب الصحيح أولاً.';$('#snd-to').focus();return}
-  const{html,text}=SND,ok=copyRich(html,text);
+  const{html,text}=SND,ready=open&&!!SND.body,ok=ready||copyRich(html,text);
   if(EMRE.test(to)){const st=SND.st;st.meta.email=to;st.meta.emailAuto=false;if(SND.rid&&SND.rid===S.recordId&&st!==S){S.meta.email=to;S.meta.emailAuto=false}if(st===S||SND.rid===S.recordId)$('#m-email').value=to;rosterRemember(st.meta.learner||'',st.meta.classId,to)}
   if(open){const r=L.records.find(x=>x.id===(SND.rid||S.recordId));if(r){r.sentAt=Date.now();if(EMRE.test(to))r.meta.email=to}}
   saveLib();save();if(!$('#v-library').hidden)renderLib();
-  const msg=y=>{$('#snd-st').textContent=y?(open?'نُسخ التقرير وفُتحت رسالة جديدة. في Outlook اضغط داخل مكان الكتابة ثم Ctrl+V، وراجعها ثم أرسلها.':'نُسخ التقرير. الصقه في رسالتك بـ Ctrl+V.'):'تعذّر النسخ التلقائي في هذا المتصفح. اطبع التقرير واحفظه PDF، ثم أرفقه بالرسالة.'};
-  if(ok)msg(true);else(async()=>{try{if(window.ClipboardItem&&navigator.clipboard?.write)await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);else await navigator.clipboard.writeText(text);msg(true)}catch{msg(false)}})();
+  const msg=y=>{$('#snd-st').textContent=ready?'فُتحت الرسالة في Outlook والتقييم مكتوب فيها. راجعها واضغط «إرسال». (إذا ظهرت رسالة خطأ من Microsoft: سجّل دخولك من الرابط تحت الزر، ثم اضغط الزر من جديد.)':y?(open?'نُسخ التقرير وفُتحت رسالة جديدة. في Outlook اضغط داخل مكان الكتابة ثم Ctrl+V، وراجعها ثم أرسلها.':'نُسخ التقرير. الصقه في رسالتك بـ Ctrl+V.'):'تعذّر النسخ التلقائي في هذا المتصفح. اطبع التقرير واحفظه PDF، ثم أرفقه بالرسالة.'};
+  if(ready||ok)msg(true);else(async()=>{try{if(window.ClipboardItem&&navigator.clipboard?.write)await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);else await navigator.clipboard.writeText(text);msg(true)}catch{msg(false)}})();
 }
 $('#snd-to').addEventListener('input',sndLinks);$('#snd-sub').addEventListener('input',sndLinks);
 $('#snd-go').addEventListener('click',e=>sndDo(e,true));$('#snd-app').addEventListener('click',e=>sndDo(e,true));
@@ -2343,7 +2371,7 @@ async function msSend(to,subject,html){
   throw{code:r.status===429||r.status>=500?'ms_busy':'ms_send',message:j?.error?.message||String(r.status)};
 }
 function msUI(){
-  $('#snd-ms').hidden=!MS_ON;$('#r-sendrow').hidden=!MS_ON;if(!MS_ON)return;const on=msIn();
+  $('#snd-ms').hidden=!MS_ON;$('#snd-how').hidden=MS_ON&&msIn();if(!MS_ON)return;const on=msIn();
   $('#snd-ms-who').textContent=on?`مسجّل الدخول بحساب Microsoft: ${MS.email||MS.name||''}. تُرسل التقييمات من بريدك مباشرة.`:'سجّل الدخول مرة واحدة بحساب Microsoft الخاص بالمدرسة، فتُرسل التقييمات من بريدك مباشرة دون نسخ ولصق.';
   $('#snd-now').hidden=!on;$('#snd-logout').hidden=!on;$('#snd-login').hidden=on;$('#snd-go').classList.toggle('red',!on);
 }
@@ -2362,10 +2390,33 @@ $('#snd-now').onclick=async()=>{
   try{await msSend(to,sub,html);sndKeep(to,true);$('#snd-st').textContent=`أُرسل التقييم إلى ${to} من بريدك ✓ (تجده في «العناصر المرسلة»).`}
   catch(e){$('#snd-st').textContent=msMsg(e)}finally{b.disabled=false}
 };
-$('#r-sendall').onclick=async()=>{
-  const go=async()=>{
-    const ok=[],noMail=[],notDone=[],sent=[];
+function sendable(){const ok=[],noMail=[],notDone=[],sent=[];
     for(const r of RS){const st={meta:r.meta,criteria:r.criteria||[],decisions:r.decisions||{}},G=gradeOf(st);if(!G.n||G.dec<G.n||recAuto(r)){notDone.push(r);continue}if(r.sentAt){sent.push(r);continue}const to=r.meta.email||rosterEmail(r.meta.learner,r.meta.classId);if(!EMRE.test(to||'')){noMail.push(r);continue}ok.push([r,to])}
+    ok.sort((a,b)=>String(a[0].meta.learner||'').localeCompare(String(b[0].meta.learner||''),'ar'));return{ok,noMail,notDone,sent}}
+let SQ=null;
+function renderSQ(){
+  const{items,i}=SQ,n=items.length,cur=items[i],fin=i>=n;
+  $('#sq-who').textContent=fin?`خلصت القائمة: فُتحت ${arN(items.filter(x=>x.s==='open').length,'رسالة واحدة','رسالتان','رسائل','رسالة')}. تأكد أنك ضغطت «إرسال» في كل رسالة منها في Outlook.`:`الطالب ${i+1} من ${n}: ${cur.r.meta.learner||'—'} (${cur.to})`;
+  $('#sq-go').hidden=fin;$('#sq-skip').hidden=fin;$('#sq-no').textContent=fin?'تم':'إغلاق';
+  if(!fin){$('#sq-go').href=cur.url;$('#sq-go').textContent=`افتح رسالة ${cur.r.meta.learner||'الطالب'} جاهزة في Outlook`}
+  $('#sq-list').innerHTML=items.map((x,k)=>`<li class="${k===i?'on':x.s?'done':''}">${esc(x.r.meta.learner||'—')} <small dir="ltr">${esc(x.to)}</small>${x.s==='open'?' <small>✓ فُتحت</small>':x.s==='skip'?' <small>تُخطّي</small>':''}</li>`).join('');
+  $('#sq-list').querySelector('li.on')?.scrollIntoView({block:'nearest'});
+}
+function openQueue(){
+  const{ok,noMail,notDone,sent}=sendable();
+  if(!ok.length){$('#r-sendst').textContent=`لا يوجد ما يُرسل: ${notDone.length?`${notDone.length} لم تُعتمد قراراتهم كاملة بعد، `:''}${noMail.length?`${noMail.length} بلا إيميل (أضفه من «الطلاب» في تبويب الصفوف)، `:''}${sent.length?`${sent.length} أُرسل لهم من قبل.`:''}`.replace(/، $/,'.');return}
+  SQ={i:0,items:ok.map(([r,to])=>{const st={meta:r.meta,criteria:r.criteria||[],results:r.results,decisions:r.decisions||{},record:r.record||{}};return{r,to,s:'',url:owaURL(to,subjOf(st),mailBody(st))}})};
+  $('#sq-info').textContent=[`جاهز للإرسال من بريدك: ${ok.length}.`,notDone.length?`لم تُعتمد قراراتهم كاملة بعد (لن يُرسل لهم): ${notDone.length}.`:'',noMail.length?`بلا إيميل: ${noMail.length} (أضفه من «الطلاب» في تبويب الصفوف).`:'',sent.length?`أُرسل لهم من قبل: ${sent.length} (أعد الإرسال لأي منهم من زر «أرسل» بجانبه).`:''].filter(Boolean).join(' ');
+  renderSQ();$('#sq').hidden=false;$('#sq-go').focus();
+}
+$('#sq-go').addEventListener('click',()=>{if(!SQ)return;const x=SQ.items[SQ.i];if(!x)return;x.s='open';x.r.sentAt=Date.now();x.r.meta.email=x.to;rosterRemember(x.r.meta.learner||'',x.r.meta.classId,x.to);saveLib();SQ.i++;setTimeout(renderSQ,0)});
+$('#sq-skip').onclick=()=>{if(!SQ)return;const x=SQ.items[SQ.i];if(x)x.s='skip';SQ.i++;renderSQ();$('#sq-go').hidden||$('#sq-go').focus()};
+$('#sq-no').onclick=()=>{$('#sq').hidden=true;SQ=null;renderLib()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sq').hidden)$('#sq-no').click()});
+$('#r-sendall').onclick=async()=>{
+  if(!MS_ON){openQueue();return}
+  const go=async()=>{
+    const{ok,noMail,notDone,sent}=sendable();
     if(!ok.length){$('#r-sendst').textContent=`لا يوجد ما يُرسل: ${notDone.length?`${notDone.length} لم تُعتمد قراراتهم كاملة بعد، `:''}${noMail.length?`${noMail.length} بلا إيميل، `:''}${sent.length?`${sent.length} أُرسل لهم من قبل.`:''}`.replace(/، $/,'.');return}
     if(!(await confirmBox(`سيُرسل تقييم ${arN(ok.length,'طالب واحد','طالبين','طلاب','طالباً')} من بريدك ${MS.email||''}.${notDone.length?` لن يُرسل لـ ${notDone.length} لم تُعتمد قراراتهم كاملة بعد.`:''}${noMail.length?` ولـ ${noMail.length} بلا إيميل.`:''}${sent.length?` ولـ ${sent.length} أُرسل لهم من قبل (أعد الإرسال لهم من زر «أُرسل» بجانب كل طالب).`:''} متابعة؟`,'أرسل')))return;
     const btn=$('#r-sendall');btn.disabled=true;let done=0,fail='';
