@@ -295,9 +295,17 @@ input[type=checkbox]{accent-color:var(--ink)}
 @media(max-width:600px){.cr{grid-template-columns:minmax(0,1fr)}.cr>.code{font-size:15px}}
 .chip{border-radius:6px}
 .q{border-inline-start:3px solid var(--line2);background:var(--soft);border-radius:8px;padding:8px 13px}
-.dec,.yn{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--card)}
-.dec button,.yn button,.dec button:last-child,.yn button:last-child{border:0;border-inline-end:1px solid var(--line2);border-radius:0;background:transparent;min-height:40px;padding:6px 16px}
-.dec button:last-child,.yn button:last-child{border-inline-end:0}
+.dec,.yn,.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--card)}
+.dec button,.yn button,.seg button,.dec button:last-child,.yn button:last-child,.seg button:last-child{border:0;border-inline-end:1px solid var(--line2);border-radius:0;background:transparent;min-height:40px;padding:6px 16px}
+.dec button:last-child,.yn button:last-child,.seg button:last-child{border-inline-end:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.seg+.hint{margin:6px 0 0}
+.bq{margin:8px 0 0}
+.bq0{color:var(--red)}
+.doc .ans{line-height:1.85}
+.doc .ans p{margin:6px 0}
+.doc ol{margin:4px 0;padding-inline-start:22px}
+.doc .ans table{width:100%}
 .dec button[aria-pressed=true][data-d=met],.yn button[aria-pressed=true][data-a=y]{background:var(--ink);color:var(--card)}
 .dec button[aria-pressed=true][data-d=not],.yn button[aria-pressed=true][data-a=n]{background:var(--red);color:#fff}
 .dec button[aria-pressed=true][data-d=""]{background:var(--soft)}
@@ -473,7 +481,7 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
   <div class="wrap top">
     <a class="brand" href="#home"><img class="logo" src="icon.svg" alt="" width="36" height="36"><b>مِحَكّ</b><span>مساعد تقييم أعمال طلاب البيتك · الأردن</span></a>
     <nav aria-label="الأقسام">
-      <a href="#home" data-g="home"><svg aria-hidden="true"><use href="#i-home"/></svg><span>الرئيسية</span></a><a href="#brief" data-g="brief"><svg aria-hidden="true"><use href="#i-doc"/></svg><span class="lf">الواجبات والمعايير</span><span class="ls">الواجبات</span></a><a href="#assess" data-g="assess"><svg aria-hidden="true"><use href="#i-check"/></svg><span>التقييم</span></a><a href="#library" data-g="library"><svg aria-hidden="true"><use href="#i-book"/></svg><span class="lf">صفوفي والتقارير</span><span class="ls">صفوفي</span></a><a href="#pdf" data-g="pdf"><svg aria-hidden="true"><use href="#i-tool"/></svg><span class="lf">أدوات ومساعدة</span><span class="ls">أدوات</span></a>
+      <a href="#home" data-g="home"><svg aria-hidden="true"><use href="#i-home"/></svg><span>الرئيسية</span></a><a href="#solve" data-g="brief"><svg aria-hidden="true"><use href="#i-doc"/></svg><span class="lf">الواجبات والمعايير</span><span class="ls">الواجبات</span></a><a href="#assess" data-g="assess"><svg aria-hidden="true"><use href="#i-check"/></svg><span>التقييم</span></a><a href="#library" data-g="library"><svg aria-hidden="true"><use href="#i-book"/></svg><span class="lf">صفوفي والتقارير</span><span class="ls">صفوفي</span></a><a href="#pdf" data-g="pdf"><svg aria-hidden="true"><use href="#i-tool"/></svg><span class="lf">أدوات ومساعدة</span><span class="ls">أدوات</span></a>
     </nav>
     <div class="acct m-web" id="acct" hidden><span class="quota" id="quota" title="عدد التحليلات الذكية المتبقية لك اليوم"></span><span class="who" id="who"></span><button type="button" class="lnk" id="b-out">خروج</button></div>
   </div>
@@ -706,6 +714,44 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
   <div class="row" id="u-acts" hidden><button type="button" class="btn ink" id="u-copy">انسخ نشرة للطلاب</button></div>
 </section>
 
+<section id="v-solve" class="view" hidden>
+  <h1>حلّ الواجب</h1>
+  <p class="lead">ارفع الواجب (موجز المهمة) أو الصق نصه، فيكتب الذكاء الاصطناعي حلاً نموذجياً كاملاً لكل مهمة، ويبيّن المعيار الذي يحققه كل جزء. استخدمه مرجعاً عند التصحيح وتوحيد الأحكام.</p>
+  <p class="note ai-note"><b>حل الواجب بالذكاء الاصطناعي غير متاح الآن.</b></p>
+  <div class="cols">
+    <div>
+      <h2>الواجب</h2>
+      <label class="drop" for="sv-in" id="sv-drop"><b>أفلت ملف الواجب هنا أو اضغط للاختيار</b><span>PDF، ‏Word ‏(docx)، ‏PowerPoint ‏(pptx)، نص، أو صور للواجب</span></label>
+      <input type="file" id="sv-in" multiple accept=".pdf,.docx,.pptx,.txt,.md,image/jpeg,image/png,image/webp" class="vh">
+      <ul id="sv-files" class="flist"></ul>
+      <label for="sv-src">أو الصق نص الواجب</label>
+      <textarea id="sv-src" rows="7" placeholder="الصق هنا نص موجز المهمة: السيناريو، والمهام، والمعايير."></textarea>
+      <div class="row"><button type="button" class="btn" id="sv-take">خذ الموجز من مولّد الواجبات</button></div>
+    </div>
+    <div>
+      <h2>طريقة الحل</h2>
+      <label>مستوى الحل</label>
+      <div class="seg" role="group" aria-label="مستوى الحل" id="sv-lv"><button type="button" data-lv="D">امتياز</button><button type="button" data-lv="M">استحقاق</button><button type="button" data-lv="P">نجاح</button></div>
+      <p class="hint" id="sv-lvh"></p>
+      <label>لغة الحل</label>
+      <div class="seg" role="group" aria-label="لغة الحل" id="sv-lang"><button type="button" data-lang="auto">نفس لغة الواجب</button><button type="button" data-lang="ar">العربية</button><button type="button" data-lang="en">English</button></div>
+      <label for="sv-note">ملاحظة لكتابة الحل (اختياري)</label>
+      <textarea id="sv-note" rows="2" placeholder="مثال: الطالب متدرّب في صالون تجميل في إربد، أو: حلّ المهمة 2 فقط"></textarea>
+      <div class="row"><button type="button" class="btn red" id="sv-go">حلّ الواجب</button></div>
+      <p class="hint bq" data-bq hidden></p>
+      <div class="run" id="rb-sv" hidden><span class="dot"></span><span class="msg"></span><span class="t lat"></span><button type="button">إيقاف</button></div>
+      <p class="note">الحل مرجع للمعلم فقط. لا تعطه للطلاب قبل التسليم: قواعد BTEC تشترط أن يكون عمل الطالب من إنتاجه.</p>
+    </div>
+  </div>
+  <div class="paper doc" id="sv-paper" contenteditable="true" spellcheck="false" aria-label="الحل النموذجي (يمكنك تعديله مباشرة)" hidden></div>
+  <div class="row" id="sv-acts" hidden>
+    <button type="button" class="btn ink" id="sv-print">اطبع / احفظ PDF</button>
+    <button type="button" class="btn" id="sv-copy">انسخ لـ Word</button>
+    <button type="button" class="btn" id="sv-use">قيّم بمعايير هذا الواجب</button>
+  </div>
+  <p class="hint" id="sv-hint" hidden>اكتب داخل الحل مباشرة لتعديل أي جملة قبل الطباعة.</p>
+</section>
+
 <section id="v-brief" class="view" hidden>
   <h1>مولّد الواجبات</h1>
   <p class="lead">اكتب الوحدة والمعايير، فيكتب الذكاء الاصطناعي واجباً كاملاً (موجز مهمة Assignment Brief): سيناريو مهني من بيئة الأردن، ومهام مرتبطة بكل معيار، وما يجب تسليمه. راجعه وعدّل عليه قبل توزيعه.</p>
@@ -729,6 +775,7 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
       <label for="br-idea">فكرة أو سياق مهني (اختياري)</label>
       <textarea id="br-idea" data-bf="idea" rows="2" placeholder="مثال: الطالب متدرّب في صالون تجميل في عمّان"></textarea>
       <div class="row"><button type="button" class="btn" id="br-take">خذ المعايير من مساحة التقييم</button><button type="button" class="btn red" id="br-go">اكتب الموجز</button></div>
+      <p class="hint bq" data-bq hidden></p>
       <div class="run" id="rb-br" hidden><span class="dot"></span><span class="msg"></span><span class="t lat"></span><button type="button">إيقاف</button></div>
       <div id="sch-br"></div>
     </div>
@@ -1064,7 +1111,7 @@ function runBox(el){
     stop(){clearInterval(iv);t.textContent='';stop.hidden=true;if(el.dataset.s==='busy'){el.dataset.s='ok';msg.textContent=''}}
   };
 }
-const RB={crit:runBox($('#rb-crit')),link:runBox($('#rb-link')),rec:runBox($('#rb-rec')),unp:runBox($('#rb-unp')),x:runBox($('#rb-x')),m:runBox($('#rb-m')),br:runBox($('#rb-br')),biv:runBox($('#rb-biv')),bt:runBox($('#rb-bt'))};
+const RB={crit:runBox($('#rb-crit')),link:runBox($('#rb-link')),rec:runBox($('#rb-rec')),unp:runBox($('#rb-unp')),x:runBox($('#rb-x')),m:runBox($('#rb-m')),br:runBox($('#rb-br')),biv:runBox($('#rb-biv')),bt:runBox($('#rb-bt')),sv:runBox($('#rb-sv'))};
 async function copy(text,html){
   try{
     if(html&&window.ClipboardItem&&navigator.clipboard?.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})])}
@@ -1099,7 +1146,8 @@ function resetLeft(){try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia
 function arN(n,one,two,few,many){return n===1?one:n===2?two:n>=3&&n<=10?`${n} ${few}`:`${n} ${many}`}
 function resetText(){const m=resetLeft();if(!m)return'';const h=Math.floor(m/60),mm=m%60;return'بعد '+[h?arN(h,'ساعة','ساعتين','ساعات','ساعة'):'',mm?arN(mm,'دقيقة','دقيقتين','دقائق','دقيقة'):''].filter(Boolean).join(' و')}
 function limitMsg(){const n=QUOTA?.limit;return`استهلكت عدد التحليلات المسموح لك اليوم${n?` (${n} تحليلاً)`:''}. يتجدد رصيدك الساعة 12 منتصف الليل بتوقيت الأردن${resetText()?`، أي ${resetText()}`:''}. باقي الأدوات تعمل كالمعتاد.`}
-function setQuota(u){if(!u||typeof u.limit!=='number')return;QUOTA=u;const q=$('#quota'),rm=Math.max(0,u.remaining);q.dataset.n=rm;q.style.setProperty('--p',Math.round(rm/Math.max(1,u.limit)*100));q.textContent=u.remaining>0?`باقي لك اليوم ${rm} من ${u.limit}`:`انتهى رصيد اليوم · يتجدد ${resetText()||'منتصف الليل'}`;q.title=u.remaining>0?'':limitMsg();q.classList.toggle('low',u.remaining<=Math.min(3,u.limit))}
+function setQuota(u){if(!u||typeof u.limit!=='number')return;QUOTA=u;setBQ();const q=$('#quota'),rm=Math.max(0,u.remaining);q.dataset.n=rm;q.style.setProperty('--p',Math.round(rm/Math.max(1,u.limit)*100));q.textContent=u.remaining>0?`باقي لك اليوم ${rm} من ${u.limit}`:`انتهى رصيد اليوم · يتجدد ${resetText()||'منتصف الليل'}`;q.title=u.remaining>0?'':limitMsg();q.classList.toggle('low',u.remaining<=Math.min(3,u.limit))}
+function setBQ(){const b=QUOTA?.brief;$$('[data-bq]').forEach(el=>{el.hidden=!b;if(b)el.textContent=b.remaining>0?`الواجبات اليوم (حل الواجب ومولّد الواجبات معاً): باقي لك ${b.remaining} من ${b.limit}`:`استهلكت الواجبات المسموحة لك اليوم (${b.limit}). تتجدد الساعة 12 منتصف الليل بتوقيت الأردن.`;el.classList.toggle('bq0',!!b&&b.remaining<=0)})}
 function showAcct(){$('#acct').hidden=!AUTH;$('#who').textContent=AUTH?.name||'';$('#who').dataset.i=bareName(AUTH?.name)[0]||''}
 function lockOut(code){AUTH=null;QUOTA=null;localStorage.removeItem(KA);showAcct();document.body.classList.add('locked');$('#gate').hidden=false;$('#g-msg').textContent=GATE_ERR[code]||'';if(ls.get(KR)&&!code){gateView('wait');checkReq()}else{gateView('login');$('#g-code').focus()}}
 function unlock(){document.body.classList.remove('locked');$('#gate').hidden=true;showAcct();clearInterval(reqTimer)}
@@ -1157,8 +1205,9 @@ function proxyAI(url){
     const list=o.images?(o.images instanceof Blob?[o.images]:[...o.images]).slice(0,10):[];
     const images=await Promise.all(list.map(async b=>({type:b.type||'image/jpeg',data:await b64(b)})));
     if(QUOTA&&QUOTA.remaining<=0)throw{code:'teacher_limit',message:''};
+    if(o.kind==='brief'&&QUOTA?.brief&&QUOTA.brief.remaining<=0)throw{code:'brief_limit',message:''};
     let x;
-    try{x=await post({action:'ai',prompt,images,json:!!asJson,deep:o.modelTier==='complex'},o.signal)}
+    try{x=await post({action:'ai',prompt,images,json:!!asJson,deep:o.modelTier==='complex',kind:o.kind||''},o.signal)}
     catch(e){if(AUTH_FAIL.includes(e.code))lockOut(e.code);throw e.code==='offline'?{code:'upstream_error',message:e.message}:e}
     if(!String(x.text||'').trim())throw{code:'empty_completion',message:''};
     o.onText?.({text:x.text,delta:x.text});
@@ -1175,7 +1224,7 @@ AI.then(async s=>{if(s)LIM=await s.limits().catch(()=>null);document.body.datase
 const webSave={async save({filename,data}){const ext=extOf(filename),type={pdf:'application/pdf',html:'text/html',json:'application/json'}[ext]||'application/octet-stream';const b=data instanceof Blob?data:new Blob([data],{type});const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return{status:'saved'}}};
 (async()=>{if(IN_CLAUDE){try{DL=await window.claude.use('downloads')??null}catch{DL=null}}else{await 0;DL=webSave}setDL()})();
 function setDL(){$('#b-dlrec').hidden=!DL;$('#bk-dl').hidden=!DL;$('#dl-note').hidden=!!DL;updX();renderMerge()}
-const ERR={not_granted:'لم يُسمح للصفحة باستخدام Claude. أعد تحميل الصفحة واختر السماح.',sampling_disabled:'Claude غير متاح لهذا الحساب.',not_declared:'الميزة غير مفعّلة في هذه الصفحة.',capability_disabled:'الميزة غير متاحة في هذا العرض.',capability_removed:'حدّث تطبيق Claude لاستخدام هذه الميزة.',rate_limited:'وصل التحليل إلى حد الاستخدام مؤقتاً. جرّب بعد قليل، أو غداً إذا امتلأ الحد اليومي.',session_expired:'انتهت جلستك في Claude. سجّل الدخول من جديد.',prompt_too_large:'النص طويل جداً. اختر صفحات أقل.',refused:'لم يُقبل هذا الطلب. عدّل النص وجرّب مرة أخرى.',not_configured:'خدمة التحليل لم تُضبط بعد (مفتاح Gemini غير موجود في الوسيط).',invalid_request:'رفضت خدمة التحليل الطلب. جرّب نصاً أقصر أو صوراً أقل.',invalid_json:'وصل رد غير مكتمل. اضغط الزر مرة أخرى.',empty_completion:'لم يصل رد. جرّب نصاً أقصر.',image_rejected:'إحدى الصور غير مقبولة (النوع أو الحجم).',images_unavailable:'إرسال الصور غير متاح هنا.',upstream_error:'انقطع الاتصال. جرّب مرة أخرى.',get teacher_limit(){return limitMsg()},bad_code:'انتهت صلاحية الدخول. أدخل كودك من جديد.',suspended:'هذا الكود موقوف. تواصل مع مسؤول المنصة.',device_unknown:'أدخل كودك من جديد.',device_limit:'أدخل كودك من جديد.',no_code:'أدخل كودك أولاً.',accounts_off:'المنصة قيد التجهيز. جرّب بعد قليل.'};
+const ERR={not_granted:'لم يُسمح للصفحة باستخدام Claude. أعد تحميل الصفحة واختر السماح.',sampling_disabled:'Claude غير متاح لهذا الحساب.',not_declared:'الميزة غير مفعّلة في هذه الصفحة.',capability_disabled:'الميزة غير متاحة في هذا العرض.',capability_removed:'حدّث تطبيق Claude لاستخدام هذه الميزة.',rate_limited:'وصل التحليل إلى حد الاستخدام مؤقتاً. جرّب بعد قليل، أو غداً إذا امتلأ الحد اليومي.',session_expired:'انتهت جلستك في Claude. سجّل الدخول من جديد.',prompt_too_large:'النص طويل جداً. اختر صفحات أقل.',refused:'لم يُقبل هذا الطلب. عدّل النص وجرّب مرة أخرى.',not_configured:'خدمة التحليل لم تُضبط بعد (مفتاح Gemini غير موجود في الوسيط).',invalid_request:'رفضت خدمة التحليل الطلب. جرّب نصاً أقصر أو صوراً أقل.',invalid_json:'وصل رد غير مكتمل. اضغط الزر مرة أخرى.',empty_completion:'لم يصل رد. جرّب نصاً أقصر.',image_rejected:'إحدى الصور غير مقبولة (النوع أو الحجم).',images_unavailable:'إرسال الصور غير متاح هنا.',upstream_error:'انقطع الاتصال. جرّب مرة أخرى.',get teacher_limit(){return limitMsg()},get brief_limit(){const b=QUOTA?.brief;return`استهلكت الواجبات المسموحة لك اليوم${b?` (${b.limit})`:''}: حل الواجب ومولّد الواجبات معاً. تتجدد الساعة 12 منتصف الليل بتوقيت الأردن${resetText()?`، أي ${resetText()}`:''}. باقي أدوات التقييم تعمل عادي.`},bad_code:'انتهت صلاحية الدخول. أدخل كودك من جديد.',suspended:'هذا الكود موقوف. تواصل مع مسؤول المنصة.',device_unknown:'أدخل كودك من جديد.',device_limit:'أدخل كودك من جديد.',no_code:'أدخل كودك أولاً.',accounts_off:'المنصة قيد التجهيز. جرّب بعد قليل.'};
 const HIDE=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'];
 async function ask(box,fn){
   box.start(null,'جاري الاتصال بخدمة التحليل…');
@@ -1278,6 +1327,26 @@ Rules:
 - advice: 2 to 4 short tips on what reaches Merit and Distinction.
 - sources: 2 to 5 kinds of sources or resources to use; never invent web addresses, book titles or authors.
 - Write everything except codes in clear Modern Standard Arabic. Do not mention artificial intelligence.`,
+solve:f=>`You are an experienced BTEC teacher and assessor at a school in Jordan. A teacher needs a model answer (exemplar) for the assignment below, to use as the assessor's reference when marking and standardising.
+ASSIGNMENT BRIEF (Arabic or English${f.imgs?'; some or all of it is in the attached images':''}):
+<<<
+${String(f.src||'(see the attached images)').slice(0,80000)}
+>>>
+Target grade: ${{D:'Distinction: meet every Pass, Merit and Distinction criterion in the brief',M:'Merit: meet every Pass and Merit criterion; do not attempt the Distinction criteria',P:'Pass: meet every Pass criterion only, at the depth a Pass needs and no deeper'}[f.lv]||'Distinction: meet every criterion in the brief'}.
+Language of the answer: ${{ar:'Modern Standard Arabic',en:'English'}[f.lang]||'the language the brief asks learners to write in; if unclear, the language of the brief'}.
+Teacher's note: ${String(f.note||'').trim()||'none'}.
+Write the complete work a learner would hand in at this grade, task by task, following the brief's scenario, instructions and required evidence. Reply with only JSON:
+{"title":"","tasks":[{"title":"","criteria":[""],"answer":"","assessor":""}],"criteria":[{"code":"","text":"","where":""}],"notes":[""]}
+Rules:
+- title: the assignment title from the brief.
+- tasks: one item per task in the brief, in order (if the teacher's note limits the tasks, only those). title: the task's name as in the brief, for example "المهمة 1: …". criteria: the codes this task covers, exactly as in the brief.
+- answer: the learner's full work for that task, written as the learner, at the depth each command verb needs (describe, explain, analyse, evaluate, justify…). Use the brief's scenario with realistic details from Jordan. Format with simple Markdown only: "## " headings, "- " bullets, "1. " numbered steps, **bold**, and pipe tables when a table helps. When the evidence is practical or visual (a presentation, a poster, photos, a demonstration, an observation), write what it would contain: slide by slide with speaker notes, or the steps with what each photo would show in square brackets.
+- assessor: 1 to 3 short sentences in Modern Standard Arabic telling the assessor which parts meet which criteria and what lifts the work to the target grade.
+- criteria: every criterion in the brief, with its code, its wording verbatim in its original language, and "where": in Arabic, the task and part of the answer that meets it; "" for criteria above the target grade.
+- notes: 0 to 3 short points in Arabic for the teacher, for example anything unclear in the brief.
+- Never present invented statistics, laws, studies or web addresses as real; if a figure helps, say it is an example.
+- Do not mention artificial intelligence.
+- If the text and images are not an assignment brief, reply {"error":"not_brief"}.`,
 biv:src=>`You are an experienced BTEC internal verifier at a school in Jordan. Check this assignment brief before it is issued to learners.
 BRIEF (Arabic or English):
 <<<
@@ -1437,10 +1506,10 @@ function nearQuote(text,q){
 }
 
 /* ---------- routing & steps ---------- */
-const VIEWS=['home','assess','batch','unpack','brief','library','pdf','about'];
-const NAVG={home:'home',assess:'assess',batch:'assess',brief:'brief',unpack:'brief',library:'library',pdf:'pdf',about:'pdf'};
+const VIEWS=['home','assess','batch','solve','unpack','brief','library','pdf','about'];
+const NAVG={home:'home',assess:'assess',batch:'assess',solve:'brief',brief:'brief',unpack:'brief',library:'library',pdf:'pdf',about:'pdf'};
 function subnav(v){
-  const G=NAVG[v],T=G==='assess'?[['assess',gw('طالبة واحدة','طالب واحد'),'i-user'],['batch','صف كامل','i-users']]:G==='brief'?[['brief','مولّد الواجبات','i-pen'],['unpack','مفكك المعايير','i-spark']]:G==='pdf'?[['pdf','أدوات PDF','i-doc'],['about','كيف يعمل وأسئلة','i-star'],['privacy.html','الخصوصية والشروط','i-shield']]:null;
+  const G=NAVG[v],T=G==='assess'?[['assess',gw('طالبة واحدة','طالب واحد'),'i-user'],['batch','صف كامل','i-users']]:G==='brief'?[['solve','حلّ واجب','i-doc'],['brief','مولّد الواجبات','i-pen'],['unpack','مفكك المعايير','i-spark']]:G==='pdf'?[['pdf','أدوات PDF','i-doc'],['about','كيف يعمل وأسئلة','i-star'],['privacy.html','الخصوصية والشروط','i-shield']]:null;
   const el=$('#subnav');el.hidden=!T;el.innerHTML=T?T.map(([h,x,i])=>`<a href="${h.includes('.')?h:'#'+h}"${h===v?' aria-current="page"':''}><svg aria-hidden="true"><use href="#${i}"/></svg>${esc(x)}</a>`).join(''):'';
 }
 function route(){
@@ -1448,7 +1517,7 @@ function route(){
   for(const x of VIEWS)$('#v-'+x).hidden=x!==v;
   $$('nav a').forEach(a=>a.dataset.g===NAVG[v]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   subnav(v);if(v==='home')renderHome();
-  if(v==='assess')renderAssess();if(v==='library')renderLib();if(v==='brief')renderBrief();if(v==='batch')renderBatch();
+  if(v==='assess')renderAssess();if(v==='library')renderLib();if(v==='brief')renderBrief();if(v==='solve')renderSolve();if(v==='batch')renderBatch();
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 function goStep(s){S.step=s;renderStep();save()}
@@ -1693,7 +1762,7 @@ $('#br-take').onclick=()=>{if(!S.criteria.length){toast('لا معايير في 
 $('#br-go').onclick=async()=>{
   const B=BR(),f=B.f;if(!String(f.crit||'').trim()){RB.br.show('اكتب المعايير التي تغطيها المهمة، أو خذها من مساحة التقييم.','err');return}
   if(B.out&&B.edited&&!(await confirmBox('كتابة موجز جديد تمسح تعديلاتك على الموجز الحالي. متابعة؟','اكتب موجزاً جديداً')))return;
-  const res=await ask(RB.br,(s,signal,box)=>s.json(P.brief(f),{signal,onText:({text})=>box.text(`يكتب الموجز… ${text.length} حرف`)}));
+  const res=await ask(RB.br,(s,signal,box)=>s.json(P.brief(f),{signal,kind:'brief',onText:({text})=>box.text(`يكتب الموجز… ${text.length} حرف`)}));
   if(!res)return;const o=normBrief(res);
   if(!o.tasks.length||!o.scenario){RB.br.show('وصل رد ناقص. اضغط الزر مرة أخرى.','err');return}
   B.out=o;B.edited=false;B.html=briefHTML();renderBrief();save();RB.br.show('جاهز. راجعه وعدّل عليه مباشرة قبل الطباعة.');
@@ -1702,6 +1771,100 @@ $('#br-go').onclick=async()=>{
 $('#br-print').onclick=()=>printDoc($('#br-paper').innerHTML,`موجز المهمة - ${BR().out?.title||''}`);
 $('#br-copy').onclick=()=>{const p=$('#br-paper');copy(p.innerText,`<div dir="rtl" style="font-family:Arial,sans-serif">${p.innerHTML}</div>`)};
 $('#br-use').onclick=async()=>{const B=BR(),o=B.out;if(!o?.criteria.length){toast('لا معايير في الموجز.');return}if(await replaceCriteria(o.criteria.map(c=>({id:uid(),code:c.code,text:c.text})),{unit:B.f.unit,assign:o.title||B.f.title,sector:B.f.sector,level:B.f.level})){S.step='crit';save();location.hash='#assess';toast('نُقلت معايير الموجز إلى مساحة التقييم.')}};
+
+/* ---------- حل الواجب: حل نموذجي للمعلم ---------- */
+const KSV='mihakk.solve.v1',SVIMG=new Map();
+const SV0=()=>({src:'',files:[],lv:'D',lang:'auto',note:'',out:null,html:'',edited:false});
+let SV=(()=>{const x=ls.get(KSV);const o=x&&typeof x==='object'?{...SV0(),...x}:SV0();o.files=(Array.isArray(o.files)?o.files:[]).filter(f=>f&&f.kind!=='busy');return o})();
+function saveSV(){if(!ls.set(KSV,SV))toast('تعذّر حفظ الحل على هذا الجهاز.')}
+const SVLV={D:'امتياز: يحقق كل معايير النجاح والاستحقاق والامتياز.',M:'استحقاق: يحقق معايير النجاح والاستحقاق فقط.',P:'نجاح: يحقق معايير النجاح فقط، بالحد المقبول.'};
+async function shrinkImg(f){if(!f||f.size<1500000||!window.createImageBitmap)return f;try{const b=await createImageBitmap(f),k=Math.min(1,1800/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(x=>r(x||f),'image/jpeg',.85))}catch{return f}}
+async function addSolveFiles(list){
+  for(const f of list){
+    const id=uid(),ext=extOf(f.name),e={id,name:f.name,kind:'busy',text:'',n:0,note:''};SV.files.push(e);renderSVFiles();
+    try{
+      if(IMG_EXT.includes(ext)||/^image\//.test(f.type)){e.kind='img';SVIMG.set(id,[f])}
+      else if(ext==='pdf'){
+        const doc=await pdfDoc(await f.arrayBuffer()),pg=await pdfPages(doc);e.n=doc.numPages;e.text=pg.join('\n\n');e.kind='text';
+        if(e.text.replace(/\s/g,'').length<40*doc.numPages){e.kind='scan';e.text='';const a=[];for(let i=1;i<=Math.min(doc.numPages,10);i++)a.push(await pageImage(doc,i));SVIMG.set(id,a)}
+      }
+      else if(ext==='docx'){e.text=await docxText(await f.arrayBuffer());e.kind='text'}
+      else if(ext==='pptx'){const p=await pptxPages(await f.arrayBuffer());e.n=p.length;e.text=p.join('\n\n');e.kind='text'}
+      else if(TXT_EXT.includes(ext)){e.text=await f.text();e.kind='text'}
+      else{e.kind='bad';e.note=ext==='doc'||ext==='ppt'?'صيغة قديمة: احفظ الملف بصيغة docx أو pptx':'نوع ملف غير مدعوم'}
+      if(e.kind==='text'&&!e.text.trim()){e.kind='bad';e.note='الملف بلا نص قابل للقراءة'}
+    }catch{e.kind='bad';e.note='تعذّرت قراءة الملف'}
+    renderSVFiles();saveSV();
+  }
+}
+function renderSVFiles(){
+  $('#sv-files').innerHTML=SV.files.map(f=>{
+    const lost=(f.kind==='img'||f.kind==='scan')&&!SVIMG.has(f.id);
+    const info=f.kind==='busy'?'جارٍ القراءة…':f.kind==='bad'?f.note:f.kind==='img'?'صورة':f.kind==='scan'?`ممسوح ضوئياً، يُرسل كصور (${arN(Math.min(f.n,10),'صفحة واحدة','صفحتان','صفحات','صفحة')})`:`${words(f.text)} كلمة`;
+    return `<li><div class="fi"><b>${esc(f.name)}</b><span>${esc(info)}</span>${lost?'<span class="warn">الصور لم تعد محمّلة؛ أعد رفع الملف.</span>':''}</div><button type="button" class="btn x" data-svrm="${esc(f.id)}" aria-label="أزل ${esc(f.name)}">×</button></li>`;
+  }).join('');
+}
+function normSolve(r){const o=x=>String(x??'').trim();return{title:o(r?.title),tasks:(Array.isArray(r?.tasks)?r.tasks:[]).map(t=>({title:o(t?.title),criteria:arr(t?.criteria),answer:o(t?.answer),assessor:o(t?.assessor)})).filter(t=>t.answer),criteria:(Array.isArray(r?.criteria)?r.criteria:[]).map(c=>({code:o(c?.code),text:o(c?.text),where:o(c?.where)})).filter(c=>c.code||c.text),notes:arr(r?.notes),lv:SV.lv}}
+function mdHTML(s){
+  const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  let out='',list='',tbl=[];
+  const endList=()=>{if(list){out+=`</${list}>`;list=''}};
+  const endTbl=()=>{if(!tbl.length)return;const rows=tbl.filter(r=>!/^\|?\s*:?-{2,}/.test(r)).map(r=>r.replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));tbl=[];if(rows.length)out+=`<table ${TB}><thead><tr>${rows[0].map(c=>`<th>${inl(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`};
+  for(const raw of String(s||'').replace(/\r/g,'').split('\n')){
+    const l=raw.trim();let m;
+    if(/^\|.*\|$/.test(l)){endList();tbl.push(l);continue}
+    endTbl();
+    if(!l){endList();continue}
+    if((m=l.match(/^#{1,6}\s+(.*)$/))){endList();out+=`<h5>${inl(m[1])}</h5>`;continue}
+    if((m=l.match(/^[-*•]\s+(.*)$/))){if(list!=='ul'){endList();out+='<ul>';list='ul'}out+=`<li>${inl(m[1])}</li>`;continue}
+    if((m=l.match(/^(\d+)[.)]\s+(.*)$/))){if(list!=='ol'){endList();out+='<ol>';list='ol'}out+=`<li>${inl(m[2])}</li>`;continue}
+    endList();out+=`<p>${inl(l)}</p>`;
+  }
+  endList();endTbl();return out;
+}
+function solveHTML(){
+  const o=SV.out;if(!o)return'';
+  const ltr=s=>(String(s).match(/[A-Za-z]/g)||[]).length>(String(s).match(/[\u0600-\u06FF]/g)||[]).length;
+  return `${docHead('حل نموذجي للواجب','Model Answer')}${kvTable([['الواجب',o.title],['مستوى الحل',BANDL[o.lv]||''],['الاستخدام','مرجع للمعلم عند التصحيح وتوحيد الأحكام، لا يُوزَّع على الطلاب']])}${o.tasks.map((t,i)=>`<h4>${esc(t.title||`المهمة ${i+1}`)}</h4>${t.criteria.length?`<p><b>المعايير:</b> <span class="lat">${esc(t.criteria.join(' · '))}</span></p>`:''}<div class="ans"${ltr(t.answer)?' dir="ltr"':''}>${mdHTML(t.answer)}</div>${t.assessor?`<p class="dcs"><b>للمقيّم:</b> ${esc(t.assessor)}</p>`:''}`).join('')}${o.criteria.length?`<h4>أين يتحقق كل معيار</h4><table ${TB}><thead><tr><th>الرمز</th><th>المعيار</th><th>أين يتحقق في الحل</th></tr></thead><tbody>${o.criteria.map(c=>`<tr><td class="lat">${esc(c.code)}</td><td>${esc(c.text)}</td><td>${esc(c.where||'—')}</td></tr>`).join('')}</tbody></table>`:''}${o.notes.length?`<h4>ملاحظات للمعلم</h4>${lis(o.notes)}`:''}<p class="fine">حل نموذجي للمعلم. راجعه وعدّل عليه قبل استخدامه.</p>`;
+}
+function renderSolve(){
+  if(document.activeElement!==$('#sv-src'))$('#sv-src').value=SV.src;
+  if(document.activeElement!==$('#sv-note'))$('#sv-note').value=SV.note;
+  $$('#sv-lv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===SV.lv));
+  $$('#sv-lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===SV.lang));
+  $('#sv-lvh').textContent=SVLV[SV.lv]||'';
+  renderSVFiles();
+  const has=!!SV.out;for(const id of['sv-acts','sv-paper','sv-hint'])$('#'+id).hidden=!has;
+  $('#sv-use').hidden=!(SV.out?.criteria||[]).some(c=>c.code&&c.text);
+  if(has){if(!SV.html)SV.html=solveHTML();if($('#sv-paper').innerHTML!==SV.html)$('#sv-paper').innerHTML=SV.html}
+}
+dropZone($('#sv-drop'),$('#sv-in'),fs=>addSolveFiles(fs));
+$('#sv-files').addEventListener('click',e=>{const b=e.target.closest('[data-svrm]');if(!b)return;const id=b.dataset.svrm;SV.files=SV.files.filter(f=>f.id!==id);SVIMG.delete(id);renderSVFiles();saveSV()});
+$('#sv-src').addEventListener('input',e=>{SV.src=e.target.value;saveSV()});
+$('#sv-note').addEventListener('input',e=>{SV.note=e.target.value;saveSV()});
+$('#sv-lv').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;SV.lv=b.dataset.lv;renderSolve();saveSV()});
+$('#sv-lang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;SV.lang=b.dataset.lang;renderSolve();saveSV()});
+$('#sv-take').onclick=()=>{const h=S.brief?.out?(S.brief.html||briefHTML()):'';const t=htmlText(h);if(!t){toast('اكتب موجزاً في «مولّد الواجبات» أولاً، أو الصق نص الواجب هنا.');return}SV.src=t;renderSolve();saveSV();toast('أُخذ الموجز من مولّد الواجبات.')};
+$('#sv-paper').addEventListener('input',()=>{SV.html=$('#sv-paper').innerHTML;SV.edited=true;saveSV()});
+$('#sv-go').onclick=async()=>{
+  if(SV.files.some(f=>f.kind==='busy')){toast('انتظر حتى تنتهي قراءة الملفات.');return}
+  const txt=[...SV.files.filter(f=>f.kind==='text').map(f=>`=== ${f.name} ===\n${f.text}`),SV.src.trim()].filter(Boolean).join('\n\n');
+  let imgs=[];for(const f of SV.files)if(SVIMG.has(f.id))imgs.push(...SVIMG.get(f.id));
+  if(!txt&&!imgs.length){RB.sv.show('ارفع ملف الواجب أو الصق نصه أولاً.','err');return}
+  if(imgs.length>10){toast('تُرسل أول 10 صور فقط.');imgs=imgs.slice(0,10)}
+  if(SV.out&&SV.edited&&!(await confirmBox('حل جديد يمسح تعديلاتك على الحل الحالي. متابعة؟','حلّ من جديد')))return;
+  imgs=await Promise.all(imgs.map(shrinkImg));
+  const res=await ask(RB.sv,(s,signal,box)=>{box.text('يكتب الحل… قد يأخذ دقيقة أو دقيقتين.');return s.json(P.solve({src:txt,lv:SV.lv,lang:SV.lang,note:SV.note,imgs:imgs.length}),{signal,images:imgs,modelTier:'complex',kind:'brief',onText:({text})=>box.text(`يكتب الحل… ${text.length} حرف`)})});
+  if(!res)return;
+  if(res.error==='not_brief'){RB.sv.show('هذا لا يبدو موجز واجب. تأكد من الملف أو الصق نص الواجب.','err');return}
+  const o=normSolve(res);
+  if(!o.tasks.length){RB.sv.show('وصل رد ناقص. اضغط الزر مرة أخرى.','err');return}
+  SV.out=o;SV.edited=false;SV.html=solveHTML();renderSolve();saveSV();RB.sv.show('جاهز. راجع الحل وعدّل عليه مباشرة قبل الطباعة.');
+  $('#sv-paper').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+};
+$('#sv-print').onclick=()=>printDoc($('#sv-paper').innerHTML,`حل نموذجي - ${SV.out?.title||''}`);
+$('#sv-copy').onclick=()=>{const p=$('#sv-paper');copy(p.innerText,`<div dir="rtl" style="font-family:Arial,sans-serif">${p.innerHTML}</div>`)};
+$('#sv-use').onclick=async()=>{const o=SV.out,c=(o?.criteria||[]).filter(x=>x.code&&x.text);if(!c.length){toast('لا معايير في الحل.');return}if(await replaceCriteria(c.map(x=>({id:uid(),code:x.code,text:x.text})),{assign:o.title})){S.step='crit';save();location.hash='#assess';toast('نُقلت معايير الواجب إلى مساحة التقييم.')}};
 
 /* ---------- adopt suggestions ---------- */
 /* قرارات مبدئية: اقتراح «محقق» = محقق، وغير ذلك = غير محقق، ويبقى قرار المعلم اليدوي كما هو */
@@ -2323,7 +2486,7 @@ function renderHome(){
   if(cnt.wait)parts.push(`${arN(cnt.wait,'تقييم واحد','تقييمان','تقييمات','تقييماً')} بانتظار مراجعتك`);
   if(cnt.ok)parts.push(`${arN(cnt.ok,'تقييم معتمد واحد','تقييمان معتمدان','تقييمات معتمدة','تقييماً معتمداً')} بانتظار الإرسال`);
   $('#h-sum').textContent=!R.length?gw('جاهزة لأول تقييم؟ اختاري من البطاقات تحت، والباقي علينا.','جاهز لأول تقييم؟ اختر من البطاقات تحت، والباقي علينا.'):parts.length?`عندك ${parts.join('، و')}.`:cnt.sent?'راجعت كل التقييمات وأرسلتها.':`${arN(cnt.new,'عمل محفوظ','عملان محفوظان','أعمال محفوظة','عملاً محفوظاً')} لم يُحلَّل بعد.`;
-  $('#h-acts').innerHTML=[['#assess','t-cor','i-user',gw('قيّمي طالبة','قيّم طالباً'),gw('ارفعي عملها، فتظهر الأدلة والعلامة المقترحة.','ارفع عمله، فتظهر الأدلة والعلامة المقترحة.')],['#batch','t-sky','i-users',gw('قيّمي صفاً كاملاً','قيّم صفاً كاملاً'),gw('كل الملفات مرة واحدة، وكل طالبة بعلامتها المبدئية.','كل الملفات مرة واحدة، وكل طالب بعلامته المبدئية.')],['#brief','t-gold','i-pen',gw('اكتبي واجباً','اكتب واجباً'),'من المعايير إلى واجب كامل بسيناريو أردني، جاهز للطباعة.']].map(([h,c,i,a,b])=>`<a class="acard" href="${h}"><div class="tile ${c}"><svg aria-hidden="true"><use href="#${i}"/></svg></div><div><h3>${a}</h3><p>${b}</p></div><span class="go" aria-hidden="true">←</span></a>`).join('');
+  $('#h-acts').innerHTML=[['#assess','t-cor','i-user',gw('قيّمي طالبة','قيّم طالباً'),gw('ارفعي عملها، فتظهر الأدلة والعلامة المقترحة.','ارفع عمله، فتظهر الأدلة والعلامة المقترحة.')],['#batch','t-sky','i-users',gw('قيّمي صفاً كاملاً','قيّم صفاً كاملاً'),gw('كل الملفات مرة واحدة، وكل طالبة بعلامتها المبدئية.','كل الملفات مرة واحدة، وكل طالب بعلامته المبدئية.')],['#solve','t-gold','i-doc','حلّ واجباً','ارفع الواجب، فيُكتب حل نموذجي كامل مع المعيار الذي يحققه كل جزء.']].map(([h,c,i,a,b])=>`<a class="acard" href="${h}"><div class="tile ${c}"><svg aria-hidden="true"><use href="#${i}"/></svg></div><div><h3>${a}</h3><p>${b}</p></div><span class="go" aria-hidden="true">←</span></a>`).join('');
   const by=new Map();
   for(const r of R){const k=(r.meta.classId||'')+'|'+taskKey(r);let o=by.get(k);if(!o)by.set(k,o={cid:r.meta.classId||'',task:taskKey(r),n:0,ok:0,wait:0,nw:0,sent:0,t:0});o.n++;const s=recSt(r);if(s==='sent'){o.ok++;o.sent++}else if(s==='new')o.nw++;else o[s]++;o.t=Math.max(o.t,r.savedAt||0)}
   const gs=[...by.values()].sort((a,b)=>b.t-a.t),stu=n=>gw(arN(n,'طالبة واحدة','طالبتان','طالبات','طالبة'),arN(n,'طالب واحد','طالبان','طلاب','طالباً'));
