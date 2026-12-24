@@ -359,6 +359,25 @@ table.stack{border-collapse:separate;border-spacing:0;background:var(--card);bor
 .nm{display:inline-flex;align-items:center;gap:10px;font-weight:600}
 .nm i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;background:var(--soft);color:var(--mut)}
 .dlg .box{border-radius:12px;background:var(--card)}
+.dlg .box.ros-box{max-width:880px}
+.ros-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px;margin-bottom:4px}
+.dlg .box .ros-head h3{margin:0}
+.ros-head .stats{margin:0}
+.ros-bar{display:flex;gap:10px;margin:10px 0}
+.ros-bar input{flex:1;min-width:0}
+.ros-wrap{border:1px solid var(--line);border-radius:10px;max-height:56vh;overflow:auto}
+.ros-tb{width:100%;border-collapse:collapse;font-size:14.5px}
+.ros-tb th{position:sticky;top:0;z-index:1;background:var(--card);text-align:start;font-size:13px;color:var(--mut);font-weight:600;padding:9px 12px;border-bottom:1px solid var(--line)}
+.ros-tb td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ros-tb tr:last-child td{border-bottom:0}
+.ros-tb .nm i{width:28px;height:28px}
+.ros-i{width:1%;color:var(--mut);font-size:13px}
+.ros-em{font-size:13.5px;color:var(--mut)}
+.ros-tb .mut{font-size:13px}
+.ros-act{white-space:nowrap;text-align:end}
+.ros-act .btn{min-height:32px;padding:2px 12px;font-size:13.5px;margin-inline-start:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:700px){.ros-tb thead{display:none}.ros-tb tr{display:block;padding:10px 12px;border-bottom:1px solid var(--line)}.ros-tb tr:last-child{border-bottom:0}.ros-tb td{display:block;border:0;padding:2px 0}.ros-tb td.ros-i{display:none}.ros-act{text-align:start;padding-top:8px}.ros-act .btn{margin:0 0 0 6px}.ros-bar{flex-direction:column}}
 .toast{border-radius:8px}
 .gbox{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--ink);border-radius:12px;padding:26px 24px}
 .gbox a{color:var(--ink);text-underline-offset:3px}
@@ -433,6 +452,15 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
 .legend em{font-style:normal;display:inline-flex;align-items:center;gap:6px}
 .legend em::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c)}
 .legend .acts2{margin-inline-start:auto;display:flex;gap:12px}
+.cls-h .acts2{margin-inline-start:auto}
+.stu{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.sc{display:inline-flex;align-items:center;gap:6px;min-height:30px;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:99px;padding:3px 11px;font:inherit;font-size:13.5px;cursor:pointer}
+.sc:hover{border-color:var(--ink)}
+.sc em{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+.sc.more{color:var(--mut)}
+.cls-t{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.cls-t .cls-h b{font-size:14.5px;font-weight:600}
+.cls-key{margin-top:12px}
 .todo{list-style:none;margin:0;padding:0}
 .todo li{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
 .todo li:last-child{border:0}
@@ -1066,10 +1094,19 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
 <div class="row"><a class="btn red" id="sq-go" href="#" target="_blank" rel="noopener">افتح الرسالة</a><button type="button" class="btn" id="sq-skip">تخطَّ هذا الطالب</button><button type="button" class="btn" id="sq-no">إغلاق</button></div>
 <p class="hint snd-in sq-in">أول مرة على هذا الجهاز، أو ظهرت لك رسالة خطأ من Microsoft؟ <a href="https://outlook.office.com/mail/" target="_blank" rel="noopener">افتح بريد المدرسة وسجّل دخولك</a> مرة واحدة، ثم ارجع واضغط الزر من جديد.</p>
 <ol class="sq-list" id="sq-list"></ol></div></div>
-<div class="dlg" id="ros" hidden role="dialog" aria-modal="true" aria-labelledby="ros-t"><div class="box wide"><h3 id="ros-t">طلاب الصف</h3>
+<div class="dlg" id="ros" hidden role="dialog" aria-modal="true" aria-labelledby="ros-t"><div class="box wide ros-box">
+<div class="ros-head"><h3 id="ros-t">طلاب الصف</h3><p class="stats" id="ros-n"></p></div>
+<div id="ros-view">
+<div class="ros-bar"><input id="ros-q" type="search" placeholder="ابحث باسم الطالب أو إيميله" autocomplete="off" aria-label="ابحث عن طالب"><button type="button" class="btn" id="ros-edit">عدّل القائمة أو الصق من Excel</button></div>
+<div class="ros-wrap"><table class="ros-tb"><thead><tr><th>#</th><th>الطالب</th><th>الإيميل</th><th>آخر تقييم</th><th><span class="sr">إجراء</span></th></tr></thead><tbody id="ros-list"></tbody></table></div>
+<p class="hint snd-in">«رسالة» تفتح رسالة جديدة له من بريد المدرسة في Outlook، و«أرسل التقييم» تفتح رسالة فيها تقييمه جاهزاً. إذا ظهرت رسالة خطأ من Microsoft: <a href="https://outlook.office.com/mail/" target="_blank" rel="noopener">افتح بريد المدرسة وسجّل دخولك</a> مرة واحدة.</p>
+<div class="row"><button type="button" class="btn" id="ros-close">إغلاق</button></div>
+</div>
+<div id="ros-editbox" hidden>
 <p class="hint">سطر لكل طالب: الاسم ثم الإيميل. يمكنك نسخ عمودَي الاسم والإيميل من Excel ولصقهما هنا مباشرة.</p>
-<textarea id="ros-in" rows="12" dir="auto" spellcheck="false"></textarea><p class="stats" id="ros-n"></p>
-<div class="row"><button type="button" class="btn red" id="ros-ok">احفظ القائمة</button><button type="button" class="btn" id="ros-no">إلغاء</button></div></div></div>
+<textarea id="ros-in" rows="12" dir="auto" spellcheck="false"></textarea><p class="stats" id="ros-n2"></p>
+<div class="row"><button type="button" class="btn red" id="ros-ok">احفظ القائمة</button><button type="button" class="btn" id="ros-no">إلغاء</button></div>
+</div></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
@@ -2355,7 +2392,7 @@ let TRK=[];
 function renderLib(){
   $('#cls-list').innerHTML=L.classes.length?L.classes.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.sector)}</td><td>${esc(c.level)}</td><td>${esc(c.year)}</td><td class="lat">${L.records.filter(r=>r.meta.classId===c.id).length}</td><td><button type="button" class="link" data-roster="${esc(c.id)}">الطلاب (${(c.students||[]).length})</button> &nbsp; <button type="button" class="link" data-delcls="${esc(c.id)}">حذف</button></td></tr>`).join(''):'<tr><td class="empty" colspan="6">لا صفوف بعد. أضف صفوفك لتنظيم التقييمات وجداول المتابعة.</td></tr>';
   fillClassSel($('#r-class'),$('#r-class').value,true);fillClassSel($('#t-class'),$('#t-class').value,true);
-  if(LIBGO){const o=LIBGO;LIBGO=null;if(o.cls!=null){$('#r-class').value=[...$('#r-class').options].some(x=>x.value===o.cls)?o.cls:'*';$('#t-class').value=$('#r-class').value}$('#r-st').value=o.st||'';$('#r-q').value='';if(o.tab)LT=o.tab;if(o.task){renderTracker();if([...$('#t-task').options].some(x=>x.value===o.task))$('#t-task').value=o.task}}
+  if(LIBGO){const o=LIBGO;LIBGO=null;if(o.cls!=null){$('#r-class').value=[...$('#r-class').options].some(x=>x.value===o.cls)?o.cls:'*';$('#t-class').value=$('#r-class').value}$('#r-st').value=o.st||'';$('#r-q').value=o.q||'';if(o.tab)LT=o.tab;if(o.task){renderTracker();if([...$('#t-task').options].some(x=>x.value===o.task))$('#t-task').value=o.task}}
   showLT(LT);renderRecs();renderTracker();
 }
 async function openRecord(r,text=''){
@@ -2510,16 +2547,35 @@ function sndDo(e,open){
 }
 $('#snd-to').addEventListener('input',sndLinks);$('#snd-sub').addEventListener('input',sndLinks);
 $('#snd-go').addEventListener('click',e=>sndDo(e,true));$('#snd-app').addEventListener('click',e=>sndDo(e,true));
-$('#snd-copy').onclick=()=>sndDo(null,false);$('#snd-no').onclick=()=>{$('#snd').hidden=true;SND=null};
+$('#snd-copy').onclick=()=>sndDo(null,false);$('#snd-no').onclick=()=>{$('#snd').hidden=true;SND=null;if(RBACK){const c=RBACK;RBACK=null;openRoster(c)}};
 $$('[data-sendrv]').forEach(b=>b.onclick=()=>openSend(null));
 $('#recs').addEventListener('click',e=>{const id=e.target.closest('[data-send]')?.dataset.send;if(id)openSend(id)});
-let ROS=null;
-function rosCount(){const a=parseRoster($('#ros-in').value);$('#ros-n').textContent=a.length?`${a.length} طالب، منهم ${a.filter(x=>x.email).length} بإيميل.`:''}
-$('#cls-list').addEventListener('click',e=>{const id=e.target.closest('[data-roster]')?.dataset.roster;if(!id)return;const c=L.classes.find(x=>x.id===id);if(!c)return;ROS=c;$('#ros-t').textContent=`طلاب ${c.name} وإيميلاتهم`;$('#ros-in').value=(c.students||[]).map(x=>x.email?`${x.name}\t${x.email}`:x.name).join('\n');rosCount();$('#ros').hidden=false;$('#ros-in').focus()});
+let ROS=null,RBACK=null;
+function rosCount(){const a=parseRoster($('#ros-in').value);$('#ros-n2').textContent=a.length?`${a.length} طالب، منهم ${a.filter(x=>x.email).length} بإيميل.`:''}
+function rosRecs(c,name){const n=nName(name);return n?L.records.filter(r=>nName(r.meta.learner)===n&&(!r.meta.classId||r.meta.classId===c.id)).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0)):[]}
+function renderRos(){
+  const c=ROS;if(!c)return;const all=c.students||[],q=nName($('#ros-q').value),rows=all.map((x,i)=>({x,i,rs:rosRecs(c,x.name)})),wr=rows.filter(o=>o.rs.length).length;
+  $('#ros-n').textContent=`${all.length} طالب، منهم ${all.filter(x=>x.email).length} بإيميل${wr?`، و${wr} لهم تقييم`:''}.`;
+  const vis=q?rows.filter(o=>nName(o.x.name).includes(q)||String(o.x.email||'').toLowerCase().includes(q)):rows;
+  $('#ros-list').innerHTML=vis.length?vis.map(({x,i,rs})=>{const r=rs[0],em=x.email||'';return`<tr><td class="ros-i">${i+1}</td><td>${avatar(x.name)}</td><td class="ros-em">${em?`<span dir="ltr">${esc(em)}</span>`:'<span class="mut">لا إيميل</span>'}</td><td>${r?pill(r)+(rs.length>1?` <button type="button" class="link" data-rall="${esc(x.name)}">و${rs.length-1} غيره</button>`:''):'<span class="mut">لا تقييم بعد</span>'}</td><td class="ros-act">${r?`<button type="button" class="btn ink" data-rsend="${esc(r.id)}">${r.sentAt?'أعد إرسال التقييم':'أرسل التقييم'}</button>`:''}${em?`<a class="btn" href="${esc(owaURL(em,'',''))}" target="_blank" rel="noopener">رسالة</a>`:'<button type="button" class="btn" disabled title="أضف إيميله من «عدّل القائمة»">رسالة</button>'}</td></tr>`}).join(''):`<tr><td colspan="5" class="empty">${all.length?'لا طالب بهذا الاسم أو الإيميل.':'لا طلاب في هذا الصف بعد.'}</td></tr>`;
+}
+function rosMode(edit){$('#ros-view').hidden=edit;$('#ros-editbox').hidden=!edit;if(edit){$('#ros-in').value=(ROS.students||[]).map(x=>x.email?`${x.name}\t${x.email}`:x.name).join('\n');rosCount();$('#ros-in').focus()}else{renderRos();$('#ros-q').focus()}}
+function openRoster(c){ROS=c;$('#ros-t').textContent=`طلاب ${c.name}`;$('#ros-q').value='';$('#ros-n').textContent='';$('#ros').hidden=false;rosMode(!(c.students||[]).length)}
+function closeRoster(){$('#ros').hidden=true;ROS=null}
+$('#cls-list').addEventListener('click',e=>{const id=e.target.closest('[data-roster]')?.dataset.roster;if(!id)return;const c=L.classes.find(x=>x.id===id);if(c)openRoster(c)});
 $('#ros-in').addEventListener('input',rosCount);
-$('#ros-ok').onclick=()=>{if(!ROS)return;ROS.students=parseRoster($('#ros-in').value);saveLib();$('#ros').hidden=true;renderLib();fillLearners();toast(`حُفظت قائمة ${ROS.name}: ${ROS.students.length} طالب.`);ROS=null};
-$('#ros-no').onclick=()=>{$('#ros').hidden=true;ROS=null};
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#snd').hidden)$('#snd-no').click();if(!$('#ros').hidden)$('#ros-no').click()});
+$('#ros-q').addEventListener('input',renderRos);
+$('#ros-edit').onclick=()=>rosMode(true);
+$('#ros-close').onclick=closeRoster;
+$('#ros-list').addEventListener('click',async e=>{
+  const s=e.target.closest('[data-rsend]');
+  if(s){const c=ROS;closeRoster();RBACK=c;await openSend(s.dataset.rsend);if($('#snd').hidden){RBACK=null;openRoster(c)}return}
+  const a=e.target.closest('[data-rall]');
+  if(a){const c=ROS;closeRoster();LIBGO={tab:'recs',cls:c.id,q:a.dataset.rall};if(location.hash==='#library')renderLib();else location.hash='#library'}
+});
+$('#ros-ok').onclick=()=>{if(!ROS)return;ROS.students=parseRoster($('#ros-in').value);saveLib();renderLib();fillLearners();toast(`حُفظت قائمة ${ROS.name}: ${ROS.students.length} طالب.`);if(ROS.students.length)rosMode(false);else closeRoster()};
+$('#ros-no').onclick=()=>{if(ROS&&(ROS.students||[]).length)rosMode(false);else closeRoster()};
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#snd').hidden)$('#snd-no').click();else if(!$('#ros').hidden){if(!$('#ros-editbox').hidden)$('#ros-no').click();else closeRoster()}});
 
 /* ---------- بدء جديد: حذف كل التقييمات من هذا المتصفح ---------- */
 $('#r-wipe').onclick=async()=>{
@@ -2767,10 +2823,18 @@ function renderHome(){
   const by=new Map();
   for(const r of R){const k=(r.meta.classId||'')+'|'+taskKey(r);let o=by.get(k);if(!o)by.set(k,o={cid:r.meta.classId||'',task:taskKey(r),n:0,ok:0,wait:0,nw:0,sent:0,t:0});o.n++;const s=recSt(r);if(s==='sent'){o.ok++;o.sent++}else if(s==='new')o.nw++;else o[s]++;o.t=Math.max(o.t,r.savedAt||0)}
   const gs=[...by.values()].sort((a,b)=>b.t-a.t),stu=n=>gw(arN(n,'طالبة واحدة','طالبتان','طالبات','طالبة'),arN(n,'طالب واحد','طالبان','طلاب','طالباً'));
-  $('#h-clsn').textContent=gs.length?arN(gs.length,'مهمة واحدة','مهمتان','مهام','مهمة'):'';
+  $('#h-clsn').textContent=L.classes.length?arN(L.classes.length,'صف واحد','صفان','صفوف','صفاً'):'';
   const go=o=>esc(JSON.stringify(o));
   $('#h-kpi').innerHTML=[['wait','بانتظار مراجعتك','var(--gold)'],['ok','معتمدة ولم تُرسل','var(--mint)'],['sent','أُرسلت للطلاب','var(--sky)'],['new','لم تُحلَّل بعد','var(--line2)']].map(([k,l,c])=>`<li><button type="button" data-hgo="${go({tab:'recs',st:k})}"><em style="--c:${c}"></em><span>${l}</span><b class="${cnt[k]?'':'z'}">${cnt[k]}</b></button></li>`).join('');
-  $('#h-cls').innerHTML=gs.length?gs.slice(0,5).map(o=>{const cn=L.classes.find(c=>c.id===o.cid)?.name||'بدون صف',p=x=>(x/o.n*100).toFixed(1);return `<div class="cls"><div class="cls-h"><b>${esc(cn)} · ${esc(o.task||'مهمة بلا اسم')}</b><span>${stu(o.n)}</span></div><div class="prog" role="img" aria-label="معتمد ${o.ok}، بانتظار المراجعة ${o.wait}، لم يُحلَّل ${o.nw}"><i style="width:${p(o.ok)}%;background:var(--mint)"></i><i style="width:${p(o.wait)}%;background:var(--gold)"></i><i style="width:${p(o.nw)}%;background:var(--line)"></i></div><div class="legend"><em style="--c:var(--mint)">معتمد ${o.ok}</em><em style="--c:var(--gold)">بانتظار المراجعة ${o.wait}</em>${o.nw?`<em style="--c:var(--line)">لم يُحلَّل ${o.nw}</em>`:''}<em style="--c:var(--sky)">أُرسل ${o.sent}</em><span class="acts2"><button type="button" class="link" data-hgo="${go({tab:'recs',cls:o.cid})}">التقييمات</button><button type="button" class="link" data-hgo="${go({tab:'trk',cls:o.cid,task:o.task})}">جدول المتابعة</button></span></div></div>`}).join('')+(gs.length>5?`<button type="button" class="link" data-hgo="${go({tab:'trk'})}">و${gs.length-5} غيرها في صفوفي ←</button>`:''):`<p class="empty">${gw('عندما تقيّمين أول طالبة يظهر هنا تقدّم كل صف ومهمة.','عندما تقيّم أول طالب يظهر هنا تقدّم كل صف ومهمة.')}</p><button type="button" class="btn" data-hgo="${go({tab:'cls'})}">${gw('أضيفي صفوفك وأسماء طالباتك','أضف صفوفك وأسماء طلابك')}</button>`;
+  const taskRow=o=>{const p=x=>(x/o.n*100).toFixed(1);return`<div class="cls-t"><div class="cls-h"><b>${esc(o.task||'مهمة بلا اسم')}</b><span>${stu(o.n)}</span></div><div class="prog" role="img" aria-label="معتمد ${o.ok}، بانتظار المراجعة ${o.wait}، لم يُحلَّل ${o.nw}"><i style="width:${p(o.ok)}%;background:var(--mint)"></i><i style="width:${p(o.wait)}%;background:var(--gold)"></i><i style="width:${p(o.nw)}%;background:var(--line)"></i></div><div class="legend"><em style="--c:var(--mint)">معتمد ${o.ok}</em><em style="--c:var(--gold)">بانتظار المراجعة ${o.wait}</em>${o.nw?`<em style="--c:var(--line)">لم يُحلَّل ${o.nw}</em>`:''}<em style="--c:var(--sky)">أُرسل ${o.sent}</em><span class="acts2"><button type="button" class="link" data-hgo="${go({tab:'recs',cls:o.cid})}">التقييمات</button><button type="button" class="link" data-hgo="${go({tab:'trk',cls:o.cid,task:o.task})}">جدول المتابعة</button></span></div></div>`};
+  const SC={wait:'var(--gold)',ok:'var(--mint)',sent:'var(--sky)',new:'var(--line2)'},STT={wait:'بانتظار مراجعتك',ok:'معتمد ولم يُرسل',sent:'أُرسل له التقييم',new:'لم يُحلَّل بعد'};
+  const last=c=>Math.max(0,...R.filter(r=>r.meta.classId===c.id).map(r=>r.savedAt||0)),CL=[...L.classes].sort((a,b)=>last(b)-last(a));
+  let dots=false;
+  const clsBlock=c=>{const xs=c.students||[],n=xs.length,em=xs.filter(x=>x.email).length,MX=18;
+    const chips=xs.slice(0,MX).map(x=>{const r=rosRecs(c,x.name)[0],k=r?recSt(r):'';if(k)dots=true;return`<button type="button" class="sc" data-hros="${esc(c.id)}" data-hq="${esc(x.name)}"${k?` title="${STT[k]}"`:''}>${k?`<em style="--c:${SC[k]}"></em>`:''}${esc(x.name)}</button>`}).join('');
+    return`<div class="cls"><div class="cls-h"><b>${esc(c.name)}</b><span>${[c.sector,n?`${stu(n)}${em<n?`، ${em} بإيميل`:''}`:''].filter(Boolean).map(esc).join(' · ')}</span><span class="acts2"><button type="button" class="link" data-hros="${esc(c.id)}">${n?'قائمة الطلاب':'أضف الطلاب'}</button></span></div>${n?`<div class="stu">${chips}${n>MX?`<button type="button" class="sc more" data-hros="${esc(c.id)}">و${n-MX} غيرهم</button>`:''}</div>`:`<p class="empty">لا طلاب في هذا الصف بعد. أضف أسماءهم وإيميلاتهم من Excel مرة واحدة.</p>`}${gs.filter(o=>o.cid===c.id).slice(0,3).map(taskRow).join('')}</div>`};
+  const orphan=gs.filter(o=>!L.classes.some(c=>c.id===o.cid));
+  $('#h-cls').innerHTML=CL.length||orphan.length?CL.slice(0,4).map(clsBlock).join('')+(CL.length>4?`<button type="button" class="link" data-hgo="${go({tab:'cls'})}">و${CL.length-4} غيرها في صفوفي ←</button>`:'')+(orphan.length?`<div class="cls"><div class="cls-h"><b>بدون صف</b><span>${arN(orphan.length,'مهمة واحدة','مهمتان','مهام','مهمة')}</span></div>${orphan.slice(0,3).map(taskRow).join('')}</div>`:'')+(dots?`<div class="legend cls-key"><span>النقطة بجانب الاسم:</span><em style="--c:var(--gold)">بانتظار مراجعتك</em><em style="--c:var(--mint)">معتمد</em><em style="--c:var(--sky)">أُرسل</em></div>`:''):`<p class="empty">أضف صفوفك وأسماء طلابك، فتظهر هنا مع تقدّم كل صف ومهمة.</p><button type="button" class="btn" data-hgo="${go({tab:'cls'})}">أضف صفوفك وأسماء طلابك</button>`;
   const T=[],now=new Date();now.setHours(0,0,0,0);
   if(cnt.wait)T.push(['gold','i-check',`${arN(cnt.wait,'تقييم واحد','تقييمان','تقييمات','تقييماً')} بانتظار مراجعتك`,gw('قرارات مبدئية من اقتراح الذكاء الاصطناعي: اقرئيها وعدّلي ثم اعتمدي.','قرارات مبدئية من اقتراح الذكاء الاصطناعي: اقرأها وعدّل ثم اعتمد.'),gw('راجعي','راجع'),{tab:'recs',st:'wait'}]);
   if(cnt.ok)T.push(['sky','i-mail',`${arN(cnt.ok,'تقييم معتمد واحد','تقييمان معتمدان','تقييمات معتمدة','تقييماً معتمداً')} بانتظار الإرسال`,'معتمدة ولم تُرسل للطلاب بعد.',gw('أرسلي','أرسل'),{tab:'recs',st:'ok'}]);
@@ -2782,6 +2846,8 @@ function renderHome(){
   $('#h-todo').innerHTML=T.length?T.map(([c,i,a,b,l,o])=>`<li><span class="dot t-${c}"><svg aria-hidden="true"><use href="#${i}"/></svg></span><p>${esc(a)}<small>${esc(b)}</small></p><button type="button" class="btn" data-hgo="${go(o)}">${esc(l)}</button></li>`).join(''):'<li><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span><p>لا مهام معلّقة الآن.<small>كل شيء محدَّث.</small></p></li>';
 }
 $('#v-home').addEventListener('click',async e=>{
+  const h=e.target.closest('[data-hros]');
+  if(h){const c=L.classes.find(x=>x.id===h.dataset.hros);if(c){openRoster(c);if(h.dataset.hq&&!$('#ros-view').hidden){$('#ros-q').value=h.dataset.hq;renderRos()}}return}
   const b=e.target.closest('[data-hgo]');
   if(b){let o={};try{o=JSON.parse(b.dataset.hgo)}catch{}if(o.open){const r=L.records.find(x=>x.id===o.open);if(r)await openRecord(r);return}LIBGO=o;location.hash='#library';return}
 });
