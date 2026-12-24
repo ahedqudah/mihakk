@@ -303,6 +303,16 @@ input[type=checkbox]{accent-color:var(--ink)}
 .bq{margin:8px 0 0}
 .bq0{color:var(--red)}
 .doc .ans{line-height:1.85}
+.doc .wq{margin:16px 0 6px}.doc .wq b{display:inline-block;min-width:22px}
+.doc .wl i{display:block;height:30px;border-bottom:1px dotted #777}
+.doc .wo{list-style:none;padding:0;margin:4px 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.doc .bl{display:inline-block;min-width:110px;border-bottom:1px solid #333;margin:0 4px}
+.doc .tf{white-space:nowrap;width:1%}
+.doc .mt td{height:30px}.doc .mt .lt{width:42px;text-align:center}
+.doc .stu td{height:30px;width:30%}
+.doc .ext{border:1.5px dashed #555;border-radius:8px;padding:6px 12px;margin-top:18px}
+.doc .vt th{width:1%;white-space:nowrap}
+#ws-key{margin-top:18px}
 .doc .ans p{margin:6px 0}
 .doc ol{margin:4px 0;padding-inline-start:22px}
 .doc .ans table{width:100%}
@@ -752,6 +762,57 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
   <p class="hint" id="sv-hint" hidden>اكتب داخل الحل مباشرة لتعديل أي جملة قبل الطباعة.</p>
 </section>
 
+<section id="v-ws" class="view" hidden>
+  <h1>أوراق العمل</h1>
+  <p class="lead">اكتب موضوع الدرس والمعايير، فتُكتب ورقة عمل جاهزة للطباعة: أنشطة وأسئلة متدرجة من النجاح إلى الامتياز، ومعها ورقة إجابات للمعلم. راجعها وعدّل عليها قبل توزيعها.</p>
+  <p class="note ai-note"><b>كتابة أوراق العمل بالذكاء الاصطناعي غير متاحة الآن.</b></p>
+  <div class="cols">
+    <div>
+      <h2>الدرس</h2>
+      <div class="g2">
+        <div><label for="ws-unit">الوحدة</label><input id="ws-unit" data-wf="unit" placeholder="مثال: الوحدة 1 — جسم الإنسان"></div>
+        <div><label for="ws-topic">موضوع الدرس</label><input id="ws-topic" data-wf="topic" placeholder="مثال: تركيب القلب ووظيفته"></div>
+        <div><label for="ws-sector">التخصص</label><input id="ws-sector" data-wf="sector" list="sectors"></div>
+        <div><label for="ws-level">المستوى</label><input id="ws-level" data-wf="level" list="levels"></div>
+      </div>
+      <label class="drop" for="ws-in" id="ws-drop"><b>مادة الدرس (اختياري): أفلت الملف هنا أو اضغط للاختيار</b><span>عرض PowerPoint، ‏PDF، ‏Word، أو صور من الكتاب</span></label>
+      <input type="file" id="ws-in" multiple accept=".pdf,.docx,.pptx,.txt,.md,image/jpeg,image/png,image/webp" class="vh">
+      <ul id="ws-files" class="flist"></ul>
+      <label for="ws-src">أو الصق مادة الدرس (اختياري)</label>
+      <textarea id="ws-src" data-wf="src" rows="4" placeholder="الصق هنا شرح الدرس أو نقاطه الرئيسية."></textarea>
+    </div>
+    <div>
+      <h2>المعايير والأسئلة</h2>
+      <label for="ws-pre">وحدة جاهزة</label>
+      <select id="ws-pre"></select>
+      <label for="ws-crit">المعايير التي تتدرّب عليها الورقة</label>
+      <textarea id="ws-crit" data-wf="crit" rows="5" placeholder="A.P1 اشرح …&#10;A.M1 حلّل …&#10;A.D1 قيّم …"></textarea>
+      <div class="row"><button type="button" class="btn" id="ws-take">خذ المعايير من مساحة التقييم</button></div>
+      <label>مستوى الأسئلة</label>
+      <div class="seg" role="group" aria-label="مستوى الأسئلة" id="ws-band"><button type="button" data-v="all">متدرجة: نجاح ثم استحقاق ثم امتياز</button><button type="button" data-v="P">نجاح فقط</button></div>
+      <label>عدد الأنشطة</label>
+      <div class="seg" role="group" aria-label="عدد الأنشطة" id="ws-count"><button type="button" data-v="4">4</button><button type="button" data-v="6">6</button><button type="button" data-v="8">8</button></div>
+      <label>وقت الورقة</label>
+      <div class="seg" role="group" aria-label="وقت الورقة" id="ws-time"><button type="button" data-v="20">20 دقيقة</button><button type="button" data-v="45">حصة</button><button type="button" data-v="90">حصتان</button></div>
+      <label>لغة الورقة</label>
+      <div class="seg" role="group" aria-label="لغة الورقة" id="ws-lang"><button type="button" data-v="auto">نفس لغة المعايير</button><button type="button" data-v="ar">العربية</button><button type="button" data-v="en">English</button></div>
+      <label for="ws-note">ملاحظة (اختياري)</label>
+      <textarea id="ws-note" data-wf="note" rows="2" placeholder="مثال: الصف العاشر، مستوى متوسط، أضف نشاطاً جماعياً"></textarea>
+      <div class="row"><button type="button" class="btn red" id="ws-go">اعمل ورقة العمل</button></div>
+      <div class="run" id="rb-ws" hidden><span class="dot"></span><span class="msg"></span><span class="t lat"></span><button type="button">إيقاف</button></div>
+      <p class="note">ورقة العمل للتدريب داخل الصف قبل الواجب، وليست الواجب المقيَّم نفسه.</p>
+    </div>
+  </div>
+  <div class="paper doc" id="ws-paper" contenteditable="true" spellcheck="false" aria-label="ورقة العمل (يمكنك تعديلها مباشرة)" hidden></div>
+  <div class="row" id="ws-acts" hidden>
+    <button type="button" class="btn ink" id="ws-print">اطبع ورقة الطالب / احفظ PDF</button>
+    <button type="button" class="btn" id="ws-pkey">اطبع الإجابات للمعلم</button>
+    <button type="button" class="btn" id="ws-copy">انسخ لـ Word</button>
+  </div>
+  <p class="hint" id="ws-hint" hidden>اكتب داخل الورقة مباشرة لتعديل أي سؤال قبل الطباعة. ورقة الإجابات تحتها.</p>
+  <div class="paper doc" id="ws-key" contenteditable="true" spellcheck="false" aria-label="ورقة الإجابات للمعلم (يمكنك تعديلها مباشرة)" hidden></div>
+</section>
+
 <section id="v-brief" class="view" hidden>
   <h1>مولّد الواجبات</h1>
   <p class="lead">اكتب الوحدة والمعايير، فيكتب الذكاء الاصطناعي واجباً كاملاً (موجز مهمة Assignment Brief): سيناريو مهني من بيئة الأردن، ومهام مرتبطة بكل معيار، وما يجب تسليمه. راجعه وعدّل عليه قبل توزيعه.</p>
@@ -1119,7 +1180,7 @@ function runBox(el){
     stop(){clearInterval(iv);t.textContent='';stop.hidden=true;if(el.dataset.s==='busy'){el.dataset.s='ok';msg.textContent=''}}
   };
 }
-const RB={crit:runBox($('#rb-crit')),link:runBox($('#rb-link')),rec:runBox($('#rb-rec')),unp:runBox($('#rb-unp')),x:runBox($('#rb-x')),m:runBox($('#rb-m')),br:runBox($('#rb-br')),biv:runBox($('#rb-biv')),bt:runBox($('#rb-bt')),sv:runBox($('#rb-sv'))};
+const RB={crit:runBox($('#rb-crit')),link:runBox($('#rb-link')),rec:runBox($('#rb-rec')),unp:runBox($('#rb-unp')),x:runBox($('#rb-x')),m:runBox($('#rb-m')),br:runBox($('#rb-br')),biv:runBox($('#rb-biv')),bt:runBox($('#rb-bt')),sv:runBox($('#rb-sv')),ws:runBox($('#rb-ws'))};
 async function copy(text,html){
   try{
     if(html&&window.ClipboardItem&&navigator.clipboard?.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})])}
@@ -1355,6 +1416,41 @@ Rules:
 - Never present invented statistics, laws, studies or web addresses as real; if a figure helps, say it is an example.
 - Do not mention artificial intelligence.
 - If the text and images are not an assignment brief, reply {"error":"not_brief"}.`,
+ws:f=>`You are an experienced BTEC teacher at a school in Jordan. Write a classroom worksheet that learners complete in class, so they practise what the unit's assessment criteria need before they do the assignment.
+Sector and level: ${[f.sector,f.level].filter(Boolean).join(' — ')||'not given'}
+Unit: ${f.unit||'not given'}
+Lesson topic: ${f.topic||'not given: infer it from the criteria and the material'}
+Criteria the worksheet prepares for:
+${String(f.crit||'').trim()||'none given: base the worksheet on the lesson topic'}
+Lesson material${f.imgs?' (some or all of it is in the attached images)':''}:
+<<<
+${String(f.src||'none').slice(0,60000)}
+>>>
+Levels: ${f.band==='P'?'Pass level only (recall, identify, describe, explain simply). Use one or two sections, all with band "P".':'graded sections: Pass first (recall, describe, explain), then Merit (analyse, compare, discuss), then Distinction (evaluate, justify, recommend). Leave out a level only when the criteria have no criterion at that level.'}
+About ${f.count} activities in total, which learners can finish in about ${f.time} minutes.
+Language of the worksheet: ${{ar:'Modern Standard Arabic',en:'English'}[f.lang]||'the language of the criteria; if unclear, Modern Standard Arabic'}. Write everything in that language, except "notes", which is always in Arabic.
+Teacher's note: ${String(f.note||'').trim()||'none'}.
+Reply with only JSON:
+{"title":"","objectives":[""],"vocab":[{"term":"","meaning":""}],"sections":[{"band":"P","criteria":[""],"title":"","activities":[{"type":"","q":"","options":[""],"items":[""],"pairs":[{"a":"","b":""}],"cols":[""],"rows":0,"lines":0,"answer":""}]}],"extension":"","notes":[""]}
+Rules:
+- title: a short worksheet title about the lesson topic.
+- objectives: 2 to 4 short points completing "By the end of this worksheet you will be able to".
+- vocab: 0 to 6 key terms with a one-line meaning. When the worksheet is in Arabic and the subject uses English terms, add the English term in parentheses.
+- sections: in order P, M, D. band: "P", "M" or "D". criteria: the codes this section practises, exactly as given. title: a short heading for the section, without the level name.
+- Activity types and the fields each one uses:
+  "mcq": q, and 3 or 4 options; answer: the correct option's text.
+  "tf": q (an instruction), and items: 3 to 5 statements; answer: which are true and which false, with a short correction for each false one.
+  "fill": q, and items: 3 to 5 sentences with "____" for each blank; answer: the missing words in order.
+  "match": q, and pairs: 3 to 6 items, a = the term, b = its correct match (the site shuffles column b); answer: "".
+  "table": q, cols: 2 to 4 column headings, and either items: the labels of the first column, or rows: the number of empty rows (2 to 6); answer: what goes in the table.
+  "short": q, lines 2 to 4. "long": q, lines 6 to 12. "case": q begins with a short realistic scenario from Jordan (2 to 4 sentences) and then asks the question, lines 4 to 10. answer: a model answer.
+- Mix the types. Pass sections suit mcq, tf, fill, match and short. Merit and Distinction sections suit short, long, case and table, and their questions use the command verb of their criteria.
+- Every question must be clear for learners at this level and answerable from the lesson topic and material.
+- extension: one optional challenge for learners who finish early, or "".
+- notes: 0 to 3 short points in Arabic for the teacher (timing, resources, pair or group work).
+- A worksheet practises skills. Do not copy an assessed assignment task: BTEC requires assessed evidence to be the learner's own unaided work.
+- Never present invented statistics, laws, studies or web addresses as real.
+- Do not mention artificial intelligence.`,
 biv:src=>`You are an experienced BTEC internal verifier at a school in Jordan. Check this assignment brief before it is issued to learners.
 BRIEF (Arabic or English):
 <<<
@@ -1514,10 +1610,10 @@ function nearQuote(text,q){
 }
 
 /* ---------- routing & steps ---------- */
-const VIEWS=['home','assess','batch','solve','unpack','brief','library','pdf','about'];
-const NAVG={home:'home',assess:'assess',batch:'assess',solve:'brief',brief:'brief',unpack:'brief',library:'library',pdf:'pdf',about:'pdf'};
+const VIEWS=['home','assess','batch','solve','ws','unpack','brief','library','pdf','about'];
+const NAVG={home:'home',assess:'assess',batch:'assess',solve:'brief',ws:'brief',brief:'brief',unpack:'brief',library:'library',pdf:'pdf',about:'pdf'};
 function subnav(v){
-  const G=NAVG[v],T=G==='assess'?[['assess',gw('طالبة واحدة','طالب واحد'),'i-user'],['batch','صف كامل','i-users']]:G==='brief'?[['solve','حلّ واجب','i-doc'],['brief','مولّد الواجبات','i-pen'],['unpack','مفكك المعايير','i-spark']]:G==='pdf'?[['pdf','أدوات PDF','i-doc'],['about','كيف يعمل وأسئلة','i-star'],['privacy.html','الخصوصية والشروط','i-shield']]:null;
+  const G=NAVG[v],T=G==='assess'?[['assess',gw('طالبة واحدة','طالب واحد'),'i-user'],['batch','صف كامل','i-users']]:G==='brief'?[['solve','حلّ واجب','i-doc'],['brief','مولّد الواجبات','i-pen'],['ws','أوراق العمل','i-book'],['unpack','مفكك المعايير','i-spark']]:G==='pdf'?[['pdf','أدوات PDF','i-doc'],['about','كيف يعمل وأسئلة','i-star'],['privacy.html','الخصوصية والشروط','i-shield']]:null;
   const el=$('#subnav');el.hidden=!T;el.innerHTML=T?T.map(([h,x,i])=>`<a href="${h.includes('.')?h:'#'+h}"${h===v?' aria-current="page"':''}><svg aria-hidden="true"><use href="#${i}"/></svg>${esc(x)}</a>`).join(''):'';
 }
 function route(){
@@ -1525,7 +1621,7 @@ function route(){
   for(const x of VIEWS)$('#v-'+x).hidden=x!==v;
   $$('nav a').forEach(a=>a.dataset.g===NAVG[v]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   subnav(v);if(v==='home')renderHome();
-  if(v==='assess')renderAssess();if(v==='library')renderLib();if(v==='brief')renderBrief();if(v==='solve')renderSolve();if(v==='batch')renderBatch();
+  if(v==='assess')renderAssess();if(v==='library')renderLib();if(v==='brief')renderBrief();if(v==='solve')renderSolve();if(v==='ws')renderWS();if(v==='batch')renderBatch();
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 function goStep(s){S.step=s;renderStep();save()}
@@ -1787,14 +1883,14 @@ let SV=(()=>{const x=ls.get(KSV);const o=x&&typeof x==='object'?{...SV0(),...x}:
 function saveSV(){if(!ls.set(KSV,SV))toast('تعذّر حفظ الحل على هذا الجهاز.')}
 const SVLV={D:'امتياز: يحقق كل معايير النجاح والاستحقاق والامتياز.',M:'استحقاق: يحقق معايير النجاح والاستحقاق فقط.',P:'نجاح: يحقق معايير النجاح فقط، بالحد المقبول.'};
 async function shrinkImg(f){if(!f||f.size<1500000||!window.createImageBitmap)return f;try{const b=await createImageBitmap(f),k=Math.min(1,1800/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(x=>r(x||f),'image/jpeg',.85))}catch{return f}}
-async function addSolveFiles(list){
-  for(const f of list){
-    const id=uid(),ext=extOf(f.name),e={id,name:f.name,kind:'busy',text:'',n:0,note:''};SV.files.push(e);renderSVFiles();
+/* يقرأ ملف مادة (واجب أو درس) إلى نص، أو إلى صور إذا كان صورة أو PDF ممسوحاً ضوئياً */
+async function readSrcFile(f,e,IMG){
+    const id=e.id,ext=extOf(f.name);
     try{
-      if(IMG_EXT.includes(ext)||/^image\//.test(f.type)){e.kind='img';SVIMG.set(id,[f])}
+      if(IMG_EXT.includes(ext)||/^image\//.test(f.type)){e.kind='img';IMG.set(id,[f])}
       else if(ext==='pdf'){
         const doc=await pdfDoc(await f.arrayBuffer()),pg=await pdfPages(doc);e.n=doc.numPages;e.text=pg.join('\n\n');e.kind='text';
-        if(e.text.replace(/\s/g,'').length<40*doc.numPages){e.kind='scan';e.text='';const a=[];for(let i=1;i<=Math.min(doc.numPages,10);i++)a.push(await pageImage(doc,i));SVIMG.set(id,a)}
+        if(e.text.replace(/\s/g,'').length<40*doc.numPages){e.kind='scan';e.text='';const a=[];for(let i=1;i<=Math.min(doc.numPages,10);i++)a.push(await pageImage(doc,i));IMG.set(id,a)}
       }
       else if(ext==='docx'){e.text=await docxText(await f.arrayBuffer());e.kind='text'}
       else if(ext==='pptx'){const p=await pptxPages(await f.arrayBuffer());e.n=p.length;e.text=p.join('\n\n');e.kind='text'}
@@ -1802,14 +1898,16 @@ async function addSolveFiles(list){
       else{e.kind='bad';e.note=ext==='doc'||ext==='ppt'?'صيغة قديمة: احفظ الملف بصيغة docx أو pptx':'نوع ملف غير مدعوم'}
       if(e.kind==='text'&&!e.text.trim()){e.kind='bad';e.note='الملف بلا نص قابل للقراءة'}
     }catch{e.kind='bad';e.note='تعذّرت قراءة الملف'}
-    renderSVFiles();saveSV();
-  }
 }
-function renderSVFiles(){
-  $('#sv-files').innerHTML=SV.files.map(f=>{
-    const lost=(f.kind==='img'||f.kind==='scan')&&!SVIMG.has(f.id);
+async function addSolveFiles(list){
+  for(const f of list){const e={id:uid(),name:f.name,kind:'busy',text:'',n:0,note:''};SV.files.push(e);renderSVFiles();await readSrcFile(f,e,SVIMG);renderSVFiles();saveSV()}
+}
+function renderSVFiles(){$('#sv-files').innerHTML=filesHTML(SV.files,SVIMG,'data-svrm')}
+function filesHTML(files,IMG,rm){
+  return files.map(f=>{
+    const lost=(f.kind==='img'||f.kind==='scan')&&!IMG.has(f.id);
     const info=f.kind==='busy'?'جارٍ القراءة…':f.kind==='bad'?f.note:f.kind==='img'?'صورة':f.kind==='scan'?`ممسوح ضوئياً، يُرسل كصور (${arN(Math.min(f.n,10),'صفحة واحدة','صفحتان','صفحات','صفحة')})`:`${words(f.text)} كلمة`;
-    return `<li><div class="fi"><b>${esc(f.name)}</b><span>${esc(info)}</span>${lost?'<span class="warn">الصور لم تعد محمّلة؛ أعد رفع الملف.</span>':''}</div><button type="button" class="btn x" data-svrm="${esc(f.id)}" aria-label="أزل ${esc(f.name)}">×</button></li>`;
+    return `<li><div class="fi"><b>${esc(f.name)}</b><span>${esc(info)}</span>${lost?'<span class="warn">الصور لم تعد محمّلة؛ أعد رفع الملف.</span>':''}</div><button type="button" class="btn x" ${rm}="${esc(f.id)}" aria-label="أزل ${esc(f.name)}">×</button></li>`;
   }).join('');
 }
 function normSolve(r){const o=x=>String(x??'').trim();return{title:o(r?.title),tasks:(Array.isArray(r?.tasks)?r.tasks:[]).map(t=>({title:o(t?.title),criteria:arr(t?.criteria),answer:o(t?.answer),assessor:o(t?.assessor)})).filter(t=>t.answer),criteria:(Array.isArray(r?.criteria)?r.criteria:[]).map(c=>({code:o(c?.code),text:o(c?.text),where:o(c?.where)})).filter(c=>c.code||c.text),notes:arr(r?.notes),lv:SV.lv}}
@@ -1873,6 +1971,81 @@ $('#sv-go').onclick=async()=>{
 $('#sv-print').onclick=()=>printDoc($('#sv-paper').innerHTML,`حل نموذجي - ${SV.out?.title||''}`);
 $('#sv-copy').onclick=()=>{const p=$('#sv-paper');copy(p.innerText,`<div dir="rtl" style="font-family:Arial,sans-serif">${p.innerHTML}</div>`)};
 $('#sv-use').onclick=async()=>{const o=SV.out,c=(o?.criteria||[]).filter(x=>x.code&&x.text);if(!c.length){toast('لا معايير في الحل.');return}if(await replaceCriteria(c.map(x=>({id:uid(),code:x.code,text:x.text})),{assign:o.title})){S.step='crit';save();location.hash='#assess';toast('نُقلت معايير الواجب إلى مساحة التقييم.')}};
+
+/* ---------- أوراق العمل: ورقة تدريب للطلاب مع إجابات للمعلم ---------- */
+const KWS='mihakk.ws.v1',WSIMG=new Map();
+const WS0=()=>({f:{unit:'',topic:'',sector:'',level:'',src:'',crit:'',note:'',band:'all',count:'6',time:'45',lang:'auto'},files:[],out:null,html:'',khtml:'',edited:false});
+let WS=(()=>{const x=ls.get(KWS),o=WS0();if(x&&typeof x==='object'){Object.assign(o,x);o.f={...WS0().f,...(x.f||{})}}o.files=(Array.isArray(o.files)?o.files:[]).filter(f=>f&&f.kind!=='busy');return o})();
+function saveWS(){if(!ls.set(KWS,WS))toast('تعذّر حفظ ورقة العمل على هذا الجهاز. جرّب ملف درس أصغر.')}
+const WSTYPES=['mcq','tf','fill','match','table','short','long','case'];
+function normWS(r){
+  const o=x=>String(x??'').trim(),n=(x,a,b,d)=>{x=parseInt(x,10);return isNaN(x)?d:Math.max(a,Math.min(b,x))};
+  const acts=a=>(Array.isArray(a)?a:[]).map(x=>{const type=WSTYPES.includes(o(x?.type))?o(x.type):'short';return{type,q:o(x?.q),options:arr(x?.options),items:arr(x?.items),pairs:(Array.isArray(x?.pairs)?x.pairs:[]).map(p=>({a:o(p?.a),b:o(p?.b)})).filter(p=>p.a&&p.b),cols:arr(x?.cols),rows:n(x?.rows,0,8,0),lines:n(x?.lines,1,14,type==='long'?8:type==='case'?6:3),answer:o(x?.answer)}}).filter(x=>x.q||x.items.length||x.pairs.length);
+  const sec=(Array.isArray(r?.sections)?r.sections:[]).map(s=>({band:['P','M','D'].includes(o(s?.band))?o(s.band):'',criteria:arr(s?.criteria),title:o(s?.title),activities:acts(s?.activities)})).filter(s=>s.activities.length);
+  return{title:o(r?.title),objectives:arr(r?.objectives),vocab:(Array.isArray(r?.vocab)?r.vocab:[]).map(v=>({term:o(v?.term),meaning:o(v?.meaning)})).filter(v=>v.term),sections:sec,extension:o(r?.extension),notes:arr(r?.notes)};
+}
+const wsEn=o=>{const s=JSON.stringify([o.title,o.objectives,o.sections.map(x=>x.activities.map(a=>a.q))]);return(s.match(/[A-Za-z]/g)||[]).length>(s.match(/[\u0600-\u06FF]/g)||[]).length};
+const WSL={ar:{name:'الاسم',cls:'الصف',date:'التاريخ',unit:'الوحدة',topic:'الموضوع',obj:'في نهاية هذه الورقة ستكون قادراً على:',vocab:'مصطلحات مهمة',term:'المصطلح',mean:'المعنى',ext:'تحدٍّ إضافي (لمن ينهي مبكراً)',T:'صح',F:'خطأ',sec:'القسم',band:{P:'مستوى النجاح',M:'مستوى الاستحقاق',D:'مستوى الامتياز'},let:['أ','ب','ج','د','هـ','و'],mw:'اكتب الحرف المناسب',key:'الإجابات'},en:{name:'Name',cls:'Class',date:'Date',unit:'Unit',topic:'Topic',obj:'By the end of this worksheet you will be able to:',vocab:'Key terms',term:'Term',mean:'Meaning',ext:'Extension task (if you finish early)',T:'True',F:'False',sec:'Section',band:{P:'Pass',M:'Merit',D:'Distinction'},let:['A','B','C','D','E','F'],mw:'Write the letter',key:'Answers'}};
+/* ترتيب ثابت لعمود المطابقة (لا يتغيّر عند إعادة العرض) ولا يطابق الترتيب الصحيح */
+function wsShuffle(n,seed){const a=[...Array(n).keys()];let s=seed*9301+49297;for(let i=n-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(n>1&&a.every((x,i)=>x===i))a.push(a.shift());return a}
+function wsAct(a,k,T){
+  const L=T.let,q=`<p class="wq"><b>${k}.</b> ${esc(a.q)}</p>`,lines=n=>`<div class="wl">${'<i></i>'.repeat(n)}</div>`;
+  if(a.type==='mcq'&&a.options.length)return q+`<ul class="wo">${a.options.map((x,i)=>`<li>☐ ${L[i]||i+1}) ${esc(x)}</li>`).join('')}</ul>`;
+  if(a.type==='tf'&&a.items.length)return q+`<table ${TB}><tbody>${a.items.map((x,i)=>`<tr><td>${i+1}. ${esc(x)}</td><td class="tf">☐ ${T.T} &nbsp; ☐ ${T.F}</td></tr>`).join('')}</tbody></table>`;
+  if(a.type==='fill'&&a.items.length)return q+`<ol>${a.items.map(x=>`<li>${esc(x).replace(/_{2,}|…{2,}|\.{4,}/g,'<span class="bl"></span>')}</li>`).join('')}</ol>`;
+  if(a.type==='match'&&a.pairs.length){const s=wsShuffle(a.pairs.length,k);return q.replace('</p>',` <small>(${T.mw})</small></p>`)+`<table class="mt" ${TB}><tbody>${a.pairs.map((p,i)=>`<tr><td>${i+1}. ${esc(p.a)}</td><td class="lt"></td><td>${L[i]||i+1}) ${esc(a.pairs[s[i]].b)}</td></tr>`).join('')}</tbody></table>`}
+  if(a.type==='table'&&a.cols.length){const body=a.items.length?a.items.map(x=>`<tr><td><b>${esc(x)}</b></td>${'<td></td>'.repeat(Math.max(1,a.cols.length-1))}</tr>`):Array.from({length:a.rows||3},()=>`<tr>${'<td></td>'.repeat(a.cols.length)}</tr>`);return q+`<table class="mt" ${TB}><thead><tr>${a.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${body.join('')}</tbody></table>`}
+  return q+(a.items.length?`<ul>${a.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+lines(a.lines);
+}
+function wsKey(a,k,T){
+  let x=a.answer;
+  if(a.type==='match'&&a.pairs.length){const s=wsShuffle(a.pairs.length,k);x=a.pairs.map((p,i)=>`${i+1} - ${T.let[s.indexOf(i)]||s.indexOf(i)+1}`).join('، ')}
+  return `<p class="wq"><b>${k}.</b> ${esc(a.q.length>110?a.q.slice(0,108)+'…':a.q)}</p><div class="ans">${x?mdHTML(x):'—'}</div>`;
+}
+function wsParts(){
+  const o=WS.out;if(!o)return['',''];const f=WS.f,en=wsEn(o),T=WSL[en?'en':'ar'],D=en?' dir="ltr"':'';
+  let k=0;const secs=o.sections.map((s,i)=>{const h=`${T.sec} ${i+1}${s.band?` — ${T.band[s.band]}`:''}${s.title?`: ${s.title}`:''}`;return `<h4>${esc(h)}${s.criteria.length?` <small class="lat">(${esc(s.criteria.join(' · '))})</small>`:''}</h4>${s.activities.map(a=>wsAct(a,++k,T)).join('')}`}).join('');
+  k=0;const keys=o.sections.map((s,i)=>`<h4>${esc(`${T.sec} ${i+1}${s.band?` — ${T.band[s.band]}`:''}`)}</h4>${s.activities.map(a=>wsKey(a,++k,T)).join('')}`).join('');
+  const stu=`<table class="stu" ${TB}><tr><th>${T.name}</th><td></td><th>${T.cls}</th><td></td><th>${T.date}</th><td></td></tr>${f.unit||f.topic?`<tr><th>${T.unit}</th><td colspan="2">${esc(f.unit)}</td><th>${T.topic}</th><td colspan="2">${esc(f.topic||o.title)}</td></tr>`:''}</table>`;
+  const sheet=`${docHead('ورقة عمل','Worksheet')}<div${D}>${o.title?`<h4>${esc(o.title)}</h4>`:''}${stu}${o.objectives.length?`<p><b>${T.obj}</b></p>${lis(o.objectives)}`:''}${o.vocab.length?`<h4>${T.vocab}</h4><table class="vt" ${TB}><tbody>${o.vocab.map(v=>`<tr><th>${esc(v.term)}</th><td>${esc(v.meaning)}</td></tr>`).join('')}</tbody></table>`:''}${secs}${o.extension?`<div class="ext"><p><b>${T.ext}</b></p><p>${esc(o.extension)}</p>${'<div class="wl">'+'<i></i>'.repeat(4)+'</div>'}</div>`:''}</div>`;
+  const key=`${docHead('إجابات ورقة العمل — للمعلم','Answer Key')}${kvTable([['الورقة',o.title||f.topic],['الوحدة',f.unit]])}<div${D}>${keys}</div>${o.notes.length?`<h4>ملاحظات للمعلم</h4>${lis(o.notes)}`:''}<p class="fine">راجع الأسئلة والإجابات وعدّل عليها قبل توزيع الورقة.</p>`;
+  return[sheet,key];
+}
+function renderWSFiles(){$('#ws-files').innerHTML=filesHTML(WS.files,WSIMG,'data-wsrm')}
+function renderWS(){
+  const f=WS.f;$$('#v-ws [data-wf]').forEach(el=>{if(document.activeElement!==el)el.value=f[el.dataset.wf]||''});
+  for(const k of['band','count','time','lang'])$$(`#ws-${k} button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(f[k])));
+  if(!$('#ws-pre').options.length)$('#ws-pre').innerHTML='<option value="">— اختر وحدة لتعبئة المعايير —</option>'+PRESETS.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');
+  renderWSFiles();
+  const has=!!WS.out;for(const id of['ws-acts','ws-paper','ws-hint','ws-key'])$('#'+id).hidden=!has;
+  if(has){if(!WS.html||!WS.khtml){const[a,b]=wsParts();WS.html=WS.html||a;WS.khtml=WS.khtml||b}if($('#ws-paper').innerHTML!==WS.html)$('#ws-paper').innerHTML=WS.html;if($('#ws-key').innerHTML!==WS.khtml)$('#ws-key').innerHTML=WS.khtml}
+  renderSchool();
+}
+$('#v-ws').addEventListener('input',e=>{const k=e.target.dataset?.wf;if(!k)return;WS.f[k]=e.target.value;saveWS()});
+$('#v-ws').addEventListener('click',e=>{const b=e.target.closest('.seg [data-v]');if(!b)return;const k=b.parentElement.id.replace('ws-','');if(!(k in WS.f))return;WS.f[k]=b.dataset.v;renderWS();saveWS()});
+dropZone($('#ws-drop'),$('#ws-in'),async fs=>{for(const f of fs){const e={id:uid(),name:f.name,kind:'busy',text:'',n:0,note:''};WS.files.push(e);renderWSFiles();await readSrcFile(f,e,WSIMG);renderWSFiles();saveWS()}});
+$('#ws-files').addEventListener('click',e=>{const b=e.target.closest('[data-wsrm]');if(!b)return;const id=b.dataset.wsrm;WS.files=WS.files.filter(f=>f.id!==id);WSIMG.delete(id);renderWSFiles();saveWS()});
+$('#ws-pre').onchange=e=>{const p=PRESETS[+e.target.value];if(!p)return;const f=WS.f;f.crit=p.criteria.map(c=>`${c.code} ${c.text}`).join('\n');for(const k of['sector','level','unit'])if(p.meta?.[k])f[k]=p.meta[k];e.target.value='';renderWS();saveWS();toast(`أُخذت معايير ${p.name}.`)};
+$('#ws-take').onclick=()=>{if(!S.criteria.length){toast('لا معايير في مساحة التقييم بعد.');return}const f=WS.f;f.crit=S.criteria.map(c=>`${c.code} ${c.text}`).join('\n');for(const k of['sector','level','unit'])if(!f[k])f[k]=S.meta[k]||'';renderWS();saveWS();toast('أُخذت المعايير من مساحة التقييم.')};
+$('#ws-paper').addEventListener('input',()=>{WS.html=$('#ws-paper').innerHTML;WS.edited=true;saveWS()});
+$('#ws-key').addEventListener('input',()=>{WS.khtml=$('#ws-key').innerHTML;WS.edited=true;saveWS()});
+$('#ws-go').onclick=async()=>{
+  const f=WS.f;if(WS.files.some(x=>x.kind==='busy')){toast('انتظر حتى تنتهي قراءة الملفات.');return}
+  const src=[...WS.files.filter(x=>x.kind==='text').map(x=>`=== ${x.name} ===\n${x.text}`),String(f.src||'').trim()].filter(Boolean).join('\n\n');
+  let imgs=[];for(const x of WS.files)if(WSIMG.has(x.id))imgs.push(...WSIMG.get(x.id));
+  if(!String(f.topic||'').trim()&&!String(f.crit||'').trim()&&!src&&!imgs.length){RB.ws.show('اكتب موضوع الدرس أو المعايير أولاً.','err');$('#ws-topic').focus();return}
+  if(imgs.length>10){toast('تُرسل أول 10 صور فقط.');imgs=imgs.slice(0,10)}
+  if(WS.out&&WS.edited&&!(await confirmBox('ورقة جديدة تمسح تعديلاتك على الورقة الحالية. متابعة؟','اعمل ورقة جديدة')))return;
+  imgs=await Promise.all(imgs.map(shrinkImg));
+  const res=await ask(RB.ws,(s,signal,box)=>{box.text('يكتب ورقة العمل…');return s.json(P.ws({...f,src,imgs:imgs.length}),{signal,images:imgs,onText:({text})=>box.text(`يكتب ورقة العمل… ${text.length} حرف`)})});
+  if(!res)return;const o=normWS(res);
+  if(!o.sections.length){RB.ws.show('وصل رد ناقص. اضغط الزر مرة أخرى.','err');return}
+  WS.out=o;WS.edited=false;[WS.html,WS.khtml]=wsParts();renderWS();saveWS();RB.ws.show('جاهزة. راجعها وعدّل عليها مباشرة قبل الطباعة.');
+  $('#ws-paper').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+};
+$('#ws-print').onclick=()=>printDoc($('#ws-paper').innerHTML,`ورقة عمل - ${WS.out?.title||WS.f.topic||''}`);
+$('#ws-pkey').onclick=()=>printDoc($('#ws-key').innerHTML,`إجابات ورقة العمل - ${WS.out?.title||WS.f.topic||''}`);
+$('#ws-copy').onclick=()=>{const p=$('#ws-paper');copy(p.innerText,`<div dir="rtl" style="font-family:Arial,sans-serif">${p.innerHTML}</div>`)};
 
 /* ---------- adopt suggestions ---------- */
 /* قرارات مبدئية: اقتراح «محقق» = محقق، وغير ذلك = غير محقق، ويبقى قرار المعلم اليدوي كما هو */
