@@ -226,6 +226,11 @@ h2.sep{margin-top:48px;padding-top:24px;border-top:3px solid var(--ink)}
 .gguide span{flex:1;display:flex;flex-direction:column;font-size:14px;color:var(--mut);line-height:1.5}
 .gguide b{color:var(--ink);font-size:15px}
 .gguide i{font-style:normal;color:var(--mut)}
+.gstory{display:flex;gap:14px;align-items:flex-start;margin:22px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
+.gs-stone{width:42px;height:42px;flex:none;margin-top:2px}
+.gstory h2{font-size:16px;line-height:1.4;margin:0 0 4px}
+.gstory p{font-size:13.5px;line-height:1.8;color:var(--mut);margin:0 0 6px}
+.gstory p:last-child{margin:0}
 .gmsg{min-height:1.6em;margin:12px 0 0;color:var(--red);font-weight:500}
 .gbox .row .btn{width:auto;flex:1;margin-top:0}
 .gbox.rf input{font-size:16px;letter-spacing:0;text-align:start;text-transform:none}
@@ -641,6 +646,14 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
     <div id="g-reqbox" hidden><p class="gsep">ما عندك كود؟</p><button type="button" class="btn" id="g-req" style="width:100%">اطلب كوداً</button></div>
     <p class="hint" id="g-contact">اطلب كود الدخول من مسؤول المنصة.</p>
     <p class="hint"><a href="privacy.html" target="_blank" rel="noopener">الخصوصية وشروط الاستخدام</a></p>
+    <aside class="gstory" aria-labelledby="gs-t">
+      <svg class="gs-stone" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="7" width="42" height="34" rx="11" fill="#151515" stroke="var(--line2)"/><path d="M15 31 33 20" stroke="var(--red)" stroke-width="3.4" stroke-linecap="round"/><path d="M19 33 30 26.5" stroke="#d99a00" stroke-width="1.6" stroke-linecap="round" opacity=".85"/></svg>
+      <div>
+        <h2 id="gs-t">لماذا «مِحَكّ»؟</h2>
+        <p>المِحَكّ حجر أسود كان الصائغ يحكّ عليه الذهب والفضة، فيعرف من لون الأثر أصالة المعدن وعياره. ومنه صار المِحَكّ اسماً لكل معيار يُقاس عليه الشيء لتظهر قيمته الحقيقية.</p>
+        <p>وهذا ما تفعله المنصة: تضع عمل الطالب على معايير BTEC ليظهر مستواه بوضوح، والحكم الأخير للمعلم. والكسرة الحمراء تحت الميم في الشعار هي أثر الحكّ على الحجر.</p>
+      </div>
+    </aside>
   </form>
   <form class="gbox rf" id="r-form" novalidate hidden>
     <p class="gbrand"><img class="glogo" src="icon.svg" alt="" width="44" height="44"><b>مِحَكّ</b>مساعد تقييم أعمال طلاب البيتك · الأردن</p>
