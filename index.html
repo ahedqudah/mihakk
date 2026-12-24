@@ -377,24 +377,48 @@ footer .by{display:inline-flex;align-items:center;gap:9px}
 footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:.14em;color:#fff;border:1px solid #4d4d4d;border-radius:6px;padding:6px 7px 6px 9px}
 @media(max-width:600px){footer .fbar{justify-content:center}}
 /* home */
-.hello{margin:26px 0 16px}
+.hello{margin:26px 0 18px}
 .hello h1{margin:0}
 .hello p{margin:4px 0 0;color:var(--mut);font-size:16px}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.kpi{display:grid;justify-items:start;align-content:start;gap:6px;text-align:start;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--line2);border-radius:10px;padding:14px 16px;min-height:0}
-.kpi b{font:800 30px/1 Archivo,sans-serif;font-stretch:112%;direction:ltr}
-.kpi span{color:var(--mut);font-size:14px;font-weight:500}
-.kpi.k-wait{border-top-color:var(--gold)}.kpi.k-ok{border-top-color:var(--mint)}.kpi.k-sent{border-top-color:var(--sky)}
-.acards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.acard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;gap:14px;align-items:center;color:inherit;text-decoration:none;position:relative}
-.acard:hover{border-color:var(--ink)}
+.hlay{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+.hmain,.hside{display:grid;gap:16px;min-width:0}
+.hero{padding:22px}
+.eyebrow{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--mut);letter-spacing:.02em}
+.hero h2{margin:0;font-size:22px}
+.hero>p{margin:6px 0 16px;color:var(--mut);font-size:15px;line-height:1.6}
+.hopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hopt{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line2);border-radius:12px;color:inherit;text-decoration:none;background:var(--bg)}
+.hopt:hover,.tool:hover{border-color:var(--ink)}
+.hopt b{display:block;font-size:17px}
+.hopt small{display:block;font-size:13.5px;color:var(--mut);margin-top:2px;line-height:1.5}
+.hopt .go{margin-inline-start:auto;font-size:18px;color:var(--mut)}
+.hopt:hover .go{color:var(--ink)}
+.sech{margin:0 0 10px;font-size:17px}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tool{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none}
+.tool .tile{width:40px;height:40px}
+.tool .tile svg{width:20px;height:20px}
+.tool h3{margin:0;font-size:16px;line-height:1.4}
+.tool p{margin:2px 0 0;color:var(--mut);font-size:13.5px;line-height:1.5}
+.chip{display:inline-block;margin-top:8px;font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+.chip.zero{color:var(--red);border-color:var(--red)}
+.meter{display:grid;gap:13px;margin-top:6px}
+.meter div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;font-size:14px;align-items:baseline}
+.meter b{font-size:14px;white-space:nowrap}
+.meter i{grid-column:1/-1;height:6px;border-radius:99px;background:var(--soft);overflow:hidden}
+.meter i::after{content:"";display:block;height:100%;width:var(--p);background:var(--ink);border-radius:inherit}
+.meter .low b{color:var(--red)}
+.hfoot{margin:14px 0 0;font-size:12.5px;color:var(--mut);line-height:1.6}
+.stl{list-style:none;margin:0;padding:0}
+.stl button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:15px;text-align:start;cursor:pointer}
+.stl li:last-child button{border-bottom:0}
+.stl em{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.stl b{margin-inline-start:auto;font:700 18px/1 Archivo,sans-serif;font-stretch:112%}
+.stl button:hover span{text-decoration:underline}
+.stl .z{color:var(--mut)}
 .tile{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--ink)}
 .tile svg{width:22px;height:22px}
-.acard h3{margin:0;font-size:17px;line-height:1.35}
-.acard p{margin:2px 0 0;color:var(--mut);font-size:13.5px;line-height:1.5}
-.acard .go{position:absolute;inset-inline-end:14px;top:12px;color:var(--mut);font-size:16px}
 .t-cor,.t-sky,.t-gold,.t-mint,.t-lil{background:var(--soft);color:var(--ink)}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
 .card>h2{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:18px}
 .card>h2 small{font-size:13px;color:var(--mut);font-weight:500}
@@ -417,7 +441,8 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
 .todo p{margin:0;flex:1;font-size:15px;line-height:1.5}
 .todo p small{display:block;color:var(--mut);font-size:13px}
 .todo .btn{min-height:34px;padding:2px 12px;font-size:14px;flex:none}
-@media(max-width:900px){.acards,.hgrid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.hlay{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.hopts,.tools{grid-template-columns:minmax(0,1fr)}.hero{padding:18px}}
 /* phone: bottom tab bar */
 @media(max-width:760px){
   .top{flex-wrap:wrap}
@@ -502,11 +527,28 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
 
 <section id="v-home" class="view" hidden>
   <div class="hello"><h1 id="h-hi">أهلاً</h1><p id="h-sum"></p></div>
-  <div class="kpis" id="h-kpi"></div>
-  <div class="acards" id="h-acts"></div>
-  <div class="hgrid">
-    <div class="card"><h2>صفوفك <small id="h-clsn"></small></h2><div id="h-cls"></div></div>
-    <div class="card"><h2>مهام اليوم</h2><ul class="todo" id="h-todo"></ul></div>
+  <div class="hlay">
+    <div class="hmain">
+      <div class="card hero">
+        <p class="eyebrow">التقييم</p>
+        <h2>قيّم أعمال الطلاب</h2>
+        <p>ارفع عمل الطالب والمعايير، فتظهر مواضع الأدلة والعلامة المقترحة لكل معيار، والقرار الأخير لك.</p>
+        <div class="hopts">
+          <a class="hopt" href="#assess"><span class="tile"><svg aria-hidden="true"><use href="#i-user"/></svg></span><span><b>طالب واحد</b><small>عمل واحد بالتفصيل، معياراً معياراً</small></span><span class="go" aria-hidden="true">←</span></a>
+          <a class="hopt" href="#batch"><span class="tile"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span><b>صف كامل</b><small>كل الملفات مرة واحدة، وكل طالب بعلامته المبدئية</small></span><span class="go" aria-hidden="true">←</span></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="sech">الواجبات والدروس</h2>
+        <div class="tools" id="h-tools"></div>
+      </div>
+      <div class="card"><h2>صفوفك <small id="h-clsn"></small></h2><div id="h-cls"></div></div>
+    </div>
+    <aside class="hside">
+      <div class="card" id="h-quota" hidden><h2>رصيد اليوم</h2><div class="meter" id="h-meter"></div><p class="hfoot" id="h-reset"></p></div>
+      <div class="card"><h2>حالة التقييمات</h2><ul class="stl" id="h-kpi"></ul></div>
+      <div class="card"><h2>مهام اليوم</h2><ul class="todo" id="h-todo"></ul></div>
+    </aside>
   </div>
 </section>
 
@@ -748,7 +790,7 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
       <label for="sv-note">ملاحظة لكتابة الحل (اختياري)</label>
       <textarea id="sv-note" rows="2" placeholder="مثال: الطالب متدرّب في صالون تجميل في إربد، أو: حلّ المهمة 2 فقط"></textarea>
       <div class="row"><button type="button" class="btn red" id="sv-go">حلّ الواجب</button></div>
-      <p class="hint bq" data-bq hidden></p>
+      <p class="hint bq" data-bq="brief" hidden></p>
       <div class="run" id="rb-sv" hidden><span class="dot"></span><span class="msg"></span><span class="t lat"></span><button type="button">إيقاف</button></div>
       <p class="note">الحل مرجع للمعلم فقط. لا تعطه للطلاب قبل التسليم: قواعد BTEC تشترط أن يكون عمل الطالب من إنتاجه.</p>
     </div>
@@ -799,6 +841,7 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
       <label for="ws-note">ملاحظة (اختياري)</label>
       <textarea id="ws-note" data-wf="note" rows="2" placeholder="مثال: الصف العاشر، مستوى متوسط، أضف نشاطاً جماعياً"></textarea>
       <div class="row"><button type="button" class="btn red" id="ws-go">اعمل ورقة العمل</button></div>
+      <p class="hint bq" data-bq="ws" hidden></p>
       <div class="run" id="rb-ws" hidden><span class="dot"></span><span class="msg"></span><span class="t lat"></span><button type="button">إيقاف</button></div>
       <p class="note">ورقة العمل للتدريب داخل الصف قبل الواجب، وليست الواجب المقيَّم نفسه.</p>
     </div>
@@ -836,7 +879,7 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
       <label for="br-idea">فكرة أو سياق مهني (اختياري)</label>
       <textarea id="br-idea" data-bf="idea" rows="2" placeholder="مثال: الطالب متدرّب في صالون تجميل في عمّان"></textarea>
       <div class="row"><button type="button" class="btn" id="br-take">خذ المعايير من مساحة التقييم</button><button type="button" class="btn red" id="br-go">اكتب الموجز</button></div>
-      <p class="hint bq" data-bq hidden></p>
+      <p class="hint bq" data-bq="brief" hidden></p>
       <div class="run" id="rb-br" hidden><span class="dot"></span><span class="msg"></span><span class="t lat"></span><button type="button">إيقاف</button></div>
       <div id="sch-br"></div>
     </div>
@@ -982,7 +1025,7 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
     <li class="m-claude"><b>أين تذهب ملفات الطلاب؟</b>تُقرأ داخل المتصفح. لا يُرسل شيء إلى Claude إلا عند ضغطك زر التحليل، ومن حسابك. المكتبة محفوظة على جهازك فقط.</li>
     <li class="m-web"><b>كيف يتم التحليل؟</b>عبر خدمة Gemini من Google، ولكل معلم عدد محدد من التحليلات في اليوم.</li>
     <li class="m-web"><b>ما هو كود الدخول؟</b>لكل معلم كود شخصي يعطيه له مسؤول المنصة، ويعمل على عدد محدود من أجهزته (عادة جهازان). لا تشارك كودك: إذا امتلأ عدد الأجهزة لن يعمل على جهاز جديد.</li>
-    <li class="m-web"><b>كم تحليلاً أستطيع كل يوم؟</b>لكل معلم 27 تحليلاً في اليوم، ويظهر أعلى الصفحة «باقي لك اليوم». كل ضغطة على زر ذكي (استخراج المعايير، الربط، الملاحظات، التفكيك، الموجز) تُحسب تحليلاً واحداً، وعند انتهائها يتوقف التحليل ويتجدد الرصيد الساعة 12 منتصف الليل بتوقيت الأردن. باقي الأدوات بلا حد.</li>
+    <li class="m-web"><b>كم تحليلاً أستطيع كل يوم؟</b>لكل معلم 27 تحليلاً للتقييم في اليوم، ويظهر أعلى الصفحة «باقي لك اليوم». كل ضغطة على زر ذكي (تقييم عمل، استخراج المعايير، الربط، الملاحظات، التفكيك) تُحسب تحليلاً واحداً. وفوقها 3 أوراق عمل في اليوم، و3 لحل الواجب ومولّد الواجبات معاً، ورصيد كل منها يظهر تحت زره. يتجدد الرصيد الساعة 12 منتصف الليل بتوقيت الأردن، وباقي الأدوات بلا حد.</li>
     <li class="m-web"><b>غيّرت جهازي أو مسحت المتصفح</b>اطلب من مسؤول المنصة «تصفير الأجهزة» لكودك، ثم ادخل من جديد.</li>
     <li class="m-web"><b>أين تذهب ملفات الطلاب؟</b>تُقرأ داخل متصفحك. عند ضغط زر التحليل فقط يُرسل النص المستخرج إلى Gemini، وقد تستخدم Google ما يُرسل لتحسين خدماتها، فاحذف الأسماء الكاملة وأي بيانات شخصية. المكتبة محفوظة على جهازك فقط.</li>
     <li><b>كيف تُحسب الدرجة؟</b>من قراراتك على معايير هذه المهمة: نجاح إذا تحققت كل معايير P، واستحقاق إذا تحققت كل P وM، وامتياز إذا تحققت كل P وM وD، وإلا «غير مصنّف».</li>
@@ -1214,9 +1257,11 @@ const AUTH_FAIL=['bad_code','no_code','suspended','device_unknown','device_limit
 function resetLeft(){try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Amman',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),v=t=>+p.find(x=>x.type===t).value;return 1440-(v('hour')*60+v('minute'))}catch{return 0}}
 function arN(n,one,two,few,many){return n===1?one:n===2?two:n>=3&&n<=10?`${n} ${few}`:`${n} ${many}`}
 function resetText(){const m=resetLeft();if(!m)return'';const h=Math.floor(m/60),mm=m%60;return'بعد '+[h?arN(h,'ساعة','ساعتين','ساعات','ساعة'):'',mm?arN(mm,'دقيقة','دقيقتين','دقائق','دقيقة'):''].filter(Boolean).join(' و')}
-function limitMsg(){const n=QUOTA?.limit;return`استهلكت عدد التحليلات المسموح لك اليوم${n?` (${n} تحليلاً)`:''}. يتجدد رصيدك الساعة 12 منتصف الليل بتوقيت الأردن${resetText()?`، أي ${resetText()}`:''}. باقي الأدوات تعمل كالمعتاد.`}
-function setQuota(u){if(!u||typeof u.limit!=='number')return;QUOTA=u;setBQ();const q=$('#quota'),rm=Math.max(0,u.remaining);q.dataset.n=rm;q.style.setProperty('--p',Math.round(rm/Math.max(1,u.limit)*100));q.textContent=u.remaining>0?`باقي لك اليوم ${rm} من ${u.limit}`:`انتهى رصيد اليوم · يتجدد ${resetText()||'منتصف الليل'}`;q.title=u.remaining>0?'':limitMsg();q.classList.toggle('low',u.remaining<=Math.min(3,u.limit))}
-function setBQ(){const b=QUOTA?.brief;$$('[data-bq]').forEach(el=>{el.hidden=!b;if(b)el.textContent=b.remaining>0?`الواجبات اليوم (حل الواجب ومولّد الواجبات معاً): باقي لك ${b.remaining} من ${b.limit}`:`استهلكت الواجبات المسموحة لك اليوم (${b.limit}). تتجدد الساعة 12 منتصف الليل بتوقيت الأردن.`;el.classList.toggle('bq0',!!b&&b.remaining<=0)})}
+function kindMsg(k){const b=QUOTA?.[k];return`استهلكت رصيد اليوم من ${BQN[k]}${b?` (${b.limit})`:''}. يتجدد الساعة 12 منتصف الليل بتوقيت الأردن${resetText()?`، أي ${resetText()}`:''}. التقييم يعمل عادي.`}
+function limitMsg(){const n=QUOTA?.limit;return`استهلكت تحليلات التقييم المسموحة لك اليوم${n?` (${n})`:''}. يتجدد رصيدك الساعة 12 منتصف الليل بتوقيت الأردن${resetText()?`، أي ${resetText()}`:''}. أوراق العمل، وحل الواجب ومولّد الواجبات، لكل منها رصيد منفصل.`}
+function setQuota(u){if(!u||typeof u.limit!=='number')return;QUOTA=u;setBQ();homeQuota();const q=$('#quota'),rm=Math.max(0,u.remaining);q.dataset.n=rm;q.style.setProperty('--p',Math.round(rm/Math.max(1,u.limit)*100));q.textContent=u.remaining>0?`باقي لك اليوم ${rm} من ${u.limit}`:`انتهى رصيد التقييم · يتجدد ${resetText()||'منتصف الليل'}`;q.title=u.remaining>0?['تحليلات التقييم',u.ws&&`أوراق العمل: باقي ${u.ws.remaining} من ${u.ws.limit}`,u.brief&&`حل الواجب ومولّد الواجبات: باقي ${u.brief.remaining} من ${u.brief.limit}`].filter(Boolean).join(' · '):limitMsg();q.classList.toggle('low',u.remaining<=Math.min(3,u.limit))}
+const BQN={ws:'أوراق العمل',brief:'حل الواجب ومولّد الواجبات (معاً)'};
+function setBQ(){$$('[data-bq]').forEach(el=>{const k=el.dataset.bq||'brief',b=QUOTA?.[k];el.hidden=!b;if(b)el.textContent=b.remaining>0?`${BQN[k]}: باقي لك اليوم ${b.remaining} من ${b.limit}`:`استهلكت رصيد اليوم من ${BQN[k]} (${b.limit}). يتجدد الساعة 12 منتصف الليل بتوقيت الأردن.`;el.classList.toggle('bq0',!!b&&b.remaining<=0)})}
 function showAcct(){$('#acct').hidden=!AUTH;$('#who').textContent=AUTH?.name||'';$('#who').dataset.i=bareName(AUTH?.name)[0]||''}
 function lockOut(code){AUTH=null;QUOTA=null;localStorage.removeItem(KA);showAcct();document.body.classList.add('locked');$('#gate').hidden=false;$('#g-msg').textContent=GATE_ERR[code]||'';if(ls.get(KR)&&!code){gateView('wait');checkReq()}else{gateView('login');$('#g-code').focus()}}
 function unlock(){document.body.classList.remove('locked');$('#gate').hidden=true;showAcct();clearInterval(reqTimer)}
@@ -1273,8 +1318,8 @@ function proxyAI(url){
     const prompt=typeof input==='string'?input:input.map(m=>`${m.role==='user'?'User':'Assistant'}: ${m.content}`).join('\n\n');
     const list=o.images?(o.images instanceof Blob?[o.images]:[...o.images]).slice(0,10):[];
     const images=await Promise.all(list.map(async b=>({type:b.type||'image/jpeg',data:await b64(b)})));
-    if(QUOTA&&QUOTA.remaining<=0)throw{code:'teacher_limit',message:''};
-    if(o.kind==='brief'&&QUOTA?.brief&&QUOTA.brief.remaining<=0)throw{code:'brief_limit',message:''};
+    if(!o.kind&&QUOTA&&QUOTA.remaining<=0)throw{code:'teacher_limit',message:''};
+    if(o.kind&&QUOTA?.[o.kind]&&QUOTA[o.kind].remaining<=0)throw{code:o.kind+'_limit',message:''};
     let x;
     try{x=await post({action:'ai',prompt,images,json:!!asJson,deep:o.modelTier==='complex',kind:o.kind||''},o.signal)}
     catch(e){if(AUTH_FAIL.includes(e.code))lockOut(e.code);throw e.code==='offline'?{code:'upstream_error',message:e.message}:e}
@@ -1293,7 +1338,7 @@ AI.then(async s=>{if(s)LIM=await s.limits().catch(()=>null);document.body.datase
 const webSave={async save({filename,data}){const ext=extOf(filename),type={pdf:'application/pdf',html:'text/html',json:'application/json'}[ext]||'application/octet-stream';const b=data instanceof Blob?data:new Blob([data],{type});const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return{status:'saved'}}};
 (async()=>{if(IN_CLAUDE){try{DL=await window.claude.use('downloads')??null}catch{DL=null}}else{await 0;DL=webSave}setDL()})();
 function setDL(){$('#b-dlrec').hidden=!DL;$('#bk-dl').hidden=!DL;$('#dl-note').hidden=!!DL;updX();renderMerge()}
-const ERR={not_granted:'لم يُسمح للصفحة باستخدام Claude. أعد تحميل الصفحة واختر السماح.',sampling_disabled:'Claude غير متاح لهذا الحساب.',not_declared:'الميزة غير مفعّلة في هذه الصفحة.',capability_disabled:'الميزة غير متاحة في هذا العرض.',capability_removed:'حدّث تطبيق Claude لاستخدام هذه الميزة.',rate_limited:'وصل التحليل إلى حد الاستخدام مؤقتاً. جرّب بعد قليل، أو غداً إذا امتلأ الحد اليومي.',session_expired:'انتهت جلستك في Claude. سجّل الدخول من جديد.',prompt_too_large:'النص طويل جداً. اختر صفحات أقل.',refused:'لم يُقبل هذا الطلب. عدّل النص وجرّب مرة أخرى.',not_configured:'خدمة التحليل لم تُضبط بعد (مفتاح Gemini غير موجود في الوسيط).',invalid_request:'رفضت خدمة التحليل الطلب. جرّب نصاً أقصر أو صوراً أقل.',invalid_json:'وصل رد غير مكتمل. اضغط الزر مرة أخرى.',empty_completion:'لم يصل رد. جرّب نصاً أقصر.',image_rejected:'إحدى الصور غير مقبولة (النوع أو الحجم).',images_unavailable:'إرسال الصور غير متاح هنا.',upstream_error:'انقطع الاتصال. جرّب مرة أخرى.',get teacher_limit(){return limitMsg()},get brief_limit(){const b=QUOTA?.brief;return`استهلكت الواجبات المسموحة لك اليوم${b?` (${b.limit})`:''}: حل الواجب ومولّد الواجبات معاً. تتجدد الساعة 12 منتصف الليل بتوقيت الأردن${resetText()?`، أي ${resetText()}`:''}. باقي أدوات التقييم تعمل عادي.`},bad_code:'انتهت صلاحية الدخول. أدخل كودك من جديد.',suspended:'هذا الكود موقوف. تواصل مع مسؤول المنصة.',device_unknown:'أدخل كودك من جديد.',device_limit:'أدخل كودك من جديد.',no_code:'أدخل كودك أولاً.',accounts_off:'المنصة قيد التجهيز. جرّب بعد قليل.'};
+const ERR={not_granted:'لم يُسمح للصفحة باستخدام Claude. أعد تحميل الصفحة واختر السماح.',sampling_disabled:'Claude غير متاح لهذا الحساب.',not_declared:'الميزة غير مفعّلة في هذه الصفحة.',capability_disabled:'الميزة غير متاحة في هذا العرض.',capability_removed:'حدّث تطبيق Claude لاستخدام هذه الميزة.',rate_limited:'وصل التحليل إلى حد الاستخدام مؤقتاً. جرّب بعد قليل، أو غداً إذا امتلأ الحد اليومي.',session_expired:'انتهت جلستك في Claude. سجّل الدخول من جديد.',prompt_too_large:'النص طويل جداً. اختر صفحات أقل.',refused:'لم يُقبل هذا الطلب. عدّل النص وجرّب مرة أخرى.',not_configured:'خدمة التحليل لم تُضبط بعد (مفتاح Gemini غير موجود في الوسيط).',invalid_request:'رفضت خدمة التحليل الطلب. جرّب نصاً أقصر أو صوراً أقل.',invalid_json:'وصل رد غير مكتمل. اضغط الزر مرة أخرى.',empty_completion:'لم يصل رد. جرّب نصاً أقصر.',image_rejected:'إحدى الصور غير مقبولة (النوع أو الحجم).',images_unavailable:'إرسال الصور غير متاح هنا.',upstream_error:'انقطع الاتصال. جرّب مرة أخرى.',get teacher_limit(){return limitMsg()},get brief_limit(){return kindMsg('brief')},get ws_limit(){return kindMsg('ws')},bad_code:'انتهت صلاحية الدخول. أدخل كودك من جديد.',suspended:'هذا الكود موقوف. تواصل مع مسؤول المنصة.',device_unknown:'أدخل كودك من جديد.',device_limit:'أدخل كودك من جديد.',no_code:'أدخل كودك أولاً.',accounts_off:'المنصة قيد التجهيز. جرّب بعد قليل.'};
 const HIDE=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'];
 async function ask(box,fn){
   box.start(null,'جاري الاتصال بخدمة التحليل…');
@@ -2037,7 +2082,7 @@ $('#ws-go').onclick=async()=>{
   if(imgs.length>10){toast('تُرسل أول 10 صور فقط.');imgs=imgs.slice(0,10)}
   if(WS.out&&WS.edited&&!(await confirmBox('ورقة جديدة تمسح تعديلاتك على الورقة الحالية. متابعة؟','اعمل ورقة جديدة')))return;
   imgs=await Promise.all(imgs.map(shrinkImg));
-  const res=await ask(RB.ws,(s,signal,box)=>{box.text('يكتب ورقة العمل…');return s.json(P.ws({...f,src,imgs:imgs.length}),{signal,images:imgs,onText:({text})=>box.text(`يكتب ورقة العمل… ${text.length} حرف`)})});
+  const res=await ask(RB.ws,(s,signal,box)=>{box.text('يكتب ورقة العمل…');return s.json(P.ws({...f,src,imgs:imgs.length}),{signal,images:imgs,kind:'ws',onText:({text})=>box.text(`يكتب ورقة العمل… ${text.length} حرف`)})});
   if(!res)return;const o=normWS(res);
   if(!o.sections.length){RB.ws.show('وصل رد ناقص. اضغط الزر مرة أخرى.','err');return}
   WS.out=o;WS.edited=false;[WS.html,WS.khtml]=wsParts();renderWS();saveWS();RB.ws.show('جاهزة. راجعها وعدّل عليها مباشرة قبل الطباعة.');
@@ -2702,6 +2747,14 @@ $('#r-sim').addEventListener('click',e=>{e.preventDefault();location.hash='#batc
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SRC)document.body.classList.add('nomic');
 
+const HTOOLS=[['#solve','i-doc','حلّ واجب','ارفع الواجب، فيُكتب حل نموذجي كامل مع المعيار الذي يحققه كل جزء.','brief'],['#brief','i-pen','مولّد الواجبات','اكتب الوحدة والمعايير، فيُكتب واجب كامل بسيناريو من بيئة الأردن.','brief'],['#ws','i-book','أوراق العمل','ورقة عمل للطلاب جاهزة للطباعة، ومعها ورقة إجابات للمعلم.','ws'],['#unpack','i-spark','مفكك المعايير','شرح واضح لكل معيار: المطلوب، والدليل المقبول، وطريق الامتياز.','']];
+function homeQuota(){
+  const u=QUOTA,qb=$('#h-quota');if(!qb)return;
+  $('#h-tools').innerHTML=HTOOLS.map(([h,i,a,b,k])=>{const q=k&&u?.[k];return`<a class="tool" href="${h}"><span class="tile"><svg aria-hidden="true"><use href="#${i}"/></svg></span><span><h3>${a}</h3><p>${b}</p>${q?`<span class="chip${q.remaining<=0?' zero':''}">${q.remaining>0?`باقي اليوم ${q.remaining} من ${q.limit}`:'انتهى رصيد اليوم'}</span>`:''}</span></a>`}).join('');
+  qb.hidden=!u;if(!u)return;
+  $('#h-meter').innerHTML=[['التقييم',u],['أوراق العمل',u.ws],['حلّ الواجب ومولّد الواجبات',u.brief]].filter(r=>r[1]).map(([l,x])=>{const r=Math.max(0,x.remaining);return`<div class="${r<=0?'low':''}"><span>${l}</span><b>${r} من ${x.limit}</b><i style="--p:${x.limit?Math.round(r/x.limit*100):0}%"></i></div>`}).join('');
+  $('#h-reset').textContent=`الأرقام هي الباقي لك. يتجدد كل رصيد الساعة 12 منتصف الليل بتوقيت الأردن${resetText()?`، ${resetText()}`:''}.`;
+}
 function renderHome(){
   const hr=new Date().getHours(),nm=bareName(AUTH?.name),R=L.records,cnt={wait:0,ok:0,sent:0,new:0};
   for(const r of R)cnt[recSt(r)]++;
@@ -2709,14 +2762,14 @@ function renderHome(){
   const parts=[];
   if(cnt.wait)parts.push(`${arN(cnt.wait,'تقييم واحد','تقييمان','تقييمات','تقييماً')} بانتظار مراجعتك`);
   if(cnt.ok)parts.push(`${arN(cnt.ok,'تقييم معتمد واحد','تقييمان معتمدان','تقييمات معتمدة','تقييماً معتمداً')} بانتظار الإرسال`);
-  $('#h-sum').textContent=!R.length?gw('جاهزة لأول تقييم؟ اختاري من البطاقات تحت، والباقي علينا.','جاهز لأول تقييم؟ اختر من البطاقات تحت، والباقي علينا.'):parts.length?`عندك ${parts.join('، و')}.`:cnt.sent?'راجعت كل التقييمات وأرسلتها.':`${arN(cnt.new,'عمل محفوظ','عملان محفوظان','أعمال محفوظة','عملاً محفوظاً')} لم يُحلَّل بعد.`;
-  $('#h-acts').innerHTML=[['#assess','t-cor','i-user',gw('قيّمي طالبة','قيّم طالباً'),gw('ارفعي عملها، فتظهر الأدلة والعلامة المقترحة.','ارفع عمله، فتظهر الأدلة والعلامة المقترحة.')],['#batch','t-sky','i-users',gw('قيّمي صفاً كاملاً','قيّم صفاً كاملاً'),gw('كل الملفات مرة واحدة، وكل طالبة بعلامتها المبدئية.','كل الملفات مرة واحدة، وكل طالب بعلامته المبدئية.')],['#solve','t-gold','i-doc','حلّ واجباً','ارفع الواجب، فيُكتب حل نموذجي كامل مع المعيار الذي يحققه كل جزء.']].map(([h,c,i,a,b])=>`<a class="acard" href="${h}"><div class="tile ${c}"><svg aria-hidden="true"><use href="#${i}"/></svg></div><div><h3>${a}</h3><p>${b}</p></div><span class="go" aria-hidden="true">←</span></a>`).join('');
+  $('#h-sum').textContent=!R.length?'جاهز لأول تقييم؟ اختر «طالب واحد» أو «صف كامل»، والباقي علينا.':parts.length?`عندك ${parts.join('، و')}.`:cnt.sent?'راجعت كل التقييمات وأرسلتها.':`${arN(cnt.new,'عمل محفوظ','عملان محفوظان','أعمال محفوظة','عملاً محفوظاً')} لم يُحلَّل بعد.`;
+  homeQuota();
   const by=new Map();
   for(const r of R){const k=(r.meta.classId||'')+'|'+taskKey(r);let o=by.get(k);if(!o)by.set(k,o={cid:r.meta.classId||'',task:taskKey(r),n:0,ok:0,wait:0,nw:0,sent:0,t:0});o.n++;const s=recSt(r);if(s==='sent'){o.ok++;o.sent++}else if(s==='new')o.nw++;else o[s]++;o.t=Math.max(o.t,r.savedAt||0)}
   const gs=[...by.values()].sort((a,b)=>b.t-a.t),stu=n=>gw(arN(n,'طالبة واحدة','طالبتان','طالبات','طالبة'),arN(n,'طالب واحد','طالبان','طلاب','طالباً'));
   $('#h-clsn').textContent=gs.length?arN(gs.length,'مهمة واحدة','مهمتان','مهام','مهمة'):'';
   const go=o=>esc(JSON.stringify(o));
-  $('#h-kpi').innerHTML=[['wait','بانتظار مراجعتك'],['ok','معتمدة ولم تُرسل'],['sent','أُرسلت للطلاب'],['new','لم تُحلَّل بعد']].map(([k,l])=>`<button type="button" class="kpi k-${k}" data-hgo="${go({tab:'recs',st:k})}"><b>${cnt[k]}</b><span>${l}</span></button>`).join('');
+  $('#h-kpi').innerHTML=[['wait','بانتظار مراجعتك','var(--gold)'],['ok','معتمدة ولم تُرسل','var(--mint)'],['sent','أُرسلت للطلاب','var(--sky)'],['new','لم تُحلَّل بعد','var(--line2)']].map(([k,l,c])=>`<li><button type="button" data-hgo="${go({tab:'recs',st:k})}"><em style="--c:${c}"></em><span>${l}</span><b class="${cnt[k]?'':'z'}">${cnt[k]}</b></button></li>`).join('');
   $('#h-cls').innerHTML=gs.length?gs.slice(0,5).map(o=>{const cn=L.classes.find(c=>c.id===o.cid)?.name||'بدون صف',p=x=>(x/o.n*100).toFixed(1);return `<div class="cls"><div class="cls-h"><b>${esc(cn)} · ${esc(o.task||'مهمة بلا اسم')}</b><span>${stu(o.n)}</span></div><div class="prog" role="img" aria-label="معتمد ${o.ok}، بانتظار المراجعة ${o.wait}، لم يُحلَّل ${o.nw}"><i style="width:${p(o.ok)}%;background:var(--mint)"></i><i style="width:${p(o.wait)}%;background:var(--gold)"></i><i style="width:${p(o.nw)}%;background:var(--line)"></i></div><div class="legend"><em style="--c:var(--mint)">معتمد ${o.ok}</em><em style="--c:var(--gold)">بانتظار المراجعة ${o.wait}</em>${o.nw?`<em style="--c:var(--line)">لم يُحلَّل ${o.nw}</em>`:''}<em style="--c:var(--sky)">أُرسل ${o.sent}</em><span class="acts2"><button type="button" class="link" data-hgo="${go({tab:'recs',cls:o.cid})}">التقييمات</button><button type="button" class="link" data-hgo="${go({tab:'trk',cls:o.cid,task:o.task})}">جدول المتابعة</button></span></div></div>`}).join('')+(gs.length>5?`<button type="button" class="link" data-hgo="${go({tab:'trk'})}">و${gs.length-5} غيرها في صفوفي ←</button>`:''):`<p class="empty">${gw('عندما تقيّمين أول طالبة يظهر هنا تقدّم كل صف ومهمة.','عندما تقيّم أول طالب يظهر هنا تقدّم كل صف ومهمة.')}</p><button type="button" class="btn" data-hgo="${go({tab:'cls'})}">${gw('أضيفي صفوفك وأسماء طالباتك','أضف صفوفك وأسماء طلابك')}</button>`;
   const T=[],now=new Date();now.setHours(0,0,0,0);
   if(cnt.wait)T.push(['gold','i-check',`${arN(cnt.wait,'تقييم واحد','تقييمان','تقييمات','تقييماً')} بانتظار مراجعتك`,gw('قرارات مبدئية من اقتراح الذكاء الاصطناعي: اقرئيها وعدّلي ثم اعتمدي.','قرارات مبدئية من اقتراح الذكاء الاصطناعي: اقرأها وعدّل ثم اعتمد.'),gw('راجعي','راجع'),{tab:'recs',st:'wait'}]);
