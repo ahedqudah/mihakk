@@ -416,6 +416,58 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tool{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none}
 .tool .tile{width:40px;height:40px}
+.ptools{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;margin-top:18px}
+.ptool{display:grid;align-content:start;justify-items:start;gap:4px;text-align:start;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:inherit;font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
+.ptool:hover{border-color:var(--ink);transform:translateY(-2px)}
+.ptool .tile{margin-bottom:8px}
+.ptool b{font-size:16.5px}
+.ptool>span:last-child{color:var(--mut);font-size:13.5px;line-height:1.6}
+.pt-back{margin:0 0 12px}
+.pt-head{display:flex;gap:14px;align-items:center;margin:0 0 6px}
+.pt-head h2{margin:0}
+.pt-head .stats{margin:2px 0 0}
+#pt-work .drop.mini{padding:12px 16px}
+#pt-work .drop.mini span{display:none}
+.pt-file b{color:var(--ink);font-weight:600}
+.pt-opts{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin:12px 0 4px}
+.pt-opts .f{display:grid;gap:6px;min-width:170px;flex:0 1 200px}
+.pt-opts .f.grow{flex:1 1 280px}
+.pt-opts .f.sm{min-width:90px;flex:0 1 110px}
+.pt-opts label{font-size:14px;color:var(--mut);margin:0}
+.pt-rall{margin:12px 0 0}
+.pt-lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 4px}
+.lvc{display:block;cursor:pointer;margin:0}
+.lvc input{position:absolute;opacity:0;width:1px;height:1px}
+.lvc span{display:grid;gap:2px;height:100%;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--card)}
+.lvc em{font-style:normal;color:var(--mut);font-size:13.5px}
+.lvc input:checked+span{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.lvc input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.pflist{list-style:none;margin:6px 0;padding:0}
+.pflist li{display:grid;grid-template-columns:44px minmax(0,1fr) 40px 40px 40px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.pflist li>img{width:44px;height:44px;object-fit:cover;border-radius:8px;background:var(--soft)}
+.pflist .tile{width:44px;height:44px}
+.pflist .btn.x{min-width:40px;width:40px;padding:0}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:12px;margin:14px 0}
+.pg-c{position:relative;display:grid;gap:6px;justify-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.pg-im{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;color:inherit}
+.m-organize .pg-im{cursor:grab}
+.pg-f{display:grid;place-items:center;height:156px;background:var(--soft);border-radius:6px;overflow:hidden}
+.pg-f img{max-width:92%;max-height:144px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .2s}
+.pg-f img:not([src]){width:62%;height:120px}
+.pg-f img.r90{max-width:144px;max-height:96px}
+.pg-n{font-size:12.5px;color:var(--mut)}
+.pg-k{display:flex;gap:4px}
+.pg-k button{width:28px;height:28px;padding:0;border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;font:inherit;font-size:14px;line-height:1}
+.pg-k button:disabled{opacity:.35;cursor:default}
+.pg-c.del{border-color:var(--red)}
+.pg-c.del .pg-f{opacity:.3}
+.pg-c.del::after,.pg-c.sel::after{position:absolute;top:13px;inset-inline-start:13px;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:99px;pointer-events:none}
+.pg-c.del::after{content:'سيُحذف';background:var(--red);color:#fff}
+.pg-c.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.pg-c.sel::after{content:'✓';background:var(--ink);color:var(--bg)}
+.pg-c.over{outline:2px dashed var(--ink);outline-offset:2px}
+.pg-c.drg{opacity:.4}
+@media(max-width:620px){.ptools{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ptool{padding:14px}.ptool>span:last-child{font-size:13px}.pt-lv{grid-template-columns:minmax(0,1fr)}.pgrid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}.pg-f{height:130px}.pg-f img{max-height:120px}.pflist li{grid-template-columns:40px minmax(0,1fr) 36px 36px 36px;gap:6px}.pflist li>img,.pflist .tile{width:40px;height:40px}.pflist .btn.x{min-width:36px;width:36px}}
 .tool .tile svg{width:20px;height:20px}
 .tool h3{margin:0;font-size:16px;line-height:1.4}
 .tool p{margin:2px 0 0;color:var(--mut);font-size:13.5px;line-height:1.5}
@@ -540,7 +592,7 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
 </div>
 <script>document.body.dataset.mode=window.claude?'claude':'web'</script>
 <header>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol><symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5.5 5.5 0 0 1 5.5 5.8"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol><symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol><symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></symbol></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-merge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v4a5 5 0 0 0 5 5h2a5 5 0 0 0 5-5V3"/><path d="M12 12v9"/><path d="m9 18 3 3 3-3"/></symbol><symbol id="i-cut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol><symbol id="i-shrink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol><symbol id="i-sort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/></symbol><symbol id="i-rot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.9 1 6.7 2.7L21 8"/><path d="M21 3v5h-5"/></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></symbol><symbol id="i-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol><symbol id="i-fimg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="10" cy="12" r="1.5"/><path d="m19 17-3-3-6 6"/></symbol><symbol id="i-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol><symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5S12.5 5.5 12 3c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7z"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol><symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5.5 5.5 0 0 1 5.5 5.8"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol><symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol><symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></symbol></svg>
   <div class="wrap top">
     <a class="brand" href="#home"><img class="logo" src="icon.svg" alt="" width="36" height="36"><b>مِحَكّ</b><span>مساعد تقييم أعمال طلاب البيتك · الأردن</span></a>
     <nav aria-label="الأقسام">
@@ -1009,27 +1061,19 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
 
 <section id="v-pdf" class="view" hidden>
   <h1>أدوات PDF</h1>
-  <p class="lead">دمج الملفات واستخراج الصفحات داخل متصفحك، دون رفع أي ملف لأي مكان.</p>
+  <p class="lead">كل ما تحتاجه لملفات PDF في مكان واحد. تعمل الأدوات داخل متصفحك، ولا يُرفع أي ملف لأي مكان.</p>
   <p class="note" id="dl-note" hidden><b>حفظ الملفات غير متاح في هذا العرض.</b> يمكنك إرسال الصفحات المختارة مباشرة إلى مساحة التقييم.</p>
-  <div class="cols">
-    <div>
-      <h2>استخراج صفحات</h2>
-      <label class="drop" for="x-in" id="x-drop"><b>اختر ملف PDF أو أفلته هنا</b><span>مثلاً: ملف أعمال صف كامل، وتريد صفحات طالب واحد</span></label>
-      <input type="file" id="x-in" accept=".pdf,application/pdf" class="vh">
-      <p id="x-info" class="stats"></p>
-      <label for="x-range">الصفحات</label>
-      <input id="x-range" placeholder="مثال: 1-3, 7">
-      <div class="row"><button type="button" class="btn red" id="x-send" disabled>أرسلها إلى عمل الطالب</button><button type="button" class="btn" id="x-save" disabled>احفظها كملف</button></div>
-      <div class="run" id="rb-x" hidden><span class="dot"></span><span class="msg"></span><span class="t lat"></span><button type="button">إيقاف</button></div>
-    </div>
-    <div>
-      <h2>دمج ملفات</h2>
-      <label class="drop" for="m-in" id="m-drop"><b>اختر ملفات PDF أو أفلتها هنا</b><span>رتّبها بالأسهم ثم ادمجها في ملف واحد</span></label>
-      <input type="file" id="m-in" accept=".pdf,application/pdf" multiple class="vh">
-      <ul id="m-list" class="flist"></ul>
-      <div class="row"><button type="button" class="btn ink" id="m-go" disabled>ادمج واحفظ</button></div>
-      <div class="run" id="rb-m" hidden><span class="dot"></span><span class="msg"></span><span class="t lat"></span><button type="button">إيقاف</button></div>
-    </div>
+  <div class="ptools" id="pt-grid"></div>
+  <div id="pt-work" hidden>
+    <button type="button" class="link pt-back" id="pt-back">→ كل الأدوات</button>
+    <div class="pt-head"><span class="tile"><svg aria-hidden="true"><use id="pt-ic" href="#i-doc"/></svg></span><div><h2 id="pt-t"></h2><p class="stats" id="pt-d"></p></div></div>
+    <label class="drop" for="pt-in" id="pt-drop"><b id="pt-db"></b><span id="pt-ds"></span></label>
+    <input type="file" id="pt-in" class="vh">
+    <div id="pt-files"></div>
+    <div id="pt-opts"></div>
+    <div id="pt-pages"></div>
+    <div class="row" id="pt-acts"></div>
+    <div class="run" id="rb-pt" hidden><span class="dot"></span><span class="msg"></span><span class="t lat"></span><button type="button">إيقاف</button></div>
   </div>
 </section>
 
@@ -1260,7 +1304,7 @@ function runBox(el){
     stop(){clearInterval(iv);t.textContent='';stop.hidden=true;if(el.dataset.s==='busy'){el.dataset.s='ok';msg.textContent=''}}
   };
 }
-const RB={crit:runBox($('#rb-crit')),link:runBox($('#rb-link')),rec:runBox($('#rb-rec')),unp:runBox($('#rb-unp')),x:runBox($('#rb-x')),m:runBox($('#rb-m')),br:runBox($('#rb-br')),biv:runBox($('#rb-biv')),bt:runBox($('#rb-bt')),sv:runBox($('#rb-sv')),ws:runBox($('#rb-ws'))};
+const RB={crit:runBox($('#rb-crit')),link:runBox($('#rb-link')),rec:runBox($('#rb-rec')),unp:runBox($('#rb-unp')),pt:runBox($('#rb-pt')),br:runBox($('#rb-br')),biv:runBox($('#rb-biv')),bt:runBox($('#rb-bt')),sv:runBox($('#rb-sv')),ws:runBox($('#rb-ws'))};
 async function copy(text,html){
   try{
     if(html&&window.ClipboardItem&&navigator.clipboard?.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})])}
@@ -1372,9 +1416,9 @@ function proxyAI(url){
 const AI=(async()=>{if(IN_CLAUDE){try{return await window.claude.use('sample')??null}catch{return null}}return PROXY?proxyAI(PROXY):null})();
 let LIM=null,aiOff=false,DL=null;
 AI.then(async s=>{if(s)LIM=await s.limits().catch(()=>null);document.body.dataset.ai=s?'on':'off';renderStats()});
-const webSave={async save({filename,data}){const ext=extOf(filename),type={pdf:'application/pdf',html:'text/html',json:'application/json'}[ext]||'application/octet-stream';const b=data instanceof Blob?data:new Blob([data],{type});const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return{status:'saved'}}};
+const webSave={async save({filename,data}){const ext=extOf(filename),type={pdf:'application/pdf',html:'text/html',json:'application/json',jpg:'image/jpeg',zip:'application/zip'}[ext]||'application/octet-stream';const b=data instanceof Blob?data:new Blob([data],{type});const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return{status:'saved'}}};
 (async()=>{if(IN_CLAUDE){try{DL=await window.claude.use('downloads')??null}catch{DL=null}}else{await 0;DL=webSave}setDL()})();
-function setDL(){$('#b-dlrec').hidden=!DL;$('#bk-dl').hidden=!DL;$('#dl-note').hidden=!!DL;updX();renderMerge()}
+function setDL(){$('#b-dlrec').hidden=!DL;$('#bk-dl').hidden=!DL;$('#dl-note').hidden=!!DL;ptAct()}
 const ERR={not_granted:'لم يُسمح للصفحة باستخدام Claude. أعد تحميل الصفحة واختر السماح.',sampling_disabled:'Claude غير متاح لهذا الحساب.',not_declared:'الميزة غير مفعّلة في هذه الصفحة.',capability_disabled:'الميزة غير متاحة في هذا العرض.',capability_removed:'حدّث تطبيق Claude لاستخدام هذه الميزة.',rate_limited:'وصل التحليل إلى حد الاستخدام مؤقتاً. جرّب بعد قليل، أو غداً إذا امتلأ الحد اليومي.',session_expired:'انتهت جلستك في Claude. سجّل الدخول من جديد.',prompt_too_large:'النص طويل جداً. اختر صفحات أقل.',refused:'لم يُقبل هذا الطلب. عدّل النص وجرّب مرة أخرى.',not_configured:'خدمة التحليل لم تُضبط بعد (مفتاح Gemini غير موجود في الوسيط).',invalid_request:'رفضت خدمة التحليل الطلب. جرّب نصاً أقصر أو صوراً أقل.',invalid_json:'وصل رد غير مكتمل. اضغط الزر مرة أخرى.',empty_completion:'لم يصل رد. جرّب نصاً أقصر.',image_rejected:'إحدى الصور غير مقبولة (النوع أو الحجم).',images_unavailable:'إرسال الصور غير متاح هنا.',upstream_error:'انقطع الاتصال. جرّب مرة أخرى.',get teacher_limit(){return limitMsg()},get brief_limit(){return kindMsg('brief')},get ws_limit(){return kindMsg('ws')},bad_code:'انتهت صلاحية الدخول. أدخل كودك من جديد.',suspended:'هذا الكود موقوف. تواصل مع مسؤول المنصة.',device_unknown:'أدخل كودك من جديد.',device_limit:'أدخل كودك من جديد.',no_code:'أدخل كودك أولاً.',accounts_off:'المنصة قيد التجهيز. جرّب بعد قليل.'};
 const HIDE=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'];
 async function ask(box,fn){
@@ -1891,8 +1935,8 @@ $('#b-fb').onclick=async()=>{
 $('#b-copyrec').onclick=()=>{const p=recordParts();copy(p.text,`<div dir="rtl" style="font-family:Arial,sans-serif">${p.html}</div>`)};
 async function saveFile(name,data,box){
   if(!DL){(box||{show:toast}).show('حفظ الملفات غير متاح في هذا العرض.','err');return}
-  try{await DL.save({filename:name,data});box?box.show('حُفظ الملف.'):toast('حُفظ الملف.')}
-  catch(e){const m=e?.code==='declined'?'أُلغي الحفظ.':'تعذّر حفظ الملف.';box?box.show(m,'err'):toast(m)}
+  try{await DL.save({filename:name,data});box?box.show('حُفظ الملف.'):toast('حُفظ الملف.');return true}
+  catch(e){const m=e?.code==='declined'?'أُلغي الحفظ.':'تعذّر حفظ الملف.';box?box.show(m,'err'):toast(m);return false}
 }
 $('#b-dlrec').onclick=()=>{const p=recordParts(),n=`سجل تقييم - ${S.meta.learner||'طالب'}`;saveFile(n+'.html',docPage(p.html,n))};
 $('#b-printrec').onclick=()=>printDoc(recordParts().html,`سجل تقييم - ${S.meta.learner||'طالب'}`);
@@ -2445,28 +2489,179 @@ $('#bk-go').onclick=async()=>{
 };
 
 /* ---------- pdf tools ---------- */
-let XF=null,XN=0;const MFILES=[];
-function updX(){$('#x-send').disabled=!XF;$('#x-save').disabled=!XF||!DL}
-dropZone($('#x-drop'),$('#x-in'),async fs=>{
-  const f=fs.find(f=>extOf(f.name)==='pdf');if(!f)return;XF=null;updX();$('#x-info').textContent='جارٍ القراءة…';
-  try{await need('pdflib');const d=await PDFLib.PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});XN=d.getPageCount();XF=f;$('#x-info').textContent=`${f.name} · ${XN} صفحة`}
-  catch{$('#x-info').textContent='تعذّرت قراءة الملف.'}updX();
-});
-$('#x-save').onclick=async()=>{
-  const sel=pick($('#x-range').value,XN);if(!sel.length){RB.x.show('اكتب أرقام صفحات صحيحة.','err');return}
-  RB.x.start(null,'يجهّز الملف…');
-  try{const src=await PDFLib.PDFDocument.load(await XF.arrayBuffer(),{ignoreEncryption:true}),out=await PDFLib.PDFDocument.create();(await out.copyPages(src,sel.map(i=>i-1))).forEach(p=>out.addPage(p));const bytes=await out.save();RB.x.stop();await saveFile(XF.name.replace(/\.pdf$/i,'')+` - صفحات ${toLatin($('#x-range').value).trim()||'الكل'}.pdf`,bytes,RB.x)}
-  catch{RB.x.stop();RB.x.show('تعذّر استخراج الصفحات. قد يكون الملف محمياً.','err')}
-};
-$('#x-send').onclick=()=>{if(!XF)return;const f=XF,r=$('#x-range').value;S.step='work';save();location.hash='#assess';addWorkFile(f,r);toast('أُرسلت الصفحات إلى عمل الطالب.')};
-function renderMerge(){$('#m-list').innerHTML=MFILES.map((x,i)=>`<li><div class="fi"><b>${esc(x.name)}</b><span class="lat">${(x.size/1048576).toFixed(1)} MB</span></div><button type="button" class="btn x" data-up="${i}" aria-label="انقله للأعلى" ${i?'':'disabled'}>↑</button><button type="button" class="btn x" data-rmm="${i}" aria-label="أزل ${esc(x.name)}">×</button></li>`).join('');$('#m-go').disabled=MFILES.length<2||!DL}
-dropZone($('#m-drop'),$('#m-in'),fs=>{for(const f of fs)if(extOf(f.name)==='pdf')MFILES.push(f);renderMerge()});
-$('#m-list').addEventListener('click',e=>{const u=e.target.closest('[data-up]'),r=e.target.closest('[data-rmm]');if(u){const i=+u.dataset.up;[MFILES[i-1],MFILES[i]]=[MFILES[i],MFILES[i-1]]}if(r)MFILES.splice(+r.dataset.rmm,1);renderMerge()});
-$('#m-go').onclick=async()=>{
-  RB.m.start(null,'يدمج الملفات…');
-  try{await need('pdflib');const out=await PDFLib.PDFDocument.create();for(const f of MFILES){const src=await PDFLib.PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});(await out.copyPages(src,src.getPageIndices())).forEach(p=>out.addPage(p))}const bytes=await out.save();RB.m.stop();await saveFile('ملف مدمج.pdf',bytes,RB.m)}
-  catch{RB.m.stop();RB.m.show('تعذّر الدمج. قد يكون أحد الملفات محمياً.','err')}
-};
+const PT=[
+  {k:'merge',t:'دمج PDF',d:'اجمع عدة ملفات في ملف واحد بالترتيب الذي تريده.',ic:'i-merge',multi:1},
+  {k:'split',t:'استخراج وتقسيم',d:'خذ صفحات محددة من الملف، أو اجعل كل صفحة ملفاً منفصلاً.',ic:'i-cut'},
+  {k:'compress',t:'ضغط PDF',d:'صغّر حجم الملفات المصوّرة لتُرسل وتُرفع بسهولة.',ic:'i-shrink'},
+  {k:'organize',t:'ترتيب الصفحات',d:'اسحب الصفحات لتغيير ترتيبها، ودوّر أو احذف ما تريد.',ic:'i-sort'},
+  {k:'rotate',t:'تدوير الصفحات',d:'عدّل الصفحات المقلوبة أو الممسوحة بالعرض.',ic:'i-rot'},
+  {k:'remove',t:'حذف صفحات',d:'اختر الصفحات التي لا تريدها واحذفها من الملف.',ic:'i-trash'},
+  {k:'img2pdf',t:'صور إلى PDF',d:'حوّل صور الواجبات من الهاتف إلى ملف PDF واحد.',ic:'i-img',multi:1,img:1},
+  {k:'pdf2img',t:'PDF إلى صور',d:'حوّل كل صفحة من الملف إلى صورة JPG.',ic:'i-fimg'},
+  {k:'number',t:'ترقيم الصفحات',d:'أضف رقم الصفحة في أسفل أو أعلى كل صفحة.',ic:'i-hash'},
+  {k:'mark',t:'علامة مائية',d:'اكتب اسم المدرسة أو «نسخة المعلم» على كل صفحة.',ic:'i-drop'}
+];
+const PTA={merge:[['go','ادمج واحفظ','ink']],split:[['send','أرسلها إلى عمل الطالب','red'],['go','احفظ الصفحات المختارة','ink'],['each','كل صفحة في ملف منفصل','']],compress:[['go','اضغط واحفظ','ink']],organize:[['go','احفظ الملف الجديد','ink']],rotate:[['go','احفظ الملف بعد التدوير','ink']],remove:[['go','احذفها واحفظ الملف','ink']],img2pdf:[['go','حوّل إلى PDF واحفظ','ink']],pdf2img:[['go','حوّل إلى صور واحفظ','ink']],number:[['go','رقّم الصفحات واحفظ','ink']],mark:[['go','أضف العلامة واحفظ','ink']]};
+const GRIDK=['split','organize','rotate','remove'];
+let PK=null,PF=[],PP=[],PN=0,PTOK=0,PDRG=-1;
+const ptT=()=>PT.find(t=>t.k===PK);
+const isPdf=f=>extOf(f.name)==='pdf'||f.type==='application/pdf';
+const isImg=f=>/^image\//.test(f.type)||IMG_EXT.includes(extOf(f.name));
+const baseN=f=>String(f?.name||'ملف').replace(/\.[^.]+$/,'');
+const fsz=n=>n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB';
+const pgN=n=>arN(n,'صفحة واحدة','صفحتان','صفحات','صفحة'),pgA=n=>arN(n,'صفحة واحدة','صفحتين','صفحات','صفحة');
+const ptNo=m=>{throw{msg:m}};
+$('#pt-grid').innerHTML=PT.map(t=>`<button type="button" class="ptool" data-pt="${t.k}"><span class="tile"><svg aria-hidden="true"><use href="#${t.ic}"/></svg></span><b>${t.t}</b><span>${t.d}</span></button>`).join('');
+function ptClear(){PTOK++;for(const p of PP)if(p.url)URL.revokeObjectURL(p.url);for(const f of PF)if(f._u)URL.revokeObjectURL(f._u);PF=[];PP=[];PN=0;$('#rb-pt').hidden=true}
+function ptOpen(k){
+  ptClear();PK=k;const t=ptT();$('#pt-grid').hidden=!!t;$('#pt-work').hidden=!t;if(!t){PK=null;return}
+  $('#pt-ic').setAttribute('href','#'+t.ic);$('#pt-t').textContent=t.t;$('#pt-d').textContent=t.d;
+  const inp=$('#pt-in');inp.accept=t.img?'image/*':'.pdf,application/pdf';inp.multiple=!!t.multi;
+  $('#pt-opts').innerHTML=ptOptsHTML(k);
+  $('#pt-acts').innerHTML=PTA[k].map(([a,l,c])=>`<button type="button" class="btn ${c}" data-act="${a}">${l}</button>`).join('');
+  ptFiles();ptPages();ptAct();scrollTo(0,0);
+}
+function ptOptsHTML(k){
+  const sel=(id,lab,o)=>`<div class="f"><label for="${id}">${lab}</label><select id="${id}">${o.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></div>`;
+  if(k==='split')return`<div class="pt-opts"><div class="f grow"><label for="pt-range">الصفحات</label><input id="pt-range" placeholder="مثال: 1-3, 7" inputmode="numeric"></div></div><p class="hint">اكتب أرقام الصفحات، أو اضغط على الصفحات تحت لاختيارها. إذا تركتها فارغة تُؤخذ كل الصفحات.</p>`;
+  if(k==='compress')return`<div class="pt-lv">${[['strong','ضغط قوي','أصغر حجم، وجودة أقل'],['mid','ضغط متوسط','حجم صغير وجودة جيدة (مستحسن)'],['light','ضغط خفيف','جودة عالية، وتصغير أقل']].map(([v,b,e])=>`<label class="lvc"><input type="radio" name="pt-cq" value="${v}"${v==='mid'?' checked':''}><span><b>${b}</b><em>${e}</em></span></label>`).join('')}</div><p class="hint">الضغط يحوّل كل صفحة إلى صورة، فلا يمكن نسخ النص منها بعده. يناسب الملفات المصوّرة بالهاتف أو الماسح.</p>`;
+  if(k==='rotate')return`<div class="row pt-rall"><button type="button" class="btn" data-rall="90">↻ دوّر الكل يميناً</button><button type="button" class="btn" data-rall="270">↺ دوّر الكل يساراً</button></div><p class="hint">أو اضغط على أي صفحة لتدويرها وحدها.</p>`;
+  if(k==='remove')return`<p class="hint">اضغط على الصفحات التي تريد حذفها، ثم احفظ الملف.</p>`;
+  if(k==='organize')return`<p class="hint">اسحب الصفحة إلى مكانها الجديد، أو استخدم الأسهم تحتها. ويمكنك تدوير أي صفحة أو حذفها.</p>`;
+  if(k==='img2pdf')return`<div class="pt-opts">${sel('pt-isz','حجم الصفحة',[['a4','A4'],['fit','بحجم الصورة']])}${sel('pt-img','الهامش',[['s','هامش صغير'],['n','بدون هامش']])}</div><p class="hint">رتّب الصور بالأسهم، فكل صورة تصبح صفحة. الصور العرضية تأخذ صفحة عرضية.</p>`;
+  if(k==='pdf2img')return`<div class="pt-opts">${sel('pt-q','الجودة',[['hi','عالية'],['mid','متوسطة (حجم أصغر)']])}</div><p class="hint">إذا كان الملف أكثر من صفحة، تُحفظ الصور كلها في ملف ZIP واحد.</p>`;
+  if(k==='number')return`<div class="pt-opts">${sel('pt-npos','المكان',[['bc','أسفل الوسط'],['bl','أسفل اليسار'],['br','أسفل اليمين'],['tc','أعلى الوسط']])}${sel('pt-nfmt','الشكل',[['n','1'],['nt','1 / 12'],['ar','صفحة 1 من 12']])}<div class="f sm"><label for="pt-nst">ابدأ من</label><input id="pt-nst" value="1" inputmode="numeric"></div></div><label class="chk"><input type="checkbox" id="pt-nskip"> لا ترقّم الصفحة الأولى (الغلاف)</label>`;
+  if(k==='mark')return`<div class="pt-opts"><div class="f grow"><label for="pt-wm">نص العلامة</label><input id="pt-wm" placeholder="مثال: نسخة المعلم، أو اسم المدرسة"></div>${sel('pt-wst','الشكل',[['d','مائل في الوسط'],['h','أفقي في الوسط']])}${sel('pt-wsz','الحجم',[['l','كبير'],['m','متوسط'],['s','صغير']])}${sel('pt-wop','الوضوح',[['m','متوسط'],['l','خفيف'],['h','واضح']])}</div>`;
+  return'';
+}
+function ptFiles(){
+  const t=ptT(),el=$('#pt-files'),has=PF.length>0;
+  $('#pt-drop').classList.toggle('mini',has);
+  $('#pt-db').textContent=has?(t.multi?(t.img?'أضف صوراً أخرى':'أضف ملفات أخرى'):'اختر ملفاً آخر'):(t.img?'اختر الصور أو أفلتها هنا':t.multi?'اختر ملفات PDF أو أفلتها هنا':'اختر ملف PDF أو أفلته هنا');
+  $('#pt-ds').textContent=t.img?'JPG أو PNG، من الهاتف أو الحاسوب. يمكنك اختيار عدة صور مرة واحدة.':t.multi?'يمكنك اختيار أكثر من ملف مرة واحدة.':'';
+  if(!has){el.innerHTML='';return}
+  if(t.multi){el.innerHTML=`<p class="stats">${t.img?arN(PF.length,'صورة واحدة','صورتان','صور','صورة'):arN(PF.length,'ملف واحد','ملفان','ملفات','ملفاً')}${t.k==='merge'&&PF.length<2?' · اختر ملفاً آخر على الأقل للدمج':''}</p><ul class="pflist">${PF.map((f,i)=>`<li>${t.img?`<img alt="" src="${f._u||(f._u=URL.createObjectURL(f))}">`:'<span class="tile"><svg aria-hidden="true"><use href="#i-doc"/></svg></span>'}<div class="fi"><b><bdi>${esc(baseN(f))}</bdi></b><span class="lat">${fsz(f.size)}</span></div><button type="button" class="btn x" data-fup="${i}" aria-label="انقله للأعلى"${i?'':' disabled'}>↑</button><button type="button" class="btn x" data-fdn="${i}" aria-label="انقله للأسفل"${i<PF.length-1?'':' disabled'}>↓</button><button type="button" class="btn x" data-frm="${i}" aria-label="أزل ${esc(f.name)}">×</button></li>`).join('')}</ul>`;return}
+  el.innerHTML=`<p class="stats pt-file"><b><bdi>${esc(baseN(PF[0]))}</bdi></b> · ${PN?pgN(PN):'…'} · <span class="lat">${fsz(PF[0].size)}</span><span id="pt-cnt"></span></p>`;
+}
+function ptCount(){const c=$('#pt-cnt');if(!c)return;let m='';
+  if(PK==='remove'){const d=PP.filter(p=>p.del).length;m=d?`اخترت ${pgA(d)} للحذف`:''}
+  if(PK==='split'){const d=PP.filter(p=>p.sel).length;m=d?`اخترت ${pgA(d)}`:''}
+  if(PK==='organize'){const d=PP.filter(p=>p.del).length;m=d?`سيُحذف ${pgN(d)}`:''}
+  if(PK==='rotate'){const d=PP.filter(p=>p.rot).length;m=d?`دُوِّرت ${pgN(d)}`:''}
+  c.textContent=m?' · '+m:''}
+function ptPages(){
+  const el=$('#pt-pages');if(!GRIDK.includes(PK)||!PP.length){el.innerHTML='';el.className='';return}
+  el.className='pgrid m-'+PK;const org=PK==='organize';
+  el.innerHTML=PP.map((p,k)=>{const n=p.i+1,lab=PK==='remove'?(p.del?`ألغِ حذف الصفحة ${n}`:`احذف الصفحة ${n}`):PK==='split'?`اختر الصفحة ${n}`:PK==='rotate'?`دوّر الصفحة ${n}`:`الصفحة ${n}`;
+    return`<div class="pg-c${p.del?' del':''}${p.sel?' sel':''}" data-k="${k}" data-src="${p.i}"${org?' draggable="true"':''}><button type="button" class="pg-im" data-pa="tap" aria-label="${lab}"${PK==='remove'||PK==='split'?` aria-pressed="${!!(p.del||p.sel)}"`:''}><span class="pg-f"><img alt=""${p.url?` src="${p.url}"`:''}${p.rot%180?' class="r90"':''} style="transform:rotate(${p.rot}deg)"></span></button><span class="pg-n">${n}</span>${org?`<span class="pg-k"><button type="button" data-pa="prev" aria-label="انقل الصفحة ${n} قبل"${k?'':' disabled'}>→</button><button type="button" data-pa="rot" aria-label="دوّر الصفحة ${n}">↻</button><button type="button" data-pa="del" aria-label="${p.del?'ألغِ حذف':'احذف'} الصفحة ${n}">${p.del?'↩':'×'}</button><button type="button" data-pa="next" aria-label="انقل الصفحة ${n} بعد"${k<PP.length-1?'':' disabled'}>←</button></span>`:''}</div>`}).join('');
+  ptCount();
+}
+async function ptThumbs(f,tok){
+  try{const doc=await pdfDoc(await f.arrayBuffer());
+    for(let i=1;i<=doc.numPages&&i<=400;i++){if(tok!==PTOK)return;const pg=await doc.getPage(i),v1=pg.getViewport({scale:1}),c=await ptCanvas(pg,Math.min(2,260/Math.max(v1.width,v1.height)));const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.75));c.width=0;if(tok!==PTOK)return;const p=PP.find(x=>x.i===i-1);if(!p||!b)continue;p.url=URL.createObjectURL(b);const im=$(`#pt-pages .pg-c[data-src="${i-1}"] img`);if(im)im.src=p.url}
+  }catch{}
+}
+async function ptCanvas(pg,scale){
+  const v1=pg.getViewport({scale:1});scale=Math.min(scale,Math.sqrt(9e6/(v1.width*v1.height)));
+  const v=pg.getViewport({scale}),c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(v.width));c.height=Math.max(1,Math.ceil(v.height));
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:v,background:'rgb(255,255,255)'}).promise;return c;
+}
+async function ptJpeg(c,q){const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(!b)ptNo('تعذّر تحويل الصفحة إلى صورة.');return new Uint8Array(await b.arrayBuffer())}
+async function ptLoad(f){
+  ptClear();PF=[f];ptFiles();ptPages();ptAct();const tok=PTOK;
+  try{await need('pdflib');const d=await PDFLib.PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});if(tok!==PTOK)return;PN=d.getPageCount();PP=Array.from({length:PN},(_,i)=>({i,rot:0,del:false,sel:false,url:''}))}
+  catch{if(tok!==PTOK)return;PF=[];ptFiles();ptAct();RB.pt.show('تعذّرت قراءة الملف. قد يكون محمياً بكلمة مرور أو تالفاً.','err');return}
+  ptFiles();ptPages();ptAct();if(GRIDK.includes(PK))ptThumbs(f,tok);
+}
+function ptAct(){const t=ptT();if(!t)return;const has=t.multi?PF.length>0:PF.length>0&&PN>0;
+  $$('#pt-acts button').forEach(b=>b.disabled=!has||(b.dataset.act!=='send'&&!DL))}
+const ptRangeOf=a=>{const out=[];for(let i=0;i<a.length;i++){let j=i;while(j+1<a.length&&a[j+1]===a[j]+1)j++;out.push(j>i?`${a[i]}-${a[j]}`:`${a[i]}`);i=j}return out.join(', ')};
+function ptSel(){const v=$('#pt-range').value,s=pick(v,PN);if(toLatin(v).trim()&&!s.length)ptNo('اكتب أرقام صفحات صحيحة، مثل 1-3, 7.');return s}
+function ptVis(pg){const b=pg.getCropBox(),r=((pg.getRotation().angle%360)+360)%360;return{b,r,VW:r%180?b.height:b.width,VH:r%180?b.width:b.height}}
+function ptDraw(pg,im,vx,vy,w,h){const{b,r}=ptVis(pg),W=b.width,H=b.height;let x=vx,y=vy;
+  if(r===90){x=W-vy;y=vx}else if(r===180){x=W-vx;y=H-vy}else if(r===270){x=vy;y=H-vx}
+  pg.drawImage(im,{x:b.x+x,y:b.y+y,width:w,height:h,rotate:PDFLib.degrees(r)})}
+const ptFont=()=>getComputedStyle(document.body).fontFamily||'sans-serif';
+async function ptPng(c){const b=await new Promise(r=>c.toBlob(r,'image/png'));return new Uint8Array(await b.arrayBuffer())}
+async function ptLabel(txt){const S=4,pt=10,c=document.createElement('canvas'),x=c.getContext('2d'),F=`600 ${pt*S}px ${ptFont()}`;x.font=F;
+  const w=Math.ceil(x.measureText(txt).width)+12,h=Math.ceil(pt*S*1.6);c.width=w;c.height=h;x.font=F;x.fillStyle='#333';x.textAlign='center';x.textBaseline='middle';x.direction=/[\u0600-\u06FF]/.test(txt)?'rtl':'ltr';x.fillText(txt,w/2,h/2);
+  return{png:await ptPng(c),w:w/S,h:h/S}}
+async function ptMark(txt,diag,alpha){const P=140,c=document.createElement('canvas'),x=c.getContext('2d'),F=`700 ${P}px ${ptFont()}`;x.font=F;
+  const tw=x.measureText(txt).width+P*.4,th=P*1.5,a=diag?Math.PI/4:0,W=Math.ceil(tw*Math.cos(a)+th*Math.sin(a)),H=Math.ceil(tw*Math.sin(a)+th*Math.cos(a));
+  c.width=W;c.height=H;x.font=F;x.fillStyle=`rgba(0,0,0,${alpha})`;x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.translate(W/2,H/2);x.rotate(-a);x.fillText(txt,0,0);
+  return{png:await ptPng(c),ar:W/H}}
+async function ptImgJpeg(f){
+  let bm;try{bm=await createImageBitmap(f)}catch{bm=await new Promise(ok=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);ok(null)};i.src=u})}
+  if(!bm||!bm.width)ptNo(`تعذّرت قراءة الصورة «${f.name}». استخدم صور JPG أو PNG.`);
+  const k=Math.min(1,2400/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);bm.close?.();
+  const r={bytes:await ptJpeg(c,.85),w:c.width,h:c.height};c.width=0;return r}
+async function ptDo(a){
+  const f=PF[0],box=RB.pt;
+  if(a==='send'){if(!f)return;const r=$('#pt-range').value;S.step='work';save();location.hash='#assess';addWorkFile(f,r);toast('أُرسلت الصفحات إلى عمل الطالب.');return}
+  box.start(null,'يجهّز الملف…');
+  try{
+    await need('pdflib');const{PDFDocument,degrees}=PDFLib,src=async()=>PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});
+    let bytes,name,done='';
+    if(PK==='merge'){if(PF.length<2)ptNo('اختر ملفين على الأقل لدمجهما.');const o=await PDFDocument.create();
+      for(const x of PF){box.text(`يدمج «${x.name}»…`);let s;try{s=await PDFDocument.load(await x.arrayBuffer(),{ignoreEncryption:true})}catch{ptNo(`تعذّرت قراءة «${x.name}». قد يكون محمياً أو تالفاً.`)}(await o.copyPages(s,s.getPageIndices())).forEach(p=>o.addPage(p))}
+      bytes=await o.save();name='ملف مدمج.pdf';done=`حُفظ الملف المدمج: ${pgN(o.getPageCount())}.`}
+    else if(PK==='split'&&a==='go'){const sel=ptSel(),s=await src(),o=await PDFDocument.create();(await o.copyPages(s,sel.map(i=>i-1))).forEach(p=>o.addPage(p));bytes=await o.save();name=`${baseN(f)} - صفحات ${ptRangeOf(sel)}.pdf`;done=`حُفظ ملف فيه ${pgN(sel.length)}.`}
+    else if(PK==='split'&&a==='each'){const sel=ptSel(),s=await src();await need('zip');const z=new JSZip(),w=String(PN).length;
+      for(const n of sel){box.text(`يجهّز الصفحة ${n}…`);const o=await PDFDocument.create();const[p]=await o.copyPages(s,[n-1]);o.addPage(p);z.file(`${baseN(f)} - صفحة ${String(n).padStart(w,'0')}.pdf`,await o.save())}
+      if(sel.length===1){const o=await PDFDocument.create();const[p]=await o.copyPages(s,[sel[0]-1]);o.addPage(p);bytes=await o.save();name=`${baseN(f)} - صفحة ${sel[0]}.pdf`}
+      else{bytes=await z.generateAsync({type:'uint8array'});name=`${baseN(f)} - صفحات منفصلة.zip`;done=`حُفظ ملف ZIP فيه ${arN(sel.length,'ملف واحد','ملفان','ملفات','ملفاً')}، ملف لكل صفحة.`}}
+    else if(PK==='compress'){const lv={strong:[1,.5],mid:[1.35,.62],light:[1.9,.78]}[$('[name=pt-cq]:checked')?.value||'mid'];const doc=await pdfDoc(await f.arrayBuffer()),o=await PDFDocument.create();
+      for(let i=1;i<=doc.numPages;i++){box.text(`يضغط الصفحة ${i} من ${doc.numPages}…`);const pg=await doc.getPage(i),v1=pg.getViewport({scale:1}),c=await ptCanvas(pg,lv[0]),im=await o.embedJpg(await ptJpeg(c,lv[1]));c.width=0;o.addPage([v1.width,v1.height]).drawImage(im,{x:0,y:0,width:v1.width,height:v1.height})}
+      bytes=await o.save();if(bytes.length>=f.size*.95)ptNo(`الملف صغير أصلاً (${fsz(f.size)}) ولن يصغر بهذا المستوى.${lv[0]>1?' جرّب «ضغط قوي».':''}`);
+      name=`${baseN(f)} - مضغوط.pdf`;done=`حُفظ الملف المضغوط: ${fsz(f.size)} ← ${fsz(bytes.length)}، أصغر بنسبة ${Math.round((1-bytes.length/f.size)*100)}٪.`}
+    else if(['organize','rotate','remove'].includes(PK)){const keep=PP.filter(p=>!p.del);
+      if(PK==='rotate'&&!PP.some(p=>p.rot))ptNo('لم تدوّر أي صفحة بعد. اضغط على الصفحة، أو «دوّر الكل».');
+      if(PK==='remove'&&!PP.some(p=>p.del))ptNo('اضغط أولاً على الصفحات التي تريد حذفها.');
+      if(!keep.length)ptNo('لا يمكن حذف كل الصفحات.');
+      const s=await src(),o=await PDFDocument.create();(await o.copyPages(s,keep.map(p=>p.i))).forEach((pg,j)=>{const r=keep[j].rot;if(r)pg.setRotation(degrees((pg.getRotation().angle+r)%360));o.addPage(pg)});
+      bytes=await o.save();name=baseN(f)+{organize:' - مرتب',rotate:' - بعد التدوير',remove:' - بعد الحذف'}[PK]+'.pdf';done=`حُفظ الملف الجديد: ${pgN(keep.length)}.`}
+    else if(PK==='img2pdf'){const a4=$('#pt-isz').value==='a4',mg=$('#pt-img').value==='s'?24:0,o=await PDFDocument.create();
+      for(const[j,x]of PF.entries()){box.text(`يضيف الصورة ${j+1} من ${PF.length}…`);const r=await ptImgJpeg(x),im=await o.embedJpg(r.bytes),L=r.w>r.h;let pw,ph;
+        if(a4){pw=L?841.89:595.28;ph=L?595.28:841.89}else{const k=841.89/Math.max(r.w,r.h);pw=r.w*k+2*mg;ph=r.h*k+2*mg}
+        const sc=Math.min((pw-2*mg)/r.w,(ph-2*mg)/r.h),dw=r.w*sc,dh=r.h*sc;o.addPage([pw,ph]).drawImage(im,{x:(pw-dw)/2,y:(ph-dh)/2,width:dw,height:dh})}
+      bytes=await o.save();name=PF.length===1?baseN(PF[0])+'.pdf':'صور الواجب.pdf';done=`حُفظ ملف PDF فيه ${pgN(PF.length)}.`}
+    else if(PK==='pdf2img'){const sc=$('#pt-q').value==='hi'?2.4:1.5,doc=await pdfDoc(await f.arrayBuffer()),n=doc.numPages;
+      if(n===1){const c=await ptCanvas(await doc.getPage(1),sc);bytes=await ptJpeg(c,.9);c.width=0;name=baseN(f)+'.jpg'}
+      else{await need('zip');const z=new JSZip(),w=String(n).length;for(let i=1;i<=n;i++){box.text(`يحوّل الصفحة ${i} من ${n}…`);const c=await ptCanvas(await doc.getPage(i),sc);z.file(`${baseN(f)} - صفحة ${String(i).padStart(w,'0')}.jpg`,await ptJpeg(c,.9));c.width=0}
+        bytes=await z.generateAsync({type:'uint8array'});name=baseN(f)+' - صور.zip';done=`حُفظ ملف ZIP فيه ${arN(n,'صورة واحدة','صورتان','صور','صورة')}.`}}
+    else if(PK==='number'){const pos=$('#pt-npos').value,fmt=$('#pt-nfmt').value,st=Math.max(0,parseInt(toLatin($('#pt-nst').value),10)||1),skip=$('#pt-nskip').checked,s=await src(),pages=s.getPages(),N=pages.length,last=N-(skip?1:0)+st-1;
+      if(document.fonts)await document.fonts.ready;
+      for(const[i,pg]of pages.entries()){if(skip&&!i)continue;const n=i-(skip?1:0)+st,L=await ptLabel(fmt==='n'?String(n):fmt==='nt'?`${n} / ${last}`:`صفحة ${n} من ${last}`),im=await s.embedPng(L.png),{VW,VH}=ptVis(pg),m=20;
+        ptDraw(pg,im,pos[1]==='c'?(VW-L.w)/2:pos[1]==='l'?m:VW-m-L.w,pos[0]==='b'?m:VH-m-L.h,L.w,L.h)}
+      bytes=await s.save();name=`${baseN(f)} - مرقّم.pdf`;done='حُفظ الملف بعد ترقيم الصفحات.'}
+    else if(PK==='mark'){const txt=$('#pt-wm').value.trim();if(!txt)ptNo('اكتب نص العلامة أولاً، مثل «نسخة المعلم».');
+      if(document.fonts)await document.fonts.ready;const M=await ptMark(txt,$('#pt-wst').value==='d',{l:.12,m:.2,h:.32}[$('#pt-wop').value]),fr={l:.85,m:.62,s:.4}[$('#pt-wsz').value],s=await src(),im=await s.embedPng(M.png);
+      for(const pg of s.getPages()){const{VW,VH}=ptVis(pg);let w=VW*fr,h=w/M.ar;if(h>VH*.9){h=VH*.9;w=h*M.ar}ptDraw(pg,im,(VW-w)/2,(VH-h)/2,w,h)}
+      bytes=await s.save();name=`${baseN(f)} - علامة مائية.pdf`;done='حُفظ الملف مع العلامة المائية.'}
+    box.stop();if(await saveFile(name,bytes,box)&&done)box.show(done);
+  }catch(e){box.stop();box.show(e?.msg||'تعذّر تجهيز الملف. قد يكون محمياً بكلمة مرور أو تالفاً.','err')}
+}
+$('#pt-grid').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(b)ptOpen(b.dataset.pt)});
+$('#pt-back').onclick=()=>{ptOpen(null);$('#pt-grid').hidden=false;scrollTo(0,0)};
+dropZone($('#pt-drop'),$('#pt-in'),fs=>{const t=ptT();if(!t)return;const ok=fs.filter(t.img?isImg:isPdf);
+  if(!ok.length){RB.pt.show(t.img?'اختر صوراً بصيغة JPG أو PNG.':'اختر ملفاً بصيغة PDF.','err');return}
+  $('#rb-pt').hidden=true;if(t.multi){PF.push(...ok);ptFiles();ptAct();return}ptLoad(ok[0])});
+$('#pt-files').addEventListener('click',e=>{const u=e.target.closest('[data-fup]'),d=e.target.closest('[data-fdn]'),r=e.target.closest('[data-frm]');
+  if(u){const i=+u.dataset.fup;[PF[i-1],PF[i]]=[PF[i],PF[i-1]]}else if(d){const i=+d.dataset.fdn;[PF[i+1],PF[i]]=[PF[i],PF[i+1]]}else if(r){const[x]=PF.splice(+r.dataset.frm,1);if(x?._u)URL.revokeObjectURL(x._u)}else return;
+  ptFiles();ptAct()});
+$('#pt-opts').addEventListener('click',e=>{const b=e.target.closest('[data-rall]');if(!b)return;const d=+b.dataset.rall;PP.forEach(p=>p.rot=(p.rot+d)%360);ptPages()});
+$('#pt-opts').addEventListener('input',e=>{if(e.target.id!=='pt-range')return;const v=e.target.value,set=new Set(toLatin(v).trim()?pick(v,PN):[]);PP.forEach(p=>p.sel=set.has(p.i+1));ptPages()});
+$('#pt-pages').addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(!b)return;const c=b.closest('.pg-c'),k=+c.dataset.k,p=PP[k],a=b.dataset.pa;let nk=k;
+  if(a==='tap'){if(PK==='remove')p.del=!p.del;else if(PK==='split'){p.sel=!p.sel;$('#pt-range').value=ptRangeOf(PP.filter(x=>x.sel).map(x=>x.i+1).sort((x,y)=>x-y))}else if(PK==='rotate')p.rot=(p.rot+90)%360;else return}
+  else if(a==='rot')p.rot=(p.rot+90)%360;else if(a==='del')p.del=!p.del;
+  else if(a==='prev'&&k>0){[PP[k-1],PP[k]]=[PP[k],PP[k-1]];nk=k-1}else if(a==='next'&&k<PP.length-1){[PP[k+1],PP[k]]=[PP[k],PP[k+1]];nk=k+1}
+  ptPages();const f=$(`#pt-pages .pg-c[data-k="${nk}"] [data-pa="${a}"]`);(f&&!f.disabled?f:$(`#pt-pages .pg-c[data-k="${nk}"] .pg-im`))?.focus()});
+$('#pt-pages').addEventListener('dragstart',e=>{const c=e.target.closest?.('.pg-c');if(!c||PK!=='organize')return;PDRG=+c.dataset.k;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','');c.classList.add('drg')});
+$('#pt-pages').addEventListener('dragover',e=>{if(PDRG<0)return;e.preventDefault();const c=e.target.closest('.pg-c');$$('#pt-pages .over').forEach(x=>x!==c&&x.classList.remove('over'));c?.classList.add('over')});
+$('#pt-pages').addEventListener('drop',e=>{if(PDRG<0)return;e.preventDefault();const c=e.target.closest('.pg-c');if(c){const to=+c.dataset.k,[m]=PP.splice(PDRG,1);PP.splice(to,0,m)}PDRG=-1;ptPages()});
+$('#pt-pages').addEventListener('dragend',()=>{PDRG=-1;$$('#pt-pages .over,#pt-pages .drg').forEach(x=>x.classList.remove('over','drg'))});
+$('#pt-acts').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)ptDo(b.dataset.act)});
 
 /* ---------- إرسال التقييم للطالب بالبريد: تنسخه المعلمة وتلصقه في رسالة Outlook من حسابها ---------- */
 const EMRE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
