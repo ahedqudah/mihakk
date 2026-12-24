@@ -220,6 +220,12 @@ h2.sep{margin-top:48px;padding-top:24px;border-top:3px solid var(--ink)}
 .gbrand{margin:0;color:var(--mut);font-size:14px}.gbrand b{font-size:26px;color:var(--ink);margin-inline-end:8px}
 .gbox input{font-size:22px;letter-spacing:.12em;text-align:center;text-transform:uppercase}
 .gbox .btn{width:100%;margin-top:12px}
+.gguide{display:flex;align-items:center;gap:12px;margin:16px 0 4px;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;color:var(--ink);text-decoration:none}
+.gguide:hover{border-color:var(--ink)}
+.gguide svg{width:22px;height:22px;flex:none}
+.gguide span{flex:1;display:flex;flex-direction:column;font-size:14px;color:var(--mut);line-height:1.5}
+.gguide b{color:var(--ink);font-size:15px}
+.gguide i{font-style:normal;color:var(--mut)}
 .gmsg{min-height:1.6em;margin:12px 0 0;color:var(--red);font-weight:500}
 .gbox .row .btn{width:auto;flex:1;margin-top:0}
 .gbox.rf input{font-size:16px;letter-spacing:0;text-align:start;text-transform:none}
@@ -550,6 +556,74 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
   #print-root .doc .pc h5{break-after:avoid}#print-root .doc li{break-inside:avoid}
 }
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+
+/* online copy, admin, due dates, start steps, guide */
+.sync{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);white-space:nowrap}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--line2);flex:none}
+.sync[data-s=ok] i{background:var(--mint)}
+.sync[data-s=busy] i{background:var(--sky);animation:syp 1s ease-in-out infinite alternate}
+.sync[data-s=wait] i{background:var(--gold)}
+.sync[data-s=err]{color:var(--red)}.sync[data-s=err] i{background:var(--red)}
+@keyframes syp{to{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.sync[data-s=busy] i{animation:none}}
+.sy-st{margin:4px 0 10px;font-size:14px}
+.adm-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.adm-c{padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.adm-c b{font-size:28px;line-height:1.15}
+.adm-c span{font-size:14px;font-weight:500}
+.adm-c small{color:var(--mut);font-size:12.5px}
+.adm-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 10px}
+.adm-bar input{flex:1;min-width:200px;max-width:420px}
+.adm-bar small{color:var(--mut)}
+.adm-w{overflow-x:auto}
+.adm-t{min-width:760px}
+.adm-t td small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px;line-height:1.5}
+.adm-t td>b.lat{font-size:16px}
+.adm-n{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.adm-e{text-align:center!important;color:var(--mut);padding:22px!important}
+.pill.p-stop{border-color:var(--red);color:var(--red)}
+.spark{display:flex;align-items:flex-end;gap:2px;height:26px;width:86px}
+.spark i{flex:1;background:var(--ink);opacity:.8;min-height:2px;border-radius:1px}
+.cls-d{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px;font-size:13px}
+.due{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12.5px;min-height:28px;padding:2px 10px;border:1px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.due svg{width:13px;height:13px;flex:none}
+.due:hover{border-color:var(--ink)}
+.due.soon{border-color:var(--ink);font-weight:600}
+.due.late{border-color:var(--red);color:var(--red);font-weight:600}
+.cls-d .link{font-size:12.5px}
+.miss.ok{color:var(--mut)}
+.cardh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.cardh>h2{margin:0;font-size:18px;display:flex;gap:10px;align-items:center}
+.cardh>h2 small{font-size:13px;color:var(--mut);font-weight:500}
+.hstart{padding:20px 22px}
+.hs-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.hs-h h2{margin:0;font-size:19px}
+.hs-n{font-weight:700;font-size:14px;border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px}
+.hs-l{list-style:none;margin:12px 0 8px;padding:0}
+.hs-l li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.hs-l li:first-child{border-top:0}
+.hs-i{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.hs-l li.ok .hs-i{background:var(--ink);color:var(--card)}
+.hs-l li.ok b{text-decoration:line-through;color:var(--mut);font-weight:500}
+.hs-l p{margin:0;flex:1;min-width:0}
+.hs-l small{display:block;color:var(--mut);font-size:13px}
+.hs-l .btn{min-height:34px;padding:2px 14px;font-size:14px}
+.hs-f{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.bank .bg{width:100%;border-top:1px solid var(--line)}
+.bank .bg>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;min-height:34px;font-size:13px;font-weight:600;color:var(--ink)}
+.bank .bg>summary::-webkit-details-marker{display:none}
+.bk .bank .bg>summary::after{content:none}
+.bank .bg>summary::before{content:"+";width:14px;color:var(--mut);font-weight:700}
+.bank .bg[open]>summary::before{content:"−"}
+.bank .bg>summary small{color:var(--mut);font-weight:500}
+.bank .bg>div{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 10px}
+@media(max-width:760px){.adm-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#sync-t{display:none}.sync{padding:4px}}
+.cardh .link{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.cardh .link svg{width:16px;height:16px;flex:none}
+.due-msg{color:var(--red);font-size:14px;margin:8px 0 0;min-height:1em}
+.dlg #due .box,#due .box{max-width:440px}
+#due select,#due input{width:100%}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -563,6 +637,7 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
     <input id="g-code" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" placeholder="XXXX-XXXX" maxlength="24" aria-describedby="g-msg">
     <button class="btn red" id="g-go" type="submit">ادخل</button>
     <p class="gmsg" id="g-msg" role="alert"></p>
+    <a class="gguide" href="guide.html" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-book"/></svg><span><b>جديد على مِحَكّ؟</b>اقرأ دليل البدء: خمس خطوات بالصور</span><i aria-hidden="true">←</i></a>
     <div id="g-reqbox" hidden><p class="gsep">ما عندك كود؟</p><button type="button" class="btn" id="g-req" style="width:100%">اطلب كوداً</button></div>
     <p class="hint" id="g-contact">اطلب كود الدخول من مسؤول المنصة.</p>
     <p class="hint"><a href="privacy.html" target="_blank" rel="noopener">الخصوصية وشروط الاستخدام</a></p>
@@ -592,13 +667,13 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
 </div>
 <script>document.body.dataset.mode=window.claude?'claude':'web'</script>
 <header>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-merge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v4a5 5 0 0 0 5 5h2a5 5 0 0 0 5-5V3"/><path d="M12 12v9"/><path d="m9 18 3 3 3-3"/></symbol><symbol id="i-cut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol><symbol id="i-shrink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol><symbol id="i-sort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/></symbol><symbol id="i-rot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.9 1 6.7 2.7L21 8"/><path d="M21 3v5h-5"/></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></symbol><symbol id="i-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol><symbol id="i-fimg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="10" cy="12" r="1.5"/><path d="m19 17-3-3-6 6"/></symbol><symbol id="i-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol><symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5S12.5 5.5 12 3c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7z"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol><symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5.5 5.5 0 0 1 5.5 5.8"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol><symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol><symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></symbol></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></symbol><symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="i-merge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v4a5 5 0 0 0 5 5h2a5 5 0 0 0 5-5V3"/><path d="M12 12v9"/><path d="m9 18 3 3 3-3"/></symbol><symbol id="i-cut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol><symbol id="i-shrink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol><symbol id="i-sort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/></symbol><symbol id="i-rot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.9 1 6.7 2.7L21 8"/><path d="M21 3v5h-5"/></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></symbol><symbol id="i-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol><symbol id="i-fimg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="10" cy="12" r="1.5"/><path d="m19 17-3-3-6 6"/></symbol><symbol id="i-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol><symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5S12.5 5.5 12 3c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7z"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol><symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5.5 5.5 0 0 1 5.5 5.8"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol><symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol><symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></symbol></svg>
   <div class="wrap top">
     <a class="brand" href="#home"><img class="logo" src="icon.svg" alt="" width="36" height="36"><b>مِحَكّ</b><span>مساعد تقييم أعمال طلاب البيتك · الأردن</span></a>
     <nav aria-label="الأقسام">
       <a href="#home" data-g="home"><svg aria-hidden="true"><use href="#i-home"/></svg><span>الرئيسية</span></a><a href="#solve" data-g="brief"><svg aria-hidden="true"><use href="#i-doc"/></svg><span class="lf">الواجبات والمعايير</span><span class="ls">الواجبات</span></a><a href="#assess" data-g="assess"><svg aria-hidden="true"><use href="#i-check"/></svg><span>التقييم</span></a><a href="#library" data-g="library"><svg aria-hidden="true"><use href="#i-book"/></svg><span class="lf">صفوفي والتقارير</span><span class="ls">صفوفي</span></a><a href="#pdf" data-g="pdf"><svg aria-hidden="true"><use href="#i-tool"/></svg><span class="lf">أدوات ومساعدة</span><span class="ls">أدوات</span></a>
     </nav>
-    <div class="acct m-web" id="acct" hidden><span class="quota" id="quota" title="عدد التحليلات الذكية المتبقية لك اليوم"></span><span class="who" id="who"></span><button type="button" class="lnk" id="b-out">خروج</button></div>
+    <div class="acct m-web" id="acct" hidden><span class="sync" id="sync" hidden role="status"><i aria-hidden="true"></i><span id="sync-t"></span></span><span class="quota" id="quota" title="عدد التحليلات الذكية المتبقية لك اليوم"></span><span class="who" id="who"></span><a class="lnk" id="adm-link" href="#admin" hidden>لوحة المتابعة</a><button type="button" class="lnk" id="b-out">خروج</button></div>
   </div>
 </header>
 
@@ -609,6 +684,7 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
   <div class="hello"><h1 id="h-hi">أهلاً</h1><p id="h-sum"></p></div>
   <div class="hlay">
     <div class="hmain">
+      <div class="card hstart" id="h-start" hidden></div>
       <div class="card hero">
         <p class="eyebrow">التقييم</p>
         <h2>قيّم أعمال الطلاب</h2>
@@ -622,7 +698,7 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
         <h2 class="sech">الواجبات والدروس</h2>
         <div class="tools" id="h-tools"></div>
       </div>
-      <div class="card"><h2>صفوفك <small id="h-clsn"></small></h2><div id="h-cls"></div></div>
+      <div class="card"><div class="cardh"><h2>صفوفك <small id="h-clsn"></small></h2><button type="button" class="link" id="h-due"><svg aria-hidden="true"><use href="#i-cal"/></svg>موعد تسليم جديد</button></div><div id="h-cls"></div></div>
     </div>
     <aside class="hside">
       <div class="card" id="h-quota" hidden><h2>رصيد اليوم</h2><div class="meter" id="h-meter"></div><p class="hfoot" id="h-reset"></p></div>
@@ -1010,7 +1086,7 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
 
 <section id="v-library" class="view" hidden>
   <h1>صفوفي والتقارير</h1>
-  <p class="lead">كل طالب يُحفظ هنا تلقائياً مع عمله وتحليله وقراراتك ودرجته، على هذا الجهاز وفي هذا المتصفح فقط، فخذ نسخة احتياطية بانتظام.</p>
+  <p class="lead"><span class="m-web">كل طالب يُحفظ هنا تلقائياً مع تحليله وقراراتك ودرجته، ونسخة منها أونلاين بكودك ترجع لك من أي جهاز. ملفات أعمال الطلاب تبقى على هذا الجهاز.</span><span class="m-claude">كل طالب يُحفظ هنا تلقائياً مع عمله وتحليله وقراراتك ودرجته، على هذا الجهاز وفي هذا المتصفح فقط، فخذ نسخة احتياطية بانتظام.</span></p>
   <div class="tabs" role="tablist" id="lib-tabs" aria-label="أقسام صفوفي"><button type="button" role="tab" data-lt="recs">التقييمات</button><button type="button" role="tab" data-lt="trk">جدول المتابعة</button><button type="button" role="tab" data-lt="cls">الصفوف والطلاب</button><button type="button" role="tab" data-lt="bk">النسخ الاحتياطي</button></div>
 
   <div class="ltab" data-lt="recs">
@@ -1047,6 +1123,10 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
   </div>
 
   <div class="ltab" data-lt="bk" hidden>
+  <h2>النسخة الأونلاين</h2>
+  <p class="hint">تُحفظ صفوفك وتقييماتك وعباراتك تلقائياً نسخةً مشفّرة بكودك، فترجع لك إذا دخلت بكودك من جهاز آخر أو مسحت المتصفح. ملفات أعمال الطلاب نفسها تبقى على هذا الجهاز.</p>
+  <p class="sy-st" id="sy-st"></p>
+  <div class="row"><button type="button" class="btn ink" id="sy-now">احفظ الآن</button><button type="button" class="btn" id="sy-get">استرجع النسخة الأونلاين</button><button type="button" class="btn" id="sy-off">أوقف الحفظ الأونلاين</button></div>
   <h2>نسخة احتياطية</h2>
   <p class="hint">النسخة الاحتياطية تحفظ الصفوف والتقييمات والدرجات. أما ملفات أعمال الطلاب فتبقى في هذا المتصفح على هذا الجهاز.</p>
   <div class="row"><button type="button" class="btn ink" id="bk-copy">انسخ نسخة احتياطية</button><button type="button" class="btn" id="bk-dl" hidden>نزّلها كملف</button></div>
@@ -1054,7 +1134,7 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
   <textarea id="bk-in" rows="3"></textarea>
   <div class="row"><button type="button" class="btn" id="bk-go">استعد (تستبدل المكتبة الحالية)</button></div>
   <h2>بدء جديد</h2>
-  <p class="hint">يحذف كل التقييمات المحفوظة وأعمال الطلاب من هذا المتصفح، وتبقى الصفوف وقوائم الطلاب. خذ نسخة احتياطية أولاً إذا احتجتها.</p>
+  <p class="hint">يحذف كل التقييمات المحفوظة وأعمال الطلاب من هذا المتصفح ومن نسختك الأونلاين، وتبقى الصفوف وقوائم الطلاب. خذ نسخة احتياطية أولاً إذا احتجتها.</p>
   <div class="row"><button type="button" class="btn" id="r-wipe">امسح كل التقييمات المحفوظة</button></div>
   </div>
 </section>
@@ -1077,6 +1157,19 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
   </div>
 </section>
 
+<section id="v-admin" class="view" hidden>
+  <div class="head">
+    <div><h1>لوحة المتابعة</h1><p class="lead">من يستخدم مِحَكّ، وكم استخدم اليوم وآخر 7 أيام. تظهر لك فقط لأنك مدير المنصة.</p></div>
+    <div class="acts"><a class="btn" id="adm-sheet" href="#" target="_blank" rel="noopener">افتح جدول الإدارة</a><button type="button" class="btn ink" id="adm-re">حدّث</button></div>
+  </div>
+  <div class="adm-k" id="adm-k"></div>
+  <div class="card">
+    <div class="adm-bar"><input type="search" id="adm-q" placeholder="ابحث باسم المعلم أو المدرسة" aria-label="ابحث باسم المعلم أو المدرسة"><small id="adm-at"></small></div>
+    <div class="adm-w"><table class="adm-t"><thead><tr><th>المعلم</th><th>اليوم</th><th>آخر 7 أيام</th><th>المجموع</th><th>آخر استخدام</th><th>الأجهزة</th><th>النسخة الأونلاين</th></tr></thead><tbody id="adm-list"></tbody></table></div>
+  </div>
+  <p class="hint">لإضافة معلم أو إيقافه أو تغيير حدّه اليومي، افتح جدول الإدارة. الأكواد لا تظهر في هذه اللوحة.</p>
+</section>
+
 <section id="v-about" class="view" hidden>
   <h1>كيف يعمل مِحَكّ</h1>
   <p class="lead">أداة لمعلمي برامج BTEC في المدارس الأردنية، تختصر وقت البحث عن الأدلة في أعمال الطلاب، دون أن تأخذ مكان المعلم في الحكم.</p>
@@ -1088,7 +1181,7 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
     <li><b>التحقق الداخلي</b>نموذج «التحقق الداخلي لقرار التقييم» لكل طالب مع فحص آلي لاتساق القرارات، ونموذج «التحقق الداخلي لموجز المهمة» مع فحص ذكي للموجز قبل توزيعه.</li>
     <li><b>تقييم صف كامل</b>ارفع أعمال الصف دفعة واحدة، فتُحلَّل واحداً تلو الآخر وتُحفظ في المكتبة بانتظار قرارك.</li>
     <li><b>موجز المهمة</b>اكتب الوحدة والمعايير، فيكتب لك موجز مهمة كاملاً بسيناريو مهني من بيئة الأردن ومهام مرتبطة بكل معيار، تعدّله ثم تطبعه للطلاب.</li>
-  <li><b>الصفحة الرئيسية</b>ملخص يومك: ما ينتظر مراجعتك، وما جاهز للإرسال، ومواعيد إعادة التسليم، وتذكير بالنسخة الاحتياطية.</li>
+  <li><b>الصفحة الرئيسية</b>ملخص يومك: ما ينتظر مراجعتك، وما جاهز للإرسال، ومواعيد التسليم ومن بقي بلا تقييم، ومواعيد إعادة التسليم.</li>
     <li><b>بصوتك وبعبارات جاهزة</b>اكتب ملاحظاتك بالمايكروفون (في متصفح Chrome)، أو اختر من بنك العبارات واحفظ عباراتك المتكررة. وتستطيع إرسال ملخص النتيجة عبر واتساب، وتنزيل القوائم لـ Excel.</li>
   </ul>
   <h2>أسئلة سريعة</h2>
@@ -1099,7 +1192,8 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
     <li class="m-web"><b>ما هو كود الدخول؟</b>لكل معلم كود شخصي يعطيه له مسؤول المنصة، ويعمل على عدد محدود من أجهزته (عادة جهازان). لا تشارك كودك: إذا امتلأ عدد الأجهزة لن يعمل على جهاز جديد.</li>
     <li class="m-web"><b>كم تحليلاً أستطيع كل يوم؟</b>لكل معلم 27 تحليلاً للتقييم في اليوم، ويظهر أعلى الصفحة «باقي لك اليوم». كل ضغطة على زر ذكي (تقييم عمل، استخراج المعايير، الربط، الملاحظات، التفكيك) تُحسب تحليلاً واحداً. وفوقها 3 أوراق عمل في اليوم، و3 لحل الواجب ومولّد الواجبات معاً، ورصيد كل منها يظهر تحت زره. يتجدد الرصيد الساعة 12 منتصف الليل بتوقيت الأردن، وباقي الأدوات بلا حد.</li>
     <li class="m-web"><b>غيّرت جهازي أو مسحت المتصفح</b>اطلب من مسؤول المنصة «تصفير الأجهزة» لكودك، ثم ادخل من جديد.</li>
-    <li class="m-web"><b>أين تذهب ملفات الطلاب؟</b>تُقرأ داخل متصفحك. عند ضغط زر التحليل فقط يُرسل النص المستخرج إلى Gemini، وقد تستخدم Google ما يُرسل لتحسين خدماتها، فاحذف الأسماء الكاملة وأي بيانات شخصية. المكتبة محفوظة على جهازك فقط.</li>
+    <li class="m-web"><b>أين تذهب ملفات الطلاب؟</b>تُقرأ داخل متصفحك. عند ضغط زر التحليل فقط يُرسل النص المستخرج إلى Gemini، وقد تستخدم Google ما يُرسل لتحسين خدماتها، فاحذف الأسماء الكاملة وأي بيانات شخصية.</li>
+    <li class="m-web"><b>أين تُحفظ صفوفي وتقييماتي؟</b>على جهازك، ومعها نسخة أونلاين مشفّرة بكودك تُحدَّث تلقائياً، فترجع لك إذا دخلت بكودك من جهاز آخر أو مسحت المتصفح. لا تُفتح هذه النسخة إلا بكودك. ملفات أعمال الطلاب نفسها لا تُرفع وتبقى على جهازك. تستطيع إيقافها وحذفها من «صفوفي» ← «النسخ الاحتياطي».</li>
     <li><b>كيف تُحسب الدرجة؟</b>من قراراتك على معايير هذه المهمة: نجاح إذا تحققت كل معايير P، واستحقاق إذا تحققت كل P وM، وامتياز إذا تحققت كل P وM وD، وإلا «غير مصنّف».</li>
     <li><b>هل يمكن الاعتماد عليه وحده؟</b>لا. قد يخطئ الذكاء الاصطناعي في الفهم أو يفوّت دليلاً، خصوصاً في الصور والخط اليدوي. استخدمه مساعداً للقراءة، والتزم بإجراءات التحقق الداخلي في مدرستك.</li>
   </ul>
@@ -1120,6 +1214,7 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
 <datalist id="levels"><option value="المستوى 1"><option value="المستوى 2"><option value="المستوى 3"></datalist>
 
 <div id="print-root"></div>
+<div class="dlg" id="due" hidden role="dialog" aria-modal="true" aria-labelledby="due-t"><div class="box"><h3 id="due-t">موعد تسليم جديد</h3><label for="due-c">الصف</label><select id="due-c"></select><label for="due-k">المهمة</label><input id="due-k" list="dl-tasks" autocomplete="off" placeholder="مثل: الوحدة 1 — المهمة 1"><datalist id="dl-tasks"></datalist><label for="due-d">آخر موعد للتسليم</label><input id="due-d" type="date"><p class="due-msg" id="due-msg" role="alert"></p><div class="row"><button type="button" class="btn ink" id="due-ok">احفظ</button><button type="button" class="btn" id="due-no">إلغاء</button><button type="button" class="btn red" id="due-del" hidden>احذف الموعد</button></div></div></div>
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlg-msg"><div class="box"><p id="dlg-msg"></p><div class="row"><button type="button" class="btn red" id="dlg-ok"></button><button type="button" class="btn" id="dlg-no">إلغاء</button></div></div></div>
 <div class="dlg" id="snd" hidden role="dialog" aria-modal="true" aria-labelledby="snd-t"><div class="box wide"><h3 id="snd-t">أرسل التقييم للطالب</h3>
 <label for="snd-to">بريد الطالب (Office 365)</label><input id="snd-to" type="email" dir="ltr" autocomplete="off" spellcheck="false">
@@ -1343,14 +1438,14 @@ function limitMsg(){const n=QUOTA?.limit;return`استهلكت تحليلات ا
 function setQuota(u){if(!u||typeof u.limit!=='number')return;QUOTA=u;setBQ();homeQuota();const q=$('#quota'),rm=Math.max(0,u.remaining);q.dataset.n=rm;q.style.setProperty('--p',Math.round(rm/Math.max(1,u.limit)*100));q.textContent=u.remaining>0?`باقي لك اليوم ${rm} من ${u.limit}`:`انتهى رصيد التقييم · يتجدد ${resetText()||'منتصف الليل'}`;q.title=u.remaining>0?['تحليلات التقييم',u.ws&&`أوراق العمل: باقي ${u.ws.remaining} من ${u.ws.limit}`,u.brief&&`حل الواجب ومولّد الواجبات: باقي ${u.brief.remaining} من ${u.brief.limit}`].filter(Boolean).join(' · '):limitMsg();q.classList.toggle('low',u.remaining<=Math.min(3,u.limit))}
 const BQN={ws:'أوراق العمل',brief:'حل الواجب ومولّد الواجبات (معاً)'};
 function setBQ(){$$('[data-bq]').forEach(el=>{const k=el.dataset.bq||'brief',b=QUOTA?.[k];el.hidden=!b;if(b)el.textContent=b.remaining>0?`${BQN[k]}: باقي لك اليوم ${b.remaining} من ${b.limit}`:`استهلكت رصيد اليوم من ${BQN[k]} (${b.limit}). يتجدد الساعة 12 منتصف الليل بتوقيت الأردن.`;el.classList.toggle('bq0',!!b&&b.remaining<=0)})}
-function showAcct(){$('#acct').hidden=!AUTH;$('#who').textContent=AUTH?.name||'';$('#who').dataset.i=bareName(AUTH?.name)[0]||''}
+function showAcct(){$('#acct').hidden=!AUTH;$('#adm-link').hidden=!AUTH?.admin;syShow();$('#who').textContent=AUTH?.name||'';$('#who').dataset.i=bareName(AUTH?.name)[0]||''}
 function lockOut(code){AUTH=null;QUOTA=null;localStorage.removeItem(KA);showAcct();document.body.classList.add('locked');$('#gate').hidden=false;$('#g-msg').textContent=GATE_ERR[code]||'';if(ls.get(KR)&&!code){gateView('wait');checkReq()}else{gateView('login');$('#g-code').focus()}}
 function unlock(){document.body.classList.remove('locked');$('#gate').hidden=true;showAcct();clearInterval(reqTimer)}
 /* طلب كود من شاشة الدخول: يصل للمسؤول في جدوله، وعند الموافقة يدخل هذا الجهاز تلقائياً */
 const KR='mihakk.req.v1';let reqTimer=0;
 const REQ_ERR={req_closed:'طلب الأكواد من الموقع متوقف حالياً. تواصل مع مسؤول المنصة.',req_limit:'وصلت طلبات اليوم للحد المسموح. جرّب غداً.',name:'اكتب اسمك الكامل.',phone:'اكتب رقم هاتف صحيحاً، مثلاً 0791234567.'};
 function gateView(v){$('#g-form').hidden=v!=='login';$('#r-form').hidden=v!=='form';$('#r-wait').hidden=v!=='wait';clearInterval(reqTimer);if(v==='wait'){const r=ls.get(KR);$('#r-who').textContent=r?.name?`باسم: ${r.name}`:'';reqTimer=setInterval(()=>{if(!document.hidden)checkReq(true)},45000)}}
-async function login(code){const x=await post({action:'login',code});AUTH={code,name:x.teacher?.name||''};ls.set(KA,AUTH);lastStatus=Date.now();unlock();return x}
+async function login(code){const x=await post({action:'login',code});AUTH={code,name:x.teacher?.name||'',admin:!!x.teacher?.admin};ls.set(KA,AUTH);lastStatus=Date.now();unlock();syStart();return x}
 async function checkReq(quiet){
   const st=$('#r-state'),b=$('#r-check');if(!quiet){b.disabled=true;st.textContent='جاري التحقق…'}
   try{
@@ -1364,7 +1459,7 @@ async function checkReq(quiet){
   }catch(e){if(!quiet)st.textContent=GATE_ERR[e.code]||ERR[e.code]||GATE_ERR.offline}
   finally{b.disabled=false}
 }
-async function refreshStatus(){if(!AUTH)return;lastStatus=Date.now();try{await post({action:'status'})}catch(e){if(AUTH_FAIL.includes(e.code)&&e.code!=='accounts_off')lockOut(e.code)}}
+async function refreshStatus(){if(!AUTH)return;lastStatus=Date.now();try{const x=await post({action:'status'});if(AUTH&&x.teacher&&!!x.teacher.admin!==!!AUTH.admin){AUTH.admin=!!x.teacher.admin;ls.set(KA,AUTH);showAcct();if(!AUTH.admin&&location.hash==='#admin')location.hash='#home'}}catch(e){if(AUTH_FAIL.includes(e.code)&&e.code!=='accounts_off')lockOut(e.code)}}
 if(!IN_CLAUDE){
   $('#g-form').addEventListener('submit',async e=>{
     e.preventDefault();const code=normCode($('#g-code').value),b=$('#g-go'),m=$('#g-msg');
@@ -1374,7 +1469,17 @@ if(!IN_CLAUDE){
     catch(x){m.textContent=GATE_ERR[x.code]||ERR[x.code]||GATE_ERR.offline}
     finally{b.disabled=false;b.textContent='ادخل'}
   });
-  $('#b-out').onclick=async()=>{if(await confirmBox('تسجيل الخروج من هذا الجهاز؟ ستحتاج كودك للدخول مرة أخرى، ويبقى الجهاز محسوباً من أجهزتك.','خروج'))lockOut('')};
+  $('#b-out').onclick=async()=>{
+    if(!(await confirmBox('تسجيل الخروج من هذا الجهاز؟ ستحتاج كودك للدخول مرة أخرى، ويبقى الجهاز محسوباً من أجهزتك.','خروج')))return;
+    if(syOn()&&(syLocal()||SY.dirty)){
+      let ok=!SY.dirty;if(!ok){toast('يحفظ نسختك الأونلاين…');ok=await syPush()}
+      const no=$('#dlg-no'),t0=no.textContent;no.textContent='أبقها على الجهاز';
+      const wipe=await confirmBox(ok?'حُفظت صفوفك وتقييماتك أونلاين، وترجع لك عند الدخول بكودك.\n\nإذا كان هذا الجهاز مشتركاً، امسحها منه الآن (مع ملفات أعمال الطلاب المرفوعة عليه).':'تعذّر حفظ آخر تغييراتك أونلاين (لا يوجد اتصال؟).\n\nإذا مسحتها من هذا الجهاز الآن تضيع هذه التغييرات. الأفضل أن تبقيها وتدخل لاحقاً ليكتمل الحفظ.',ok?'امسحها من هذا الجهاز':'امسحها على أي حال');
+      no.textContent=t0;
+      if(wipe){syWipeLocal();SY={};sySave()}
+    }
+    lockOut('');
+  };
   addEventListener('visibilitychange',()=>{if(!document.hidden&&AUTH&&Date.now()-lastStatus>600000)refreshStatus()});
   fetch(PROXY).then(r=>r.json()).then(x=>{if(x?.contact)$('#g-contact').textContent=x.contact;$('#g-reqbox').hidden=!x?.requests}).catch(()=>{});
   $('#g-req').onclick=()=>{gateView('form');$('#r-msg').textContent='';$('#r-name').focus()};
@@ -1736,8 +1841,8 @@ function nearQuote(text,q){
 }
 
 /* ---------- routing & steps ---------- */
-const VIEWS=['home','assess','batch','solve','ws','unpack','brief','library','pdf','about'];
-const NAVG={home:'home',assess:'assess',batch:'assess',solve:'brief',ws:'brief',brief:'brief',unpack:'brief',library:'library',pdf:'pdf',about:'pdf'};
+const VIEWS=['home','assess','batch','solve','ws','unpack','brief','library','pdf','about','admin'];
+const NAVG={home:'home',assess:'assess',batch:'assess',solve:'brief',ws:'brief',brief:'brief',unpack:'brief',library:'library',pdf:'pdf',about:'pdf',admin:''};
 function subnav(v){
   const G=NAVG[v],T=G==='assess'?[['assess',gw('طالبة واحدة','طالب واحد'),'i-user'],['batch','صف كامل','i-users']]:G==='brief'?[['solve','حلّ واجب','i-doc'],['brief','مولّد الواجبات','i-pen'],['ws','أوراق العمل','i-book'],['unpack','مفكك المعايير','i-spark']]:G==='pdf'?[['pdf','أدوات PDF','i-doc'],['about','كيف يعمل وأسئلة','i-star'],['privacy.html','الخصوصية والشروط','i-shield']]:null;
   const el=$('#subnav');el.hidden=!T;el.innerHTML=T?T.map(([h,x,i])=>`<a href="${h.includes('.')?h:'#'+h}"${h===v?' aria-current="page"':''}><svg aria-hidden="true"><use href="#${i}"/></svg>${esc(x)}</a>`).join(''):'';
@@ -1747,7 +1852,7 @@ function route(){
   for(const x of VIEWS)$('#v-'+x).hidden=x!==v;
   $$('nav a').forEach(a=>a.dataset.g===NAVG[v]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   subnav(v);if(v==='home')renderHome();
-  if(v==='assess')renderAssess();if(v==='library')renderLib();if(v==='brief')renderBrief();if(v==='solve')renderSolve();if(v==='ws')renderWS();if(v==='batch')renderBatch();
+  if(v==='assess')renderAssess();if(v==='library')renderLib();if(v==='brief')renderBrief();if(v==='solve')renderSolve();if(v==='ws')renderWS();if(v==='batch')renderBatch();if(v==='admin')renderAdmin();
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 function goStep(s){S.step=s;renderStep();save()}
@@ -2474,10 +2579,10 @@ $('#t-copy').onclick=()=>{if(TRK.length<2){toast('لا يوجد جدول بعد.
 $('#recs').addEventListener('click',async e=>{
   const o=e.target.closest('[data-open]')?.dataset.open,d=e.target.closest('[data-delrec]')?.dataset.delrec;
   if(o){const r=L.records.find(x=>x.id===o);if(r)openRecord(r)}
-  if(d){const r=L.records.find(x=>x.id===d);if(r&&await confirmBox(`حذف تقييم ${r.meta.learner} نهائياً من المكتبة؟`,'احذف')){L.records=L.records.filter(x=>x.id!==d);WDB.del(d).catch(()=>{});if(S.recordId===d){S.recordId=null;S.noAuto=1;save()}saveLib();renderLib()}}
+  if(d){const r=L.records.find(x=>x.id===d);if(r&&await confirmBox(`حذف تقييم ${r.meta.learner} نهائياً من المكتبة؟`,'احذف')){syGone(d);L.records=L.records.filter(x=>x.id!==d);WDB.del(d).catch(()=>{});if(S.recordId===d){S.recordId=null;S.noAuto=1;save()}saveLib();renderLib()}}
 });
 $('#cls-form').addEventListener('submit',e=>{e.preventDefault();const name=$('#c-name').value.trim();if(!name)return;L.classes.push({id:uid(),name,sector:$('#c-sector').value.trim(),level:$('#c-level').value.trim(),year:$('#c-year').value.trim()});saveLib();e.target.reset();renderLib();toast('أُضيف الصف.')});
-$('#cls-list').addEventListener('click',async e=>{const id=e.target.closest('[data-delcls]')?.dataset.delcls;if(!id)return;const c=L.classes.find(x=>x.id===id);if(!c||!(await confirmBox(`حذف الصف «${c.name}»؟ تبقى تقييماته في المكتبة بلا صف.`,'احذف')))return;L.classes=L.classes.filter(x=>x.id!==id);for(const r of L.records)if(r.meta.classId===id)r.meta.classId='';saveLib();renderLib()});
+$('#cls-list').addEventListener('click',async e=>{const id=e.target.closest('[data-delcls]')?.dataset.delcls;if(!id)return;const c=L.classes.find(x=>x.id===id);if(!c||!(await confirmBox(`حذف الصف «${c.name}»؟ تبقى تقييماته في المكتبة بلا صف.`,'احذف')))return;syGone(id);L.classes=L.classes.filter(x=>x.id!==id);if(Array.isArray(L.due)){syGone(L.due.filter(x=>x.cid===id).map(x=>x.id));L.due=L.due.filter(x=>x.cid!==id)}for(const r of L.records)if(r.meta.classId===id)r.meta.classId='';saveLib();renderLib()});
 const backup=()=>JSON.stringify({app:'mihakk',v:1,savedAt:Date.now(),lib:L});
 $('#bk-copy').onclick=()=>{copy(backup());localStorage.setItem(KBK,Date.now())};
 $('#bk-dl').onclick=()=>{saveFile(`mihakk-backup-${today()}.json`,backup());localStorage.setItem(KBK,Date.now())};
@@ -2746,11 +2851,11 @@ $('#snd-copy').onclick=()=>sndDo(null,false);$('#snd-no').onclick=()=>{$('#snd')
 $$('[data-sendrv]').forEach(b=>b.onclick=()=>openSend(null));
 $('#recs').addEventListener('click',e=>{const id=e.target.closest('[data-send]')?.dataset.send;if(id)openSend(id)});
 let ROS=null,RBACK=null;
-function rosCount(){const a=parseRoster($('#ros-in').value);$('#ros-n2').textContent=a.length?`${a.length} طالب، منهم ${a.filter(x=>x.email).length} بإيميل.`:''}
+function rosCount(){const a=parseRoster($('#ros-in').value);$('#ros-n2').textContent=a.length?`${arN(a.length,'طالب واحد','طالبان','طلاب','طالباً')}، منهم ${a.filter(x=>x.email).length} بإيميل.`:''}
 function rosRecs(c,name){const n=nName(name);return n?L.records.filter(r=>nName(r.meta.learner)===n&&(!r.meta.classId||r.meta.classId===c.id)).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0)):[]}
 function renderRos(){
   const c=ROS;if(!c)return;const all=c.students||[],q=nName($('#ros-q').value),rows=all.map((x,i)=>({x,i,rs:rosRecs(c,x.name)})),wr=rows.filter(o=>o.rs.length).length;
-  $('#ros-n').textContent=`${all.length} طالب، منهم ${all.filter(x=>x.email).length} بإيميل${wr?`، و${wr} لهم تقييم`:''}.`;
+  $('#ros-n').textContent=`${arN(all.length,'طالب واحد','طالبان','طلاب','طالباً')}، منهم ${all.filter(x=>x.email).length} بإيميل${wr?`، و${wr} لهم تقييم`:''}.`;
   const vis=q?rows.filter(o=>nName(o.x.name).includes(q)||String(o.x.email||'').toLowerCase().includes(q)):rows;
   $('#ros-list').innerHTML=vis.length?vis.map(({x,i,rs})=>{const r=rs[0],em=x.email||'';return`<tr><td class="ros-i">${i+1}</td><td>${avatar(x.name)}</td><td class="ros-em">${em?`<span dir="ltr">${esc(em)}</span>`:'<span class="mut">لا إيميل</span>'}</td><td>${r?pill(r)+(rs.length>1?` <button type="button" class="link" data-rall="${esc(x.name)}">و${rs.length-1} غيره</button>`:''):'<span class="mut">لا تقييم بعد</span>'}</td><td class="ros-act">${r?`<button type="button" class="btn ink" data-rsend="${esc(r.id)}">${r.sentAt?'أعد إرسال التقييم':'أرسل التقييم'}</button>`:''}${em?`<a class="btn" href="${esc(owaURL(em,'',''))}" target="_blank" rel="noopener">رسالة</a>`:'<button type="button" class="btn" disabled title="أضف إيميله من «عدّل القائمة»">رسالة</button>'}</td></tr>`}).join(''):`<tr><td colspan="5" class="empty">${all.length?'لا طالب بهذا الاسم أو الإيميل.':'لا طلاب في هذا الصف بعد.'}</td></tr>`;
 }
@@ -2775,8 +2880,8 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#snd')
 /* ---------- بدء جديد: حذف كل التقييمات من هذا المتصفح ---------- */
 $('#r-wipe').onclick=async()=>{
   const n=L.records.length;if(!n){toast('لا توجد تقييمات محفوظة.');return}
-  if(!(await confirmBox(`سيُحذف نهائياً ${arN(n,'تقييم واحد','تقييمان','تقييمات','تقييماً')} من هذا المتصفح مع أعمال الطلاب، وتبقى الصفوف وقوائم الطلاب. لا يمكن التراجع عن ذلك إلا من نسخة احتياطية. متابعة؟`,'احذفها كلها')))return;
-  const ids=L.records.map(r=>r.id);L.records=[];saveLib();
+  if(!(await confirmBox(`سيُحذف نهائياً ${arN(n,'تقييم واحد','تقييمان','تقييمات','تقييماً')} من هذا المتصفح ومن نسختك الأونلاين مع أعمال الطلاب، وتبقى الصفوف وقوائم الطلاب. لا يمكن التراجع عن ذلك إلا من نسخة احتياطية. متابعة؟`,'احذفها كلها')))return;
+  const ids=L.records.map(r=>r.id);syGone(ids);L.records=[];saveLib();
   for(const k of[...ids,'draft','batch'])WDB.del(k).catch(()=>{});
   BT=[];const keep={criteria:S.results?.demo?[]:S.criteria,guide:S.guide,critSrc:S.critSrc,meta:{...blank().meta,unit:S.meta.unit,assign:S.meta.assign,sector:S.meta.sector,level:S.meta.level,classId:S.meta.classId},deep:S.deep};
   clearImgs();S={...blank(),...keep,step:keep.criteria.length?'work':'crit'};workSig='';renderAssess();save();renderLib();renderBatch();
@@ -2977,7 +3082,7 @@ function start(d){
   S=valid(d?.S)?merge(d.S):valid(draft)?merge(draft):demo();
   S.files=S.files.filter(f=>f.kind!=='busy');
   $('#u-src').value=S.unpackSrc||'';renderUnpack();renderVerbs();route();restoreWork();restoreBatch();
-  if(!IN_CLAUDE){if(AUTH){unlock();refreshStatus()}else lockOut('')}
+  if(!IN_CLAUDE){if(AUTH){unlock();refreshStatus();syStart()}else lockOut('')}
 }
 /* ---------- v2: home, wording, voice, phrase bank, WhatsApp, Excel, library tabs ---------- */
 const KU='mihakk.ui.v1',KBK='mihakk.bk.v1',KBANK='mihakk.bank.v1';
@@ -3007,6 +3112,7 @@ function homeQuota(){
   $('#h-reset').textContent=`الأرقام هي الباقي لك. يتجدد كل رصيد الساعة 12 منتصف الليل بتوقيت الأردن${resetText()?`، ${resetText()}`:''}.`;
 }
 function renderHome(){
+  homeStart();
   const hr=new Date().getHours(),nm=bareName(AUTH?.name),R=L.records,cnt={wait:0,ok:0,sent:0,new:0};
   for(const r of R)cnt[recSt(r)]++;
   $('#h-hi').textContent=`${hr<12?'صباح الخير':'مساء الخير'}${nm?`، أ. ${nm}`:''}`;
@@ -3021,26 +3127,31 @@ function renderHome(){
   $('#h-clsn').textContent=L.classes.length?arN(L.classes.length,'صف واحد','صفان','صفوف','صفاً'):'';
   const go=o=>esc(JSON.stringify(o));
   $('#h-kpi').innerHTML=[['wait','بانتظار مراجعتك','var(--gold)'],['ok','معتمدة ولم تُرسل','var(--mint)'],['sent','أُرسلت للطلاب','var(--sky)'],['new','لم تُحلَّل بعد','var(--line2)']].map(([k,l,c])=>`<li><button type="button" data-hgo="${go({tab:'recs',st:k})}"><em style="--c:${c}"></em><span>${l}</span><b class="${cnt[k]?'':'z'}">${cnt[k]}</b></button></li>`).join('');
-  const taskRow=o=>{const p=x=>(x/o.n*100).toFixed(1);return`<div class="cls-t"><div class="cls-h"><b>${esc(o.task||'مهمة بلا اسم')}</b><span>${stu(o.n)}</span></div><div class="prog" role="img" aria-label="معتمد ${o.ok}، بانتظار المراجعة ${o.wait}، لم يُحلَّل ${o.nw}"><i style="width:${p(o.ok)}%;background:var(--mint)"></i><i style="width:${p(o.wait)}%;background:var(--gold)"></i><i style="width:${p(o.nw)}%;background:var(--line)"></i></div><div class="legend"><em style="--c:var(--mint)">معتمد ${o.ok}</em><em style="--c:var(--gold)">بانتظار المراجعة ${o.wait}</em>${o.nw?`<em style="--c:var(--line)">لم يُحلَّل ${o.nw}</em>`:''}<em style="--c:var(--sky)">أُرسل ${o.sent}</em><span class="acts2"><button type="button" class="link" data-hgo="${go({tab:'recs',cls:o.cid})}">التقييمات</button><button type="button" class="link" data-hgo="${go({tab:'trk',cls:o.cid,task:o.task})}">جدول المتابعة</button></span></div></div>`};
+  const dueOf=(cid,task)=>dueList().find(d=>d.cid===cid&&dueK(d.task)===dueK(task)),dueRow=(d,c)=>`<div class="cls-t"><div class="cls-h"><b>${esc(d.task)}</b><span>لم يُقيَّم أحد بعد</span></div><div class="cls-d">${dueBits(d,c,d.task)}</div></div>`;
+  const taskRow=o=>{const p=x=>(x/o.n*100).toFixed(1),c=L.classes.find(x=>x.id===o.cid),d=c&&dueOf(c.id,o.task),db=c?(d?dueBits(d,c,o.task):(o.sent<o.n||dueMiss(c,o.task).length)&&(c.students||[]).length?dueBits(null,c,o.task):''):'';return`<div class="cls-t"><div class="cls-h"><b>${esc(o.task||'مهمة بلا اسم')}</b><span>${stu(o.n)}</span></div>${db?`<div class="cls-d">${db}</div>`:''}<div class="prog" role="img" aria-label="معتمد ${o.ok}، بانتظار المراجعة ${o.wait}، لم يُحلَّل ${o.nw}"><i style="width:${p(o.ok)}%;background:var(--mint)"></i><i style="width:${p(o.wait)}%;background:var(--gold)"></i><i style="width:${p(o.nw)}%;background:var(--line)"></i></div><div class="legend"><em style="--c:var(--mint)">معتمد ${o.ok}</em><em style="--c:var(--gold)">بانتظار المراجعة ${o.wait}</em>${o.nw?`<em style="--c:var(--line)">لم يُحلَّل ${o.nw}</em>`:''}<em style="--c:var(--sky)">أُرسل ${o.sent}</em><span class="acts2"><button type="button" class="link" data-hgo="${go({tab:'recs',cls:o.cid})}">التقييمات</button><button type="button" class="link" data-hgo="${go({tab:'trk',cls:o.cid,task:o.task})}">جدول المتابعة</button></span></div></div>`};
   const SC={wait:'var(--gold)',ok:'var(--mint)',sent:'var(--sky)',new:'var(--line2)'},STT={wait:'بانتظار مراجعتك',ok:'معتمد ولم يُرسل',sent:'أُرسل له التقييم',new:'لم يُحلَّل بعد'};
   const last=c=>Math.max(0,...R.filter(r=>r.meta.classId===c.id).map(r=>r.savedAt||0)),CL=[...L.classes].sort((a,b)=>last(b)-last(a));
   let dots=false;
   const clsBlock=c=>{const xs=c.students||[],n=xs.length,em=xs.filter(x=>x.email).length,MX=18;
     const chips=xs.slice(0,MX).map(x=>{const r=rosRecs(c,x.name)[0],k=r?recSt(r):'';if(k)dots=true;return`<button type="button" class="sc" data-hros="${esc(c.id)}" data-hq="${esc(x.name)}"${k?` title="${STT[k]}"`:''}>${k?`<em style="--c:${SC[k]}"></em>`:''}${esc(x.name)}</button>`}).join('');
-    return`<div class="cls"><div class="cls-h"><b>${esc(c.name)}</b><span>${[c.sector,n?`${stu(n)}${em<n?`، ${em} بإيميل`:''}`:''].filter(Boolean).map(esc).join(' · ')}</span><span class="acts2"><button type="button" class="link" data-hros="${esc(c.id)}">${n?'قائمة الطلاب':'أضف الطلاب'}</button></span></div>${n?`<div class="stu">${chips}${n>MX?`<button type="button" class="sc more" data-hros="${esc(c.id)}">و${n-MX} غيرهم</button>`:''}</div>`:`<p class="empty">لا طلاب في هذا الصف بعد. أضف أسماءهم وإيميلاتهم من Excel مرة واحدة.</p>`}${gs.filter(o=>o.cid===c.id).slice(0,3).map(taskRow).join('')}</div>`};
+    return`<div class="cls"><div class="cls-h"><b>${esc(c.name)}</b><span>${[c.sector,n?`${stu(n)}${em<n?`، ${em} بإيميل`:''}`:''].filter(Boolean).map(esc).join(' · ')}</span><span class="acts2"><button type="button" class="link" data-hros="${esc(c.id)}">${n?'قائمة الطلاب':'أضف الطلاب'}</button></span></div>${n?`<div class="stu">${chips}${n>MX?`<button type="button" class="sc more" data-hros="${esc(c.id)}">و${n-MX} غيرهم</button>`:''}</div>`:`<p class="empty">لا طلاب في هذا الصف بعد. أضف أسماءهم وإيميلاتهم من Excel مرة واحدة.</p>`}${dueList().filter(d=>d.cid===c.id&&!gs.some(o=>o.cid===c.id&&dueK(o.task)===dueK(d.task))&&(dueIn(d.date)??-99)>=-14).sort((a,b)=>a.date<b.date?-1:1).slice(0,2).map(d=>dueRow(d,c)).join('')}${gs.filter(o=>o.cid===c.id).slice(0,3).map(taskRow).join('')}</div>`};
   const orphan=gs.filter(o=>!L.classes.some(c=>c.id===o.cid));
   $('#h-cls').innerHTML=CL.length||orphan.length?CL.slice(0,4).map(clsBlock).join('')+(CL.length>4?`<button type="button" class="link" data-hgo="${go({tab:'cls'})}">و${CL.length-4} غيرها في صفوفي ←</button>`:'')+(orphan.length?`<div class="cls"><div class="cls-h"><b>بدون صف</b><span>${arN(orphan.length,'مهمة واحدة','مهمتان','مهام','مهمة')}</span></div>${orphan.slice(0,3).map(taskRow).join('')}</div>`:'')+(dots?`<div class="legend cls-key"><span>النقطة بجانب الاسم:</span><em style="--c:var(--gold)">بانتظار مراجعتك</em><em style="--c:var(--mint)">معتمد</em><em style="--c:var(--sky)">أُرسل</em></div>`:''):`<p class="empty">أضف صفوفك وأسماء طلابك، فتظهر هنا مع تقدّم كل صف ومهمة.</p><button type="button" class="btn" data-hgo="${go({tab:'cls'})}">أضف صفوفك وأسماء طلابك</button>`;
   const T=[],now=new Date();now.setHours(0,0,0,0);
   if(cnt.wait)T.push(['gold','i-check',`${arN(cnt.wait,'تقييم واحد','تقييمان','تقييمات','تقييماً')} بانتظار مراجعتك`,gw('قرارات مبدئية من اقتراح الذكاء الاصطناعي: اقرئيها وعدّلي ثم اعتمدي.','قرارات مبدئية من اقتراح الذكاء الاصطناعي: اقرأها وعدّل ثم اعتمد.'),gw('راجعي','راجع'),{tab:'recs',st:'wait'}]);
   if(cnt.ok)T.push(['sky','i-mail',`${arN(cnt.ok,'تقييم معتمد واحد','تقييمان معتمدان','تقييمات معتمدة','تقييماً معتمداً')} بانتظار الإرسال`,'معتمدة ولم تُرسل للطلاب بعد.',gw('أرسلي','أرسل'),{tab:'recs',st:'ok'}]);
   if(cnt.new)T.push(['lil','i-doc',`${arN(cnt.new,'عمل محفوظ','عملان محفوظان','أعمال محفوظة','عملاً محفوظاً')} لم يُحلَّل بعد`,gw('افتحيه من صفوفي واضغطي «حلّل».','افتحه من صفوفي واضغط «حلّل».'),gw('افتحي','افتح'),{tab:'recs',st:'new'}]);
+  for(const d of dueList()){const c=L.classes.find(x=>x.id===d.cid),k=dueIn(d.date);if(!c||k==null||k>3||k<-7)continue;const m=dueMiss(c,d.task);if(!m.length&&(c.students||[]).length)continue;const day=dueDay(d.date);T.push([k<0?'cor':'gold','i-cal',`${k<0?'انتهى موعد التسليم':'موعد التسليم'} ${dueRel(k)}: ${d.task}`,`${c.name} · ${DAYN[day.getDay()]} ${fmtDate(day)}${m.length?` · بلا تقييم ${m.length}`:''}`,'تابع',{tab:'trk',cls:c.id,task:dueTask(d.task)}])}
   let nr=0;
   for(const r of R){if(!r.record?.resub||nr>=3)continue;const due=addWork(r.record.date||r.savedAt||Date.now(),15),late=due<now;if((now-due)/864e5>14)continue;nr++;T.push(['cor','i-clock',`إعادة تسليم: ${r.meta.learner||'—'}`,`${late?'انتهى الموعد':'آخر موعد'} ${DAYN[due.getDay()]} ${fmtDate(due)} · ${taskKey(r)}`,gw('افتحي','افتح'),{open:r.id}])}
   const bk=+localStorage.getItem(KBK)||0,dd=Math.floor((Date.now()-bk)/864e5);
-  if(R.length&&dd>=7)T.push(['mint','i-copy',gw('خذي نسخة احتياطية من مكتبتك','خذ نسخة احتياطية من مكتبتك'),bk?`آخر نسخة قبل ${arN(dd,'يوم','يومين','أيام','يوماً')}.`:'التقييمات محفوظة على هذا الجهاز فقط.',gw('خذيها','خذها'),{tab:'bk'}]);
+  if(syOn()&&syErr&&!AUTH_FAIL.includes(syErr))T.push(['cor','i-copy','لم تُحفظ آخر تغييراتك أونلاين',`${SYERR[syErr]||'تعذّر الاتصال بالخادم'}. نحاول من جديد تلقائياً.`,'احفظ الآن',{tab:'bk'}]);
+  if(R.length&&dd>=7&&!(syOn()&&SY.at&&!syErr))T.push(['mint','i-copy',gw('خذي نسخة احتياطية من مكتبتك','خذ نسخة احتياطية من مكتبتك'),bk?`آخر نسخة قبل ${arN(dd,'يوم','يومين','أيام','يوماً')}.`:'التقييمات محفوظة على هذا الجهاز فقط.',gw('خذيها','خذها'),{tab:'bk'}]);
   $('#h-todo').innerHTML=T.length?T.map(([c,i,a,b,l,o])=>`<li><span class="dot t-${c}"><svg aria-hidden="true"><use href="#${i}"/></svg></span><p>${esc(a)}<small>${esc(b)}</small></p><button type="button" class="btn" data-hgo="${go(o)}">${esc(l)}</button></li>`).join(''):'<li><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span><p>لا مهام معلّقة الآن.<small>كل شيء محدَّث.</small></p></li>';
 }
 $('#v-home').addEventListener('click',async e=>{
+  const du=e.target.closest('[data-due],[data-dueadd],#h-due');
+  if(du){openDue(du.id==='h-due'?{}:du.dataset.due?{id:du.dataset.due}:{cid:du.dataset.dueadd,task:du.dataset.duetask});return}
   const h=e.target.closest('[data-hros]');
   if(h){const c=L.classes.find(x=>x.id===h.dataset.hros);if(c){openRoster(c);if(h.dataset.hq&&!$('#ros-view').hidden){$('#ros-q').value=h.dataset.hq;renderRos()}}return}
   const b=e.target.closest('[data-hgo]');
@@ -3048,16 +3159,21 @@ $('#v-home').addEventListener('click',async e=>{
 });
 
 /* phrase bank */
-const BANK0=['الدليل واضح ويغطي متطلب المعيار.','الشرح عام ويحتاج إلى تفصيل وأمثلة أكثر.','يحتاج العمل إلى أمثلة من بيئة عمل حقيقية في الأردن.','ينقص ربط الإجابة بمتطلب المعيار مباشرة.','يُنصح بمراجعة المصطلحات المهنية وتدقيق اللغة.','يحتاج إلى تحليل أو تقييم مدعّم بالأسباب للوصول إلى مستوى أعلى.'];
+const BANKG=[
+  ['نقاط القوة',['الدليل واضح ويغطي متطلب المعيار.','العمل منظم ومتسلسل ويسهل تتبّعه.','المصطلحات المهنية دقيقة ومناسبة للمجال.','الأمثلة مناسبة ومرتبطة بالسيناريو المهني.','يُظهر العمل فهماً جيداً للمفاهيم الأساسية في الوحدة.']],
+  ['ما ينقص للنجاح',['الشرح عام ويحتاج إلى تفصيل وأمثلة أكثر.','ينقص ربط الإجابة بمتطلب المعيار مباشرة.','بعض أجزاء المهمة غير مكتملة، ويلزم استكمال كل متطلبات المعيار.','الوصف مختصر ولا يغطي كل النقاط المطلوبة.','يحتاج العمل إلى أمثلة من بيئة عمل حقيقية في الأردن.']],
+  ['للوصول إلى الاستحقاق',['يحتاج إلى شرح الأسباب وليس الوصف فقط.','يحتاج إلى مقارنة بين الخيارات وبيان أوجه التشابه والاختلاف.','يحتاج إلى تحليل أثر كل عامل وتوضيح العلاقة بين العوامل.','يحتاج إلى دعم الإجابة بأمثلة وأدلة محددة.']],
+  ['للوصول إلى الامتياز',['يحتاج إلى تحليل أو تقييم مدعّم بالأسباب للوصول إلى مستوى أعلى.','يحتاج إلى تقييم نقاط القوة والضعف والخروج بحكم مبرَّر.','يحتاج إلى توصيات واقعية مبنية على التحليل.','يحتاج إلى مناقشة البدائل وتبرير اختيار الأنسب.']],
+  ['العرض والمصادر',['يُنصح بمراجعة المصطلحات المهنية وتدقيق اللغة.','يُنصح بترتيب العمل بعناوين واضحة لكل جزء من المهمة.','يلزم ذكر مصادر المعلومات والصور المستخدمة.','يلزم إعادة صياغة المعلومات المنقولة بأسلوب شخصي.']]],BANK0=BANKG.flatMap(g=>g[1]);
 function bankMine(){const a=ls.get(KBANK);return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]}
 function bankCut(x){return x.length>36?x.slice(0,34)+'…':x}
-function bankHTML(id){return `<div class="bank" data-for="${esc(id)}">${bankMine().map((x,i)=>`<button type="button" class="mine" data-ph="${esc(x)}" title="${esc(x)}">${esc(bankCut(x))}<span data-del="${i}" title="احذف العبارة من البنك" aria-label="احذف العبارة من البنك">×</span></button>`).join('')}${BANK0.map(x=>`<button type="button" data-ph="${esc(x)}" title="${esc(x)}">${esc(bankCut(x))}</button>`).join('')}<button type="button" class="bsave" data-bsave="1">＋ احفظ ملاحظتي في البنك</button></div>`}
+function bankHTML(id){return `<div class="bank" data-for="${esc(id)}">${bankMine().map((x,i)=>`<button type="button" class="mine" data-ph="${esc(x)}" title="${esc(x)}">${esc(bankCut(x))}<span data-del="${i}" title="احذف العبارة من البنك" aria-label="احذف العبارة من البنك">×</span></button>`).join('')}${BANKG.map(([t,a])=>`<details class="bg"><summary>${t} <small class="lat">${a.length}</small></summary><div>${a.map(x=>`<button type="button" data-ph="${esc(x)}" title="${esc(x)}">${esc(bankCut(x))}</button>`).join('')}</div></details>`).join('')}<button type="button" class="bsave" data-bsave="1">＋ احفظ ملاحظتي في البنك</button></div>`}
 function refreshBanks(){$$('.bank').forEach(b=>{b.outerHTML=bankHTML(b.dataset.for)})}
 refreshBanks();
 document.addEventListener('click',e=>{
   const bk=e.target.closest('.bank');if(!bk)return;const ta=document.getElementById(bk.dataset.for);if(!ta)return;
   const del=e.target.closest('[data-del]');if(del){e.stopPropagation();const m=bankMine();m.splice(+del.dataset.del,1);ls.set(KBANK,m);refreshBanks();return}
-  if(e.target.closest('[data-bsave]')){const x=ta.value.trim();if(!x){toast(gw('اكتبي الملاحظة أولاً ثم احفظيها.','اكتب الملاحظة أولاً ثم احفظها.'));return}if(x.length>220){toast('الملاحظة طويلة. احفظ جملة قصيرة (أقل من 220 حرفاً).');return}const m=bankMine();if(!m.includes(x)&&!BANK0.includes(x)){m.unshift(x);ls.set(KBANK,m.slice(0,30))}refreshBanks();toast('حُفظت العبارة، وستظهر تحت كل ملاحظة.');return}
+  if(e.target.closest('[data-bsave]')){const x=ta.value.trim();if(!x){toast(gw('اكتبي الملاحظة أولاً ثم احفظيها.','اكتب الملاحظة أولاً ثم احفظها.'));return}if(x.length>220){toast('الملاحظة طويلة. احفظ جملة قصيرة (أقل من 220 حرفاً).');return}const m=bankMine();if(!m.includes(x)&&!BANK0.includes(x)){m.unshift(x);ls.set(KBANK,m.slice(0,60))}refreshBanks();toast('حُفظت العبارة، وستظهر تحت كل ملاحظة.');return}
   const ph=e.target.closest('[data-ph]');if(!ph)return;const x=ph.dataset.ph,v=ta.value.replace(/\s+$/,'');
   if(v.includes(x)){toast('العبارة موجودة في الملاحظة.');return}
   ta.value=v?v+(/[.!؟?،:]$/.test(v)?' ':'. ')+x:x;ta.dispatchEvent(new Event('input',{bubbles:true}));ta.focus();
@@ -3087,6 +3203,187 @@ function xlsBlob(rows){const x='\ufeff'+rows.map(r=>r.map(v=>String(v??'').repla
 const xlsName=s=>`${String(s).replace(/[\\/:*?"<>|]+/g,' ').trim()||'mihakk'}.csv`;
 $('#t-xls').onclick=()=>{if(TRK.length<2){toast('لا يوجد جدول بعد.');return}saveFile(xlsName(`جدول المتابعة - ${$('#t-task').value||''}`),xlsBlob(TRK))};
 $('#r-xls').onclick=()=>{if(!RS.length){toast('لا تقييمات في القائمة.');return}const SL={wait:'بانتظار المراجعة',ok:'معتمد',sent:'أُرسل',new:'لم يُحلَّل'},cn=id=>L.classes.find(c=>c.id===id)?.name||'';saveFile(xlsName(`تقييمات مِحَكّ ${today()}`),xlsBlob([['الطالب','الصف','المهمة','الدرجة','الحالة','التاريخ','البريد'],...RS.map(r=>[r.meta.learner,cn(r.meta.classId),taskKey(r),r.pending?'':(GL[r.grade]||r.grade||''),SL[recSt(r)],fmtDate(r.savedAt),r.meta.email||''])]))};
+/* ---------- النسخة الأونلاين: الصفوف والتقييمات والعبارات تُحفظ مشفّرة بكود المعلم عند الوسيط، فترجع له من أي جهاز ---------- */
+const KY='mihakk.sync.v1',SYK=[KL,KBANK,KM];
+let SY=ls.get(KY);if(!SY||typeof SY!=='object')SY={};
+let syTm=0,syBusy=null,syApply=false,syErr='',syGen=0,syRetry=0;
+const SYERR={offline:'لا يوجد اتصال بالإنترنت',sync_key:'تعذّر فتح النسخة الأونلاين بهذا الكود',sync_old:'متصفحك قديم ولا يفتح النسخة الأونلاين، حدّثه',sync_format:'النسخة الأونلاين غير صالحة'};
+function syOn(){return!IN_CLAUDE&&!!AUTH&&SY.off!==true&&!!(window.crypto&&crypto.subtle)}
+function sySave(){try{localStorage.setItem(KY,JSON.stringify(SY))}catch{}}
+{const set0=ls.set;ls.set=(k,v)=>{const r=set0(k,v);if(!syApply&&SYK.includes(k))syDirty();return r}}
+function syLocal(){return L.records.length>0||L.classes.length>0}
+function syDirty(){if(!syOn())return;syGen++;SY.dirty=true;sySave();syShow();clearTimeout(syTm);syTm=setTimeout(syPush,6000)}
+async function syKey(){const c=normCode(AUTH.code);if(syKey.k&&syKey.c===c)return syKey.k;const en=new TextEncoder(),base=await crypto.subtle.importKey('raw',en.encode(c),'PBKDF2',false,['deriveKey']);syKey.k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:en.encode('mihakk-sync-v1:'+c),iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);syKey.c=c;return syKey.k}
+function syB64(u){let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+function syUnB64(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+async function syGz(u,de){return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(de?new DecompressionStream('gzip'):new CompressionStream('gzip'))).arrayBuffer())}
+async function syPack(){const raw=new TextEncoder().encode(JSON.stringify({app:'mihakk',v:1,at:Date.now(),lib:L,bank:bankMine(),me:ls.get(KM)||null})),z=typeof CompressionStream==='function',body=z?await syGz(raw):raw,iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await syKey(),body)),out=new Uint8Array(12+ct.length);out.set(iv);out.set(ct,12);return(z?'e1:':'e0:')+syB64(out)}
+async function syUnpack(d){const m=/^(e[01]):/.exec(d||'');if(!m)throw{code:'sync_format'};if(m[1]==='e1'&&typeof DecompressionStream!=='function')throw{code:'sync_old'};const u=syUnB64(d.slice(3));let pt;try{pt=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},await syKey(),u.subarray(12)))}catch{throw{code:'sync_key'}}return JSON.parse(new TextDecoder().decode(m[1]==='e1'?await syGz(pt,true):pt))}
+function syGone(ids){const g=L.gone&&typeof L.gone==='object'?L.gone:(L.gone={});for(const id of[].concat(ids))if(id)g[id]=Date.now()}
+function syMerge(a,b){
+  const g={...(b.gone||{}),...(a.gone||{})},cut=Date.now()-150*864e5;for(const k in g)if(!(g[k]>cut))delete g[k];
+  const T=r=>Math.max(r.savedAt||0,r.sentAt||0),rm=new Map();
+  for(const r of[...(b.records||[]),...(a.records||[])]){if(!r?.id||g[r.id])continue;const o=rm.get(r.id);if(!o||T(r)>=T(o))rm.set(r.id,r)}
+  const cm=new Map();for(const c of b.classes||[])if(c?.id&&!g[c.id])cm.set(c.id,{...c,students:[...(c.students||[])]});
+  for(const c of a.classes||[]){if(!c?.id||g[c.id])continue;const o=cm.get(c.id);if(!o){cm.set(c.id,c);continue}const st=o.students.map(x=>({...x}));for(const s of c.students||[]){const x=st.find(y=>nName(y.name)===nName(s.name));if(x){if(s.email)x.email=s.email}else st.push(s)}cm.set(c.id,{...o,...c,students:st})}
+  const dm=new Map();for(const d of[...(b.due||[]),...(a.due||[])])if(d?.id&&!g[d.id])dm.set(d.id,d);
+  return{...b,...a,gone:g,classes:[...cm.values()],records:[...rm.values()].sort((x,y)=>(x.savedAt||0)-(y.savedAt||0)),due:[...dm.values()]}
+}
+function syUse(x,merge){
+  const lib=x?.lib;if(!lib||!Array.isArray(lib.records)||!Array.isArray(lib.classes))throw{code:'sync_format'};
+  const bank=Array.isArray(x.bank)?x.bank.filter(s=>typeof s==='string'):[];
+  syApply=true;
+  try{
+    if(merge){L=syMerge(L,lib);const m=bankMine();for(const s of bank)if(!m.includes(s))m.push(s);ls.set(KBANK,m.slice(0,60));if(x.me&&!ls.get(KM))ls.set(KM,x.me)}
+    else{L=lib;ls.set(KBANK,bank);if(x.me)ls.set(KM,x.me)}
+    if(!Array.isArray(L.due))L.due=[];
+    ls.set(KL,L);
+  }finally{syApply=false}
+  refreshBanks();fillLearners();const v=location.hash.slice(1)||'home';if(v==='home')renderHome();if(v==='library')renderLib();
+}
+async function syPull(merge){
+  const x=await post({action:'sync_get'});if(!x.t)return false;
+  const d=await syUnpack(x.data),mg=merge||(syLocal()&&!(SY.t&&!SY.dirty&&SY.code===AUTH.code));
+  syUse(d,mg&&syLocal());SY.t=x.t;SY.code=AUTH.code;SY.at=Date.now();SY.size=String(x.data).length;SY.dirty=!!(mg&&syLocal());if(SY.dirty)syGen++;sySave();return true;
+}
+function syPush(){
+  if(!syOn())return Promise.resolve(false);
+  if(syBusy)return syBusy.then(()=>SY.dirty?syPush():true);
+  clearTimeout(syTm);
+  const e0=syErr;
+  syBusy=(async()=>{syShow('busy');
+    try{
+      for(let i=0;i<3;i++){
+        const gen=syGen,data=await syPack(),x=await post({action:'sync_put',data,base:SY.t||0});
+        if(x.conflict){await syPull(true);continue}
+        SY.t=x.t;SY.code=AUTH.code;SY.at=Date.now();SY.size=data.length;if(syGen===gen)SY.dirty=false;syErr='';syRetry=0;sySave();
+        if(SY.dirty){clearTimeout(syTm);syTm=setTimeout(syPush,3000)}
+        return true}
+      return false
+    }catch(e){syErr=e?.code||'err';if(!AUTH_FAIL.includes(e?.code)){clearTimeout(syTm);syTm=setTimeout(syPush,Math.min(600000,30000*2**syRetry++))}return false}
+    finally{syBusy=null;syShow();if(syErr!==e0&&(location.hash.slice(1)||'home')==='home')renderHome()}})();
+  return syBusy;
+}
+let syChk=0;
+async function syStart(){
+  if(!syOn()){syShow();return}
+  if(syStart.on)return;syStart.on=1;syChk=Date.now();
+  try{
+    if(syBusy)await syBusy;
+    if(SY.code&&SY.code!==AUTH.code&&syLocal()){
+      const no=$('#dlg-no'),t0=no.textContent;no.textContent='هي بياناتي، أضفها';
+      const fresh=await confirmBox(`على هذا الجهاز صفوف وتقييمات محفوظة من دخول بكود آخر${SY.dirty?'، وآخر تغييراتها لم تُحفظ أونلاين':''}.\n\nإذا لم تكن لك، امسحها من هذا الجهاز وافتح بياناتك أنت.`,'افتح بياناتي أنا');
+      no.textContent=t0;
+      if(fresh)syWipeLocal();
+      SY={code:AUTH.code,dirty:!fresh};sySave();
+    }
+    syShow('busy');
+    const m=await post({action:'sync_get',meta:true});
+    if(!m.t){if(syLocal()||bankMine().length){SY.dirty=true;syGen++;sySave();await syPush()}else{syErr='';SY.code=AUTH.code;SY.t=0;SY.at=Date.now();sySave();syShow()}return}
+    if(m.t!==(SY.t||0)||SY.code!==AUTH.code)await syPull(false);
+    if(SY.dirty)await syPush();else{syErr='';syShow()}
+  }catch(e){syErr=e?.code||'err';syShow()}
+  finally{syStart.on=0}
+}
+function syWipeLocal(){
+  const ids=L.records.map(r=>r.id);syApply=true;try{L={classes:[],records:[],due:[]};ls.set(KL,L);localStorage.removeItem(KBANK);localStorage.removeItem(KM);localStorage.removeItem(KD)}finally{syApply=false}
+  for(const k of[...ids,'draft','batch'])WDB.del(k).catch(()=>{});
+  refreshBanks();
+}
+function syAgo(t){const m=Math.round((Date.now()-t)/60000);return m<1?'قبل لحظات':m<60?'قبل '+arN(m,'دقيقة','دقيقتين','دقائق','دقيقة'):m<1440?'قبل '+arN(Math.round(m/60),'ساعة','ساعتين','ساعات','ساعة'):'قبل '+arN(Math.round(m/1440),'يوم','يومين','أيام','يوماً')}
+function sySize(n){return n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB'}
+function syShow(s){
+  const el=$('#sync'),on=syOn();el.hidden=!on;
+  const k=s||(syBusy?'busy':syErr?'err':SY.dirty?'wait':SY.at?'ok':'wait');
+  const t={busy:'يحفظ أونلاين…',ok:'محفوظ أونلاين',wait:'سيُحفظ أونلاين',err:'غير محفوظ أونلاين'}[k];
+  el.dataset.s=k;$('#sync-t').textContent=t;el.title=t+(k==='err'?` (${SYERR[syErr]||'تعذّر الاتصال'})`:'')+(SY.at?` · آخر حفظ ${syAgo(SY.at)}`:'');
+  const st=$('#sy-st');if(st)st.textContent=!on?(SY.off?'الحفظ الأونلاين متوقف على هذا الجهاز.':'سجّل الدخول بكودك ليعمل الحفظ الأونلاين.'):el.title+(SY.size?` · الحجم ${sySize(SY.size)}`:'');
+  $('#sy-off').textContent=SY.off?'شغّل الحفظ الأونلاين':'أوقف الحفظ الأونلاين';
+  $('#sy-now').disabled=$('#sy-get').disabled=!on;
+}
+$('#sy-now').onclick=async()=>{if(!syOn())return;SY.dirty=true;syGen++;sySave();toast(await syPush()?'حُفظت نسختك الأونلاين.':`تعذّر الحفظ الأونلاين: ${SYERR[syErr]||'جرّب بعد قليل'}.`)};
+$('#sy-get').onclick=async()=>{if(!syOn())return;if(!(await confirmBox('تستبدل صفوف هذا الجهاز وتقييماته بالنسخة الأونلاين؟ أي تغيير على هذا الجهاز لم يُحفظ أونلاين سيُستبدل.','استرجعها')))return;
+  try{syShow('busy');const x=await post({action:'sync_get'});if(!x.t){toast('لا توجد نسخة أونلاين بعد.');return}syUse(await syUnpack(x.data),false);SY.t=x.t;SY.code=AUTH.code;SY.at=Date.now();SY.size=String(x.data).length;SY.dirty=false;syErr='';sySave();toast('استُرجعت النسخة الأونلاين.')}
+  catch(e){syErr=e?.code||'err';toast(`تعذّر الاسترجاع: ${SYERR[syErr]||'جرّب بعد قليل'}.`)}finally{syShow()}};
+$('#sy-off').onclick=async()=>{
+  if(SY.off){SY.off=false;sySave();syStart();return}
+  if(!(await confirmBox('إيقاف الحفظ الأونلاين وحذف نسختك الأونلاين؟ تبقى بياناتك على هذا الجهاز فقط، ولن ترجع لك من جهاز آخر.','أوقفه واحذف النسخة')))return;
+  try{await post({action:'sync_del'})}catch{}SY={off:true};sySave();syShow();toast('توقف الحفظ الأونلاين وحُذفت نسختك الأونلاين.')};
+addEventListener('online',()=>{if(syOn()&&(syErr||SY.dirty))syStart()});
+document.addEventListener('visibilitychange',()=>{if(!syOn())return;if(document.hidden){if(SY.dirty&&!syBusy)syPush()}else if(Date.now()-syChk>300000)syStart()});
+setInterval(()=>{if(!document.hidden&&syOn()&&!syBusy)syShow()},60000);
+
+/* ---------- لوحة المتابعة: لمدير المنصة فقط (عليه «نعم» في عمود «مدير المنصة») ---------- */
+let ADM=null,admBusy=false;
+async function renderAdmin(force){
+  if(!AUTH?.admin){location.hash='#home';return}
+  if(ADM&&!force){admDraw();return}
+  if(admBusy)return;admBusy=true;$('#adm-list').innerHTML='<tr><td colspan="7" class="adm-e">يحمّل…</td></tr>';
+  try{ADM=await post({action:'admin'});ADM.at=Date.now();admDraw()}
+  catch(e){if(e.code==='not_admin'&&AUTH){AUTH.admin=false;ls.set(KA,AUTH);showAcct()}$('#adm-list').innerHTML=`<tr><td colspan="7" class="adm-e">${esc(e.code==='not_admin'?'هذه اللوحة لمدير المنصة فقط.':ERR[e.code]||'تعذّر تحميل اللوحة. اضغط «حدّث».')}</td></tr>`}
+  finally{admBusy=false}
+}
+function admRel(t){if(!t)return'لم يستخدمها بعد';const d=new Date(t),z=x=>{const y=new Date(x);y.setHours(0,0,0,0);return y},k=Math.round((z(Date.now())-z(d))/864e5),hm=`${pad(d.getHours())}:${pad(d.getMinutes())}`;return k===0?`اليوم ${hm}`:k===1?`أمس ${hm}`:k<7?`قبل ${arN(k,'يوم','يومين','أيام','يوماً')}`:fmtDate(d)}
+function admDraw(){
+  const A=ADM,ts=A.teachers||[],q=nName($('#adm-q').value),sum=t=>t.today.a+t.today.ws+t.today.b,act=ts.filter(t=>sum(t)>0).length,on=ts.filter(t=>t.status!=='موقوف').length;
+  $('#adm-k').innerHTML=[[ts.length,'معلم مسجّل',`${on} فعّال`],[act,'استخدموا المنصة اليوم',''],[A.today.count,'تحليلات اليوم للجميع',`من ${A.today.limit} مسموحة`],[A.pending,'طلبات كود بانتظارك',A.pending?'وافق عليها من جدول الإدارة':'']].map(([n,l,s])=>`<div class="card adm-c"><b class="lat">${n}</b><span>${l}</span>${s?`<small>${esc(s)}</small>`:''}</div>`).join('');
+  $('#adm-sheet').href=A.sheet||'#';
+  const mx=Math.max(1,...ts.map(t=>Math.max(0,...(t.week?.d||[0])))),rows=ts.filter(t=>!q||nName(t.name+' '+t.school).includes(q)).sort((a,b)=>(b.last||0)-(a.last||0));
+  $('#adm-list').innerHTML=rows.length?rows.map(t=>{const w=t.week,wt=w?w.a+w.ws+w.b:0,td=sum(t);
+    return`<tr><td><div class="adm-n"><b>${esc(t.name)}</b>${t.admin?'<span class="pill">مدير</span>':''}${t.status==='موقوف'?'<span class="pill p-stop">موقوف</span>':''}</div><small>${esc(t.school||'—')}</small></td><td>${td?`<b class="lat">${td}</b><small>تقييم ${t.today.a} من ${Math.max(0,t.limit-(A.limits?.ws||0))} · أوراق ${t.today.ws} · واجبات ${t.today.b}</small>`:'<small>لا شيء</small>'}</td><td><div class="spark" role="img" aria-label="آخر 7 أيام: ${wt}">${(w?.d||[0,0,0,0,0,0,0]).map((v,i)=>`<i style="height:${Math.max(v?8:2,Math.round(v/mx*100))}%" title="${esc(A.days?.[i]||'')}: ${v}"></i>`).join('')}</div><small>${wt?`${wt} في 7 أيام`:'لا شيء'}</small></td><td class="lat">${t.total}</td><td><small>${admRel(t.last)}</small></td><td><small>${t.devices} من ${t.maxDevices}</small></td><td><small>${t.sync?`${syAgo(t.sync.t)} · ${sySize(t.sync.size)}`:'لا نسخة بعد'}</small></td></tr>`}).join(''):'<tr><td colspan="7" class="adm-e">لا معلم بهذا الاسم.</td></tr>';
+  $('#adm-at').textContent=`آخر تحديث ${syAgo(A.at)}`;
+}
+$('#adm-q').addEventListener('input',()=>{if(ADM)admDraw()});
+$('#adm-re').onclick=()=>renderAdmin(true);
+
+/* ---------- مواعيد التسليم: لكل صف ومهمة، تظهر في الرئيسية مع من بقي بلا تقييم ---------- */
+function dueK(s){return String(s||'').replace(/\s*[-–—]\s*/g,' — ').replace(/\s+/g,' ').trim()}
+function dueList(){return Array.isArray(L.due)?L.due:(L.due=[])}
+function dueDay(s){const d=new Date(String(s)+'T12:00:00');return isNaN(d)?null:d}
+function dueIn(s){const d=dueDay(s);if(!d)return null;const t=new Date();t.setHours(12,0,0,0);return Math.round((d-t)/864e5)}
+function dueRel(k){return k===0?'اليوم':k===1?'غداً':k===2?'بعد يومين':k>2?`بعد ${k<=10?k+' أيام':k+' يوماً'}`:k===-1?'أمس':k===-2?'قبل يومين':`قبل ${-k<=10?(-k)+' أيام':(-k)+' يوماً'}`}
+function dueTask(task){const r=L.records.find(x=>dueK(taskKey(x))===dueK(task));return r?taskKey(r):dueK(task)}
+function dueMiss(c,task){const has=new Set(L.records.filter(r=>r.meta.classId===c.id&&dueK(taskKey(r))===dueK(task)).map(r=>nName(r.meta.learner)));return(c.students||[]).filter(s=>!has.has(nName(s.name)))}
+function dueBits(d,c,task){
+  if(!d)return c?`<button type="button" class="link dadd" data-dueadd="${esc(c.id)}" data-duetask="${esc(task)}">حدّد موعد التسليم</button>`:'';
+  const k=dueIn(d.date),day=dueDay(d.date),miss=c?dueMiss(c,d.task):[];
+  return`<button type="button" class="due${k<0?' late':k<=3?' soon':''}" data-due="${esc(d.id)}" title="عدّل موعد التسليم"><svg aria-hidden="true"><use href="#i-cal"/></svg>التسليم ${DAYN[day.getDay()]} ${fmtDate(day)} · ${k<0?'انتهى '+dueRel(k):dueRel(k)}</button>${c&&(c.students||[]).length?(miss.length?`<button type="button" class="link miss" data-hros="${esc(c.id)}" title="${esc(miss.map(s=>s.name).join('، '))}">بلا تقييم: ${miss.length}</button>`:'<span class="miss ok">قُيِّم الجميع</span>'):''}`;
+}
+let DUEED=null;
+function openDue(o){
+  if(!L.classes.length){toast('أضف صفاً أولاً من «صفوفي».');return}
+  const d=o.id?dueList().find(x=>x.id===o.id):null;DUEED=d?.id||null;
+  $('#due-c').innerHTML=L.classes.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  $('#due-c').value=d?.cid||o.cid||L.classes[0].id;dueTasks();
+  $('#due-k').value=d?.task||o.task||'';$('#due-d').value=d?.date||'';$('#due-del').hidden=!d;$('#due-msg').textContent='';
+  $('#due-t').textContent=d?'عدّل موعد التسليم':'موعد تسليم جديد';$('#due').hidden=false;($('#due-k').value?$('#due-d'):$('#due-k')).focus();
+}
+function dueTasks(){const cid=$('#due-c').value,a=[...new Set([...L.records.filter(r=>r.meta.classId===cid),...L.records].map(taskKey))].filter(x=>x!=='مهمة بلا اسم');$('#dl-tasks').innerHTML=a.map(x=>`<option value="${esc(x)}">`).join('')}
+$('#due-c').onchange=dueTasks;
+$('#due-ok').onclick=()=>{
+  const cid=$('#due-c').value,task=dueTask($('#due-k').value),date=$('#due-d').value,m=$('#due-msg');
+  if(!task){m.textContent='اكتب اسم المهمة كما تكتبه في التقييم، مثل: الوحدة 1 — المهمة 1.';$('#due-k').focus();return}
+  if(!dueDay(date)){m.textContent='اختر تاريخ التسليم.';$('#due-d').focus();return}
+  const a=dueList(),same=a.find(x=>x.id!==DUEED&&x.cid===cid&&dueK(x.task)===dueK(task));if(same){a.splice(a.indexOf(same),1);syGone(same.id)}
+  const d=DUEED&&a.find(x=>x.id===DUEED);if(d)Object.assign(d,{cid,task,date});else a.push({id:uid(),cid,task,date});
+  $('#due').hidden=true;saveLib();toast('حُفظ موعد التسليم.');
+};
+$('#due-del').onclick=()=>{const a=dueList(),i=a.findIndex(x=>x.id===DUEED);if(i>=0){syGone(a[i].id);a.splice(i,1)}$('#due').hidden=true;saveLib();toast('حُذف موعد التسليم.')};
+$('#due-no').onclick=()=>{$('#due').hidden=true};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#due').hidden){e.stopPropagation();$('#due').hidden=true}},true);
+
+/* ---------- ابدأ هنا: خطوات أول استخدام في الرئيسية تُشطب وحدها ---------- */
+function homeStart(){
+  const el=$('#h-start'),u=ls.get(KU)||{},st=[
+    [L.classes.some(c=>(c.students||[]).length),'أضف صفك وأسماء طلابك','الصق الأسماء والإيميلات من Excel مرة واحدة.','افتح صفوفي',{tab:'cls'}],
+    [L.records.length>0,'قيّم أول طالب','ارفع المعايير وعمل الطالب، واضغط «اربط الأدلة واقترح الأحكام».','ابدأ التقييم','#assess'],
+    [L.records.some(r=>['ok','sent'].includes(recSt(r))),'راجع التقييم واعتمده','اقرأ القرارات المبدئية وعدّلها ثم اعتمدها.','راجع',{tab:'recs',st:'wait'}],
+    [L.records.some(r=>r.sentAt),'أرسل التقييم للطالب','يصله التقرير على إيميله من بريد المدرسة.','أرسل',{tab:'recs',st:'ok'}]],done=st.filter(x=>x[0]).length;
+  el.hidden=!!u.start0||done===st.length;if(el.hidden)return;
+  el.innerHTML=`<div class="hs-h"><div><p class="eyebrow">ابدأ هنا</p><h2>أربع خطوات وتصير جاهزاً</h2></div><span class="hs-n lat">${done}/${st.length}</span></div><ol class="hs-l">${st.map(([ok,a,b,l,o],i)=>`<li class="${ok?'ok':''}"><span class="hs-i">${ok?'✓':i+1}</span><p><b>${a}</b><small>${b}</small></p>${ok?'':typeof o==='string'?`<a class="btn" href="${o}">${l}</a>`:`<button type="button" class="btn" data-hgo="${esc(JSON.stringify(o))}">${l}</button>`}</li>`).join('')}</ol><div class="hs-f"><span></span><button type="button" class="link" id="hs-x">أخفِ هذه الخطوات</button></div>`;
+  $('#hs-x').onclick=()=>{ls.set(KU,{...(ls.get(KU)||{}),start0:1});el.hidden=true};
+}
+
 window.claude?.hot?.snapshot?.(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
