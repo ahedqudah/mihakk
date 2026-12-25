@@ -233,12 +233,15 @@ h2.sep{margin-top:48px;padding-top:24px;border-top:3px solid var(--ink)}
 .gstory p:last-child{margin:0}
 .ce.sp>input{grid-column:1;grid-row:1}.ce.sp>textarea{grid-column:2;grid-row:1/span 2}.ce.sp>.x{grid-column:3;grid-row:1}
 .cpart{grid-column:1;grid-row:2;display:flex;width:100%}.cpart span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.cpart button,.cpart button:last-child{flex:1;min-height:32px;padding:2px 0;font-weight:700}
+.cpart{flex-wrap:nowrap}.ce .cpart button,.ce .cpart button:last-child{flex:1 1 0;min-width:0;min-height:32px;padding:2px 0;font-weight:700}
 .split-l{margin:2px 0 6px}
+.npseg{margin:0 0 10px}.npseg button{min-height:34px;padding:4px 16px}
 .psel{margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
 .psel .sm{margin:0 0 8px;font-weight:600;font-size:15px}
 .psel .seg{display:flex;flex-wrap:nowrap;width:100%;max-width:460px}.psel .seg button{flex:1 1 0;min-width:0;padding:8px 4px;white-space:nowrap}
 .psel .hint{margin:8px 0 0}
+.psel .seg.n4{max-width:640px}
+@media(max-width:560px){.psel .seg.n4{display:grid;grid-template-columns:1fr 1fr}.psel .seg.n4 button:nth-child(-n+2){border-bottom:1px solid var(--line2)}.psel .seg.n4 button:nth-child(2n){border-inline-end:0}}
 .pst{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 0;font-size:14px;color:var(--mut)}
 .pst .ok{color:var(--ink);font-weight:600}
 .ph{font-size:17px;margin:24px 0 4px;padding-top:12px;border-top:3px solid var(--ink)}
@@ -781,7 +784,8 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
       </div>
       <div>
         <h2>المعايير المعتمدة <small id="crit-count" class="lat"></small></h2>
-        <label class="chk split-l"><input type="checkbox" id="split"> الواجب مقسوم على جزئين يُسلَّمان في وقتين مختلفين</label>
+        <label class="chk split-l"><input type="checkbox" id="split"> الواجب مقسوم على أجزاء تُسلَّم في أوقات مختلفة</label>
+        <div class="seg npseg" id="np-seg" role="group" aria-label="عدد أجزاء الواجب" hidden><button type="button" data-np="2" aria-pressed="true">جزءان</button><button type="button" data-np="3" aria-pressed="false">3 أجزاء</button></div>
         <p class="hint" id="split-sum" hidden></p>
         <div id="crit-list"></div>
         <p class="note" id="guide-note" hidden>حُمّلت إرشادات التقييم الرسمية لهذه الوحدة (الحد الأدنى المطلوب لكل درجة)، وتُرسل مع كل تحليل.</p>
@@ -1246,7 +1250,7 @@ footer .by b{font:700 12px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing
 <datalist id="levels"><option value="المستوى 1"><option value="المستوى 2"><option value="المستوى 3"></datalist>
 
 <div id="print-root"></div>
-<div class="dlg" id="due" hidden role="dialog" aria-modal="true" aria-labelledby="due-t"><div class="box"><h3 id="due-t">موعد تسليم جديد</h3><label for="due-c">الصف</label><select id="due-c"></select><label for="due-k">المهمة</label><input id="due-k" list="dl-tasks" autocomplete="off" placeholder="مثل: الوحدة 1 — المهمة 1"><datalist id="dl-tasks"></datalist><label for="due-p">التسليم</label><select id="due-p"><option value="0">الواجب كاملاً</option><option value="1">الجزء الأول</option><option value="2">الجزء الثاني</option></select><label for="due-d">آخر موعد للتسليم</label><input id="due-d" type="date"><p class="due-msg" id="due-msg" role="alert"></p><div class="row"><button type="button" class="btn ink" id="due-ok">احفظ</button><button type="button" class="btn" id="due-no">إلغاء</button><button type="button" class="btn red" id="due-del" hidden>احذف الموعد</button></div></div></div>
+<div class="dlg" id="due" hidden role="dialog" aria-modal="true" aria-labelledby="due-t"><div class="box"><h3 id="due-t">موعد تسليم جديد</h3><label for="due-c">الصف</label><select id="due-c"></select><label for="due-k">المهمة</label><input id="due-k" list="dl-tasks" autocomplete="off" placeholder="مثل: الوحدة 1 — المهمة 1"><datalist id="dl-tasks"></datalist><label for="due-p">التسليم</label><select id="due-p"><option value="0">الواجب كاملاً</option><option value="1">الجزء الأول</option><option value="2">الجزء الثاني</option><option value="3">الجزء الثالث</option></select><label for="due-d">آخر موعد للتسليم</label><input id="due-d" type="date"><p class="due-msg" id="due-msg" role="alert"></p><div class="row"><button type="button" class="btn ink" id="due-ok">احفظ</button><button type="button" class="btn" id="due-no">إلغاء</button><button type="button" class="btn red" id="due-del" hidden>احذف الموعد</button></div></div></div>
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlg-msg"><div class="box"><p id="dlg-msg"></p><div class="row"><button type="button" class="btn red" id="dlg-ok"></button><button type="button" class="btn" id="dlg-no">إلغاء</button></div></div></div>
 <div class="dlg" id="snd" hidden role="dialog" aria-modal="true" aria-labelledby="snd-t"><div class="box wide"><h3 id="snd-t">أرسل التقييم للطالب</h3>
 <label for="snd-to">بريد الطالب (Office 365)</label><input id="snd-to" type="email" dir="ltr" autocomplete="off" spellcheck="false">
@@ -1393,7 +1397,7 @@ async function restoreWork(){
   }finally{workSig=sigOf();workReady=true}
   renderCounts();renderStep();save();
 }
-function recOf(old){const G=gradeOf();return{id:S.recordId||uid(),savedAt:Date.now(),pending:!Object.values(S.decisions).some(d=>d.d),...(old?.sentAt?{sentAt:old.sentAt}:{}),meta:{...S.meta},criteria:S.criteria.map(c=>({id:c.id,code:c.code,text:c.text,...(c.part?{part:c.part}:{})})),guide:S.guide||'',decisions:JSON.parse(JSON.stringify(S.decisions)),results:S.results?{byCode:S.results.byCode,overall:S.results.overall,integrity:S.results.integrity,cut:S.results.cut||false,...(S.results.parts?{parts:S.results.parts}:{})}:null,record:{...S.record,assessor:me().assessor||''},iv:JSON.parse(JSON.stringify(S.iv||{})),grade:G.g,...(G.part?{part:G.part}:{})}}
+function recOf(old){const G=gradeOf();return{id:S.recordId||uid(),savedAt:Date.now(),pending:!Object.values(S.decisions).some(d=>d.d),...(old?.sentAt?{sentAt:old.sentAt}:{}),meta:{...S.meta},criteria:S.criteria.map(c=>({id:c.id,code:c.code,text:c.text,...(c.part?{part:c.part}:{})})),guide:S.guide||'',decisions:JSON.parse(JSON.stringify(S.decisions)),results:S.results?{byCode:S.results.byCode,overall:S.results.overall,integrity:S.results.integrity,cut:S.results.cut||false,...(S.results.parts?{parts:S.results.parts}:{})}:null,record:{...S.record,assessor:me().assessor||''},iv:JSON.parse(JSON.stringify(S.iv||{})),grade:G.g,...(G.np?{np:G.np}:{}),...(G.part?{part:G.done,wait:G.wait}:{})}}
 function autoRec(force){
   if(!S||S.results?.demo||!S.criteria.length||!S.meta.learner.trim()||(S.noAuto&&!force))return false;
   if(!force&&!S.recordId&&!(S.results||S.files.length||S.workText.trim()||Object.values(S.decisions).some(d=>d.d)))return false;
@@ -1613,12 +1617,12 @@ Write rationale, gaps, note, summary, strengths, improvements and integrity in s
 Reply with only JSON:
 {"criteria":[{"code":"","verdict":"met|partial|not_met","confidence":"high|medium|low","evidence":[{"quote":"","where":"","note":""}],"rationale":"","gaps":""}],"overall":{"summary":"","strengths":[""],"improvements":[""]},"integrity":""}
 Include every criterion once, with exactly these codes: ${cr.map(c=>c.code).join(', ')}.`,
-feedback:g=>{const f=S.record.gender==='f',G=gradeOf(),cr=G.part?partCrit(S,G.part):S.criteria;return `Write an assessor's written feedback to a BTEC learner at a school in Jordan, in clear, warm and direct Modern Standard Arabic, addressing the learner ${f?'as female (أنتِ)':'as male (أنتَ)'} by first name: ${S.meta.learner||'(no name given, use عزيزي/عزيزتي الطالب)'}.
+feedback:g=>{const f=S.record.gender==='f',G=gradeOf(),cr=crOf(S,G);return `Write an assessor's written feedback to a BTEC learner at a school in Jordan, in clear, warm and direct Modern Standard Arabic, addressing the learner ${f?'as female (أنتِ)':'as male (أنتَ)'} by first name: ${S.meta.learner||'(no name given, use عزيزي/عزيزتي الطالب)'}.
 Base it ONLY on the teacher's final decisions below. Do not mention artificial intelligence or any tool. Do not state or imply any grade other than: ${GE[g]||'none yet'}.
 
 Context: ${ctxLine()}
 DECISIONS:
-${G.part?`This assignment is split into two parts. Only ${G.part===1?'part 1':'part 2'} has been submitted so far, so this feedback covers that part only and the grade above is the grade for this part so far. Do not discuss the other part except to say it is still to come.\n`:''}${cr.map(c=>{const d=S.decisions[c.id]||{};const r=S.results?.byCode?.[key(c.code)];return `- ${c.code}: ${c.text}\n  teacher decision: ${d.d==='met'?'achieved':d.d==='not'?'not achieved':'not decided yet'}${d.note?`\n  teacher note: ${d.note}`:''}${r?.gaps&&d.d!=='met'?`\n  what is missing: ${r.gaps}`:''}`}).join('\n')}
+${G.part?`This assignment is split into ${G.np===3?'three':'two'} parts. Only ${G.done.map(p=>'part '+p).join(' and ')} ${G.done.length>1?'have':'has'} been submitted so far, so this feedback covers ${G.done.length>1?'those parts':'that part'} only and the grade above is the grade so far. Do not discuss ${G.wait.map(p=>'part '+p).join(' and ')} except to say ${G.wait.length>1?'they are':'it is'} still to come.\n`:''}${cr.map(c=>{const d=S.decisions[c.id]||{};const r=S.results?.byCode?.[key(c.code)];return `- ${c.code}: ${c.text}\n  teacher decision: ${d.d==='met'?'achieved':d.d==='not'?'not achieved':'not decided yet'}${d.note?`\n  teacher note: ${d.note}`:''}${r?.gaps&&d.d!=='met'?`\n  what is missing: ${r.gaps}`:''}`}).join('\n')}
 
 Write plain text with no Markdown symbols, in two parts:
 1) The feedback, 120 to 200 words: what was achieved (name the criterion codes), then for each criterion not achieved what is missing and exactly how to improve it.
@@ -1738,29 +1742,41 @@ function gradeCalc(crit,isMet){
   const all=a=>a.length>0&&a.every(Boolean);
   if(!all(by.P))return all(by.L1)?'L1':'U';if(!all(by.M))return'P';return all(by.D)?'D':'M';
 }
-/* واجب مقسوم على جزئين: لكل معيار جزؤه، ويُسلَّم كل جزء في وقته، ثم تُحسب العلامة النهائية من الجزئين */
-const PARTN=['الواجب كاملاً','الجزء الأول','الجزء الثاني'],PARTL=['للواجب كاملاً','للجزء الأول','للجزء الثاني'];
-const splitOn=crit=>(crit||[]).some(c=>c.part===1||c.part===2);
-const partOf=c=>c.part===2?2:1;
+/* واجب مقسوم على أجزاء (جزءان أو 3): لكل معيار جزؤه، ويُسلَّم كل جزء في وقته، ثم تُحسب العلامة النهائية من الأجزاء كلها */
+const PARTN=['الواجب كاملاً','الجزء الأول','الجزء الثاني','الجزء الثالث'],PARTL=['للواجب كاملاً','للجزء الأول','للجزء الثاني','للجزء الثالث'];
+const splitOn=crit=>(crit||[]).some(c=>c.part===1||c.part===2||c.part===3);
+const partOf=c=>c.part===2||c.part===3?c.part:1;
+/* عدد الأجزاء: المحفوظ (np) أو أكبر جزء مستعمل، وجزءان على الأقل */
+const npOf=st=>splitOn(st?.criteria)?Math.min(3,Math.max(2,st.np||0,...st.criteria.map(partOf))):0;
+const partList=st=>[1,2,3].slice(0,npOf(st));
 const partCrit=(st,p)=>p&&splitOn(st.criteria)?st.criteria.filter(c=>partOf(c)===p):st.criteria;
 function partIn(st,p){return partCrit(st,p).some(c=>st.results?.byCode?.[key(c.code)]||st.decisions?.[c.id]?.d)}
-function stageOf(st){if(!splitOn(st.criteria))return 0;const a=partIn(st,1),b=partIn(st,2);return a&&!b?1:b&&!a?2:0}
+/* الأجزاء التي لها معايير، وما سُلِّم منها */
+const partsUsed=st=>partList(st).filter(p=>partCrit(st,p).length);
+const partsDone=st=>partsUsed(st).filter(p=>partIn(st,p));
+/* الأجزاء المسلَّمة حتى الآن ما دام الواجب لم يكتمل، وإلا [] */
+function stageOf(st){const u=partsUsed(st),d=u.filter(p=>partIn(st,p));return d.length&&d.length<u.length?d:[]}
+const pjoin=ps=>ps.map(p=>PARTN[p]).join(' و'),pjoinL=ps=>ps.map((p,i)=>i?PARTN[p]:PARTL[p]).join(' و'),pnum=ps=>`الجزء ${ps.join(' و')}`;
+/* أجزاء تقييم محفوظ: القديم يحفظ رقم الجزء المسلَّم (من جزئين)، والجديد قائمتين: المسلَّم والمنتظر */
+const recDone=r=>Array.isArray(r?.part)?r.part:r?.part?[r.part]:[];
+const recWait=r=>Array.isArray(r?.wait)?r.wait:r?.part&&!Array.isArray(r.part)?[3-r.part]:[];
+const crOf=(st,G)=>G.part?(st.criteria||[]).filter(c=>G.done.includes(partOf(c))):st.criteria||[];
 function gradeOf(st=S){
-  const p=stageOf(st),cr=p?partCrit(st,p):st.criteria,met=c=>st.decisions?.[c.id]?.d==='met';
-  const o={g:gradeCalc(cr,met),n:cr.length,dec:cr.filter(c=>st.decisions?.[c.id]?.d).length};
-  if(p){o.part=p;o.max=gradeCalc(st.criteria,c=>partOf(c)===p?met(c):true);o.left=st.criteria.length-cr.length}
+  const ps=stageOf(st),cr=ps.length?st.criteria.filter(c=>ps.includes(partOf(c))):st.criteria,met=c=>st.decisions?.[c.id]?.d==='met';
+  const o={g:gradeCalc(cr,met),n:cr.length,dec:cr.filter(c=>st.decisions?.[c.id]?.d).length,np:npOf(st)};
+  if(ps.length){o.part=ps;o.done=ps;o.wait=partsUsed(st).filter(p=>!ps.includes(p));o.max=gradeCalc(st.criteria,c=>ps.includes(partOf(c))?met(c):true);o.left=st.criteria.length-cr.length}
   return o;
 }
-function gradeLine(G){return `${GL[G.g]||G.g}${GE[G.g]?` (${GE[G.g]})`:''}${G.part?` — ${PARTN[G.part]} فقط، والعلامة النهائية بعد تسليم ${PARTN[3-G.part]}`:''}`}
-function partsOverall(P){const ks=[1,2,0].filter(k=>P[k]),one=ks.length<2,pre=k=>one?'':PARTN[k]+': ';
+function gradeLine(G){return `${GL[G.g]||G.g}${GE[G.g]?` (${GE[G.g]})`:''}${G.part?` — ${pjoin(G.done)} فقط، والعلامة النهائية بعد تسليم ${pjoin(G.wait)}`:''}`}
+function partsOverall(P){const ks=[1,2,3,0].filter(k=>P[k]),one=ks.length<2,pre=k=>one?'':PARTN[k]+': ';
   return{summary:ks.map(k=>P[k].overall?.summary?pre(k)+P[k].overall.summary:'').filter(Boolean).join('\n'),strengths:[...new Set(ks.flatMap(k=>P[k].overall?.strengths||[]))],improvements:[...new Set(ks.flatMap(k=>P[k].overall?.improvements||[]))]}}
 function mergeRes(old,R,p,x){
   const o=old&&!old.demo?old:null,P={...(o?.parts||(o?.overall?{0:{overall:o.overall,integrity:o.integrity||''}}:{}))};
   P[p]={overall:R.overall,integrity:R.integrity||'',cut:!!x?.cut,at:Date.now()};
-  const ks=[1,2,0].filter(k=>P[k]);
+  const ks=[1,2,3,0].filter(k=>P[k]);
   return{demo:false,byCode:{...(o?.byCode||{}),...R.byCode},overall:partsOverall(P),integrity:ks.map(k=>P[k].integrity?(ks.length>1?PARTN[k]+': ':'')+P[k].integrity:'').filter(Boolean).join('\n'),cut:ks.some(k=>P[k].cut),imgNote:x?.imgNote||'',parts:P};
 }
-function partRows(st,row,head){if(!splitOn(st.criteria))return st.criteria.map(row).join('');return[1,2].map(p=>{const cr=partCrit(st,p);return cr.length?head(p,partIn(st,p))+cr.map(row).join(''):''}).join('')}
+function partRows(st,row,head){if(!splitOn(st.criteria))return st.criteria.map(row).join('');return partList(st).map(p=>{const cr=partCrit(st,p);return cr.length?head(p,partIn(st,p))+cr.map(row).join(''):''}).join('')}
 const aimOf=code=>key(code).replace(/[PMD]\d+[A-Z]?$/,'');
 
 /* ---------- files ---------- */
@@ -1934,7 +1950,7 @@ for(const[id,k]of Object.entries(MF))$('#'+id).addEventListener('input',e=>{S.me
 $('#m-class').addEventListener('change',e=>{S.meta.classId=e.target.value;fillLearners();autoEmail();save()});
 $('#m-learner').addEventListener('input',()=>{autoEmail();save()});
 /* اسم طالب قُيِّم له جزء واحد فقط: يُختار الجزء الآخر تلقائياً */
-function partAuto(){if(!S||!splitOn(S.criteria)||S.recordId||!S.part)return;const n=nName(S.meta.learner);if(!n)return;const t=taskKey({meta:S.meta}),r=L.records.find(r=>nName(r.meta?.learner)===n&&taskKey(r)===t&&splitOn(r.criteria));if(!r)return;const a=partIn(r,1),b=partIn(r,2);if(a!==b){const k=a?2:1;if(S.part!==k){setPart(k);return true}}}
+function partAuto(){if(!S||!splitOn(S.criteria)||S.recordId||!S.part)return;const n=nName(S.meta.learner);if(!n)return;const t=taskKey({meta:S.meta}),r=L.records.find(r=>nName(r.meta?.learner)===n&&taskKey(r)===t&&splitOn(r.criteria));if(!r)return;const d=partsDone(r),k=d.length?partsUsed(r).find(p=>!d.includes(p)):0;if(k&&S.part!==k){setPart(k);return true}}
 $('#m-learner').addEventListener('change',()=>{if(!partAuto())renderPsel()});
 $('#m-email').addEventListener('input',()=>{S.meta.emailAuto=false});
 $('#crit-src').addEventListener('input',e=>{S.critSrc=e.target.value;save()});
@@ -1946,9 +1962,9 @@ let PREV=[];
 function renderCrit(){
   $('#crit-src').value=S.critSrc;
   $('#crit-count').textContent=S.criteria.length?`(${S.criteria.length})`:'';
-  const sp=splitOn(S.criteria);$('#split').checked=sp;$('#split').disabled=!S.criteria.length;
-  {const a=partCrit(S,1).length,b=partCrit(S,2).length,el=$('#split-sum');el.hidden=!sp;if(sp)el.textContent=`${PARTN[1]}: ${arN(a,'معيار واحد','معياران','معايير','معياراً')} · ${PARTN[2]}: ${b?arN(b,'معيار واحد','معياران','معايير','معياراً'):'لا معايير بعد'}. اختر «ج2» لكل معيار يُسلَّم في الجزء الثاني.`}
-  $('#crit-list').innerHTML=S.criteria.length?S.criteria.map(c=>`<div class="ce${sp?' sp':''}" data-id="${esc(c.id)}"><input class="lat" aria-label="رمز المعيار" id="cc-${esc(c.id)}" data-f="code" value="${esc(c.code)}" placeholder="A.P1"><textarea aria-label="نص المعيار" id="ct-${esc(c.id)}" data-f="text" rows="2">${esc(c.text)}</textarea>${sp?`<div class="seg cpart" role="group" aria-label="جزء المعيار ${esc(c.code)}"><span>الجزء</span><button type="button" data-cp="1" aria-pressed="${partOf(c)===1}" title="الجزء الأول">ج1</button><button type="button" data-cp="2" aria-pressed="${partOf(c)===2}" title="الجزء الثاني">ج2</button></div>`:''}<button type="button" class="btn x" data-del="${esc(c.id)}" aria-label="احذف المعيار ${esc(c.code)}">×</button></div>`).join(''):'<p class="empty">لا معايير بعد. الصقها واضغط «استخرج المعايير»، أو أضفها يدوياً.</p>';
+  const sp=splitOn(S.criteria);$('#split').checked=sp;$('#split').disabled=!S.criteria.length;{const g=$('#np-seg'),n=npOf(S);g.hidden=!sp;for(const b of g.querySelectorAll('[data-np]'))b.setAttribute('aria-pressed',String(+b.dataset.np===n))}
+  {const el=$('#split-sum'),cnt=p=>{const k=partCrit(S,p).length;return k?arN(k,'معيار واحد','معياران','معايير','معياراً'):'لا معايير بعد'};el.hidden=!sp;if(sp)el.textContent=`${partList(S).map(p=>`${PARTN[p]}: ${cnt(p)}`).join(' · ')}. ${npOf(S)===3?'اختر «ج2» أو «ج3» تحت رمز كل معيار يُسلَّم في جزء لاحق.':'اختر «ج2» لكل معيار يُسلَّم في الجزء الثاني.'}`}
+  $('#crit-list').innerHTML=S.criteria.length?S.criteria.map(c=>`<div class="ce${sp?' sp':''}" data-id="${esc(c.id)}"><input class="lat" aria-label="رمز المعيار" id="cc-${esc(c.id)}" data-f="code" value="${esc(c.code)}" placeholder="A.P1"><textarea aria-label="نص المعيار" id="ct-${esc(c.id)}" data-f="text" rows="2">${esc(c.text)}</textarea>${sp?`<div class="seg cpart" role="group" aria-label="جزء المعيار ${esc(c.code)}"><span>الجزء</span>${partList(S).map(p=>`<button type="button" data-cp="${p}" aria-pressed="${partOf(c)===p}" title="${PARTN[p]}">ج${p}</button>`).join('')}</div>`:''}<button type="button" class="btn x" data-del="${esc(c.id)}" aria-label="احذف المعيار ${esc(c.code)}">×</button></div>`).join(''):'<p class="empty">لا معايير بعد. الصقها واضغط «استخرج المعايير»، أو أضفها يدوياً.</p>';
   const seen=new Map();for(const r of L.records){const k=taskKey(r);if(!seen.has(k))seen.set(k,r)}
   PREV=[...seen.entries()];
   $('#crit-prev').innerHTML='<option value="">— اختر وحدة أو مهمة —</option>'+presetOpts('p')+(PREV.length?'<optgroup label="من مكتبتك">'+PREV.map(([k],i)=>`<option value="l${i}">${esc(k)}</option>`).join('')+'</optgroup>':'');
@@ -1956,11 +1972,12 @@ function renderCrit(){
 }
 $('#crit-list').addEventListener('input',e=>{const c=S.criteria.find(x=>x.id===e.target.closest('.ce')?.dataset.id);if(!c)return;c[e.target.dataset.f]=e.target.value;renderCounts();save()});
 $('#crit-list').addEventListener('click',e=>{const cp=e.target.closest('[data-cp]');if(cp){const c=S.criteria.find(x=>x.id===cp.closest('.ce')?.dataset.id);if(c){c.part=+cp.dataset.cp;renderCrit();renderCounts();save()}return}const id=e.target.closest('[data-del]')?.dataset.del;if(!id)return;S.criteria=S.criteria.filter(c=>c.id!==id);delete S.decisions[id];renderCrit();renderCounts();save()});
-$('#split').addEventListener('change',e=>{if(e.target.checked){for(const c of S.criteria)c.part=partOf(c);if(!S.part)S.part=1}else{for(const c of S.criteria)delete c.part;S.part=0}renderCrit();renderCounts();save()});
+$('#split').addEventListener('change',e=>{if(e.target.checked){for(const c of S.criteria)c.part=partOf(c);S.np=S.np||2;if(!S.part)S.part=1}else{for(const c of S.criteria)delete c.part;S.part=0;S.np=0}renderCrit();renderCounts();save()});
+$('#np-seg').addEventListener('click',e=>{const b=e.target.closest('[data-np]');if(!b||!splitOn(S.criteria))return;const n=+b.dataset.np;if(n===npOf(S))return;if(n<3)for(const c of S.criteria)if(c.part===3)c.part=2;S.np=n;if(S.part>n)S.part=n;renderCrit();renderCounts();save()});
 $('#b-addcrit').onclick=()=>{const c={id:uid(),code:'',text:''};if(splitOn(S.criteria))c.part=partOf(S.criteria[S.criteria.length-1]);S.criteria.push(c);renderCrit();renderCounts();$('#cc-'+c.id).focus();save()};
 async function replaceCriteria(list,meta,guide){
   if(Object.values(S.decisions).some(d=>d.d)&&!(await confirmBox('استبدال المعايير يمسح قراراتك الحالية في هذه المهمة. متابعة؟','استبدل')))return false;
-  S.criteria=list;S.decisions={};S.results=null;S.guide=guide||'';S.part=splitOn(list)?S.part||1:0;
+  S.criteria=list;S.decisions={};S.results=null;S.guide=guide||'';S.part=splitOn(list)?Math.min(S.part||1,npOf({criteria:list})):0;S.np=splitOn(list)?npOf({criteria:list}):0;
   if(meta)for(const k of['unit','assign','sector','level'])if(meta[k])S.meta[k]=meta[k];
   renderAssess();save();return true;
 }
@@ -1987,9 +2004,9 @@ $('#b-extract').onclick=async()=>{
 function pselHTML(bt){
   if(!S||!splitOn(S.criteria))return'';const p=S.part||0,codes=partCrit(S,p).map(c=>esc(c.code||'?')).join(' · ');let st='';
   if(!bt){const r=partPrev();
-    if(S.recordId&&(partIn(S,1)||partIn(S,2)))st=`<p class="pst">${[1,2].map(k=>`<span class="${partIn(S,k)?'ok':''}">${PARTN[k]}: ${partIn(S,k)?'قُيِّم ✓':'لم يُسلَّم بعد'}</span>`).join('')}</p>`;
-    else if(r)st=`<p class="pst">يوجد تقييم محفوظ ${PARTL[3-p]} باسم «${esc(r.meta.learner)}»، وسيُضاف إليه ${PARTN[p]} في التقييم نفسه.</p>`}
-  return `<p class="sm">${bt?'ماذا سلّم الطلاب هذه المرة؟':'ماذا سلّم الطالب هذه المرة؟'}</p><div class="seg" role="group" aria-label="التسليم">${[1,2,0].map(k=>`<button type="button" data-part="${k}" aria-pressed="${p===k}">${PARTN[k]}</button>`).join('')}</div><p class="hint">يُحلَّل في هذا التسليم: <span class="lat">${codes||'—'}</span></p>${st}`;
+    if(S.recordId&&partsDone(S).length)st=`<p class="pst">${partsUsed(S).map(k=>`<span class="${partIn(S,k)?'ok':''}">${PARTN[k]}: ${partIn(S,k)?'قُيِّم ✓':'لم يُسلَّم بعد'}</span>`).join('')}</p>`;
+    else if(r)st=`<p class="pst">يوجد تقييم محفوظ ${pjoinL(partsDone(r))} باسم «${esc(r.meta.learner)}»، وسيُضاف إليه ${PARTN[p]} في التقييم نفسه.</p>`}
+  return `<p class="sm">${bt?'ماذا سلّم الطلاب هذه المرة؟':'ماذا سلّم الطالب هذه المرة؟'}</p><div class="seg${npOf(S)===3?' n4':''}" role="group" aria-label="التسليم">${[...partList(S),0].map(k=>`<button type="button" data-part="${k}" aria-pressed="${p===k}">${PARTN[k]}</button>`).join('')}</div><p class="hint">يُحلَّل في هذا التسليم: <span class="lat">${codes||'—'}</span></p>${st}`;
 }
 function renderPsel(){for(const[id,bt]of[['psel',0],['bt-psel',1]]){const el=$('#'+id);if(!el)continue;const h=pselHTML(bt);el.hidden=!h;el.innerHTML=h}}
 function setPart(k){
@@ -2000,27 +2017,27 @@ function setPart(k){
 document.addEventListener('click',e=>{const b=e.target.closest('#psel [data-part],#bt-psel [data-part]');if(b)setPart(+b.dataset.part)});
 function partFiles(p){if(!p)return S.files;const tagged=S.files.some(f=>f.part);return S.files.filter(f=>f.part===p||(!f.part&&!tagged))}
 /* اسم طالب له تقييم محفوظ للجزء الآخر من المهمة نفسها: يُضاف هذا الجزء إليه بدل تقييم جديد */
-function partPrev(){if(!S||!splitOn(S.criteria)||!S.part||S.recordId||S.results?.demo)return null;const n=nName(S.meta.learner);if(!n)return null;const t=taskKey({meta:S.meta});return L.records.find(r=>nName(r.meta?.learner)===n&&taskKey(r)===t&&splitOn(r.criteria)&&partIn(r,3-S.part)&&!partIn(r,S.part))||null}
+function partPrev(){if(!S||!splitOn(S.criteria)||!S.part||S.recordId||S.results?.demo)return null;const n=nName(S.meta.learner);if(!n)return null;const t=taskKey({meta:S.meta});return L.records.find(r=>nName(r.meta?.learner)===n&&taskKey(r)===t&&splitOn(r.criteria)&&partsDone(r).length&&!partIn(r,S.part))||null}
 let PATT=null;
 function partAttach(){
   const r=partPrev();if(!r)return Promise.resolve(false);if(PATT)return PATT;
   PATT=(async()=>{try{
     let w=null;try{w=await WDB.get(r.id)}catch{}
     if(S.recordId||partPrev()!==r)return false;
-    const p=S.part,cur=S.criteria,tag=new Map(cur.map(c=>[key(c.code),c.part]));
+    const p=S.part,od=partsDone(r).find(k=>k!==p)||(p===1?2:1),cur=S.criteria,tag=new Map(cur.map(c=>[key(c.code),c.part]));
     const crit=r.criteria.map(c=>({...c,part:c.part||tag.get(key(c.code))||1}));
     for(const c of cur)if(!crit.some(x=>key(x.code)===key(c.code)))crit.push({...c});
     const dec=JSON.parse(JSON.stringify(r.decisions||{}));
     for(const c of crit){const k=cur.find(x=>key(x.code)===key(c.code)),d=k&&S.decisions[k.id];if(d?.d&&partOf(c)===p)dec[c.id]=d}
     const files=[];
-    for(const f of w?.files||[]){const{imgs,...g}=f;if(imgs?.length)IM.set(g.id,imgs.map(x=>({...x,url:URL.createObjectURL(x.blob)})));files.push({...g,part:g.part||3-p})}
-    if(w?.workText?.trim()){const wp=w.wtPart||3-p;files.push({id:uid(),name:`نص ملصق — ${PARTN[wp]}`,kind:'txt',pages:null,text:w.workText,range:'',scanned:0,note:'',part:wp})}
+    for(const f of w?.files||[]){const{imgs,...g}=f;if(imgs?.length)IM.set(g.id,imgs.map(x=>({...x,url:URL.createObjectURL(x.blob)})));files.push({...g,part:g.part||od})}
+    if(w?.workText?.trim()){const wp=w.wtPart||od;files.push({id:uid(),name:`نص ملصق — ${PARTN[wp]}`,kind:'txt',pages:null,text:w.workText,range:'',scanned:0,note:'',part:wp})}
     for(const f of S.files)if(!f.part)f.part=p;S.files=[...files,...S.files];
-    S.criteria=crit;S.decisions=dec;S.results=r.results?{...r.results,demo:false}:null;
+    S.np=Math.max(npOf(r),npOf(S));S.criteria=crit;S.decisions=dec;S.results=r.results?{...r.results,demo:false}:null;
     S.record={...S.record,...r.record};S.iv={...blank().iv,...(r.iv||{}),a:{...(r.iv?.a||{})}};S.guide=r.guide||S.guide;
     S.meta={...r.meta,...Object.fromEntries(Object.entries(S.meta).filter(([,v])=>v))};
     S.recordId=r.id;workSig='';
-    toast(`أُضيف ${PARTN[p]} إلى تقييم ${r.meta.learner} المحفوظ، فيُحسب الجزءان في تقييم واحد.`);
+    toast(`أُضيف ${PARTN[p]} إلى تقييم ${r.meta.learner} المحفوظ، ${npOf(S)===3?'فتُحسب الأجزاء كلها':'فيُحسب الجزءان'} في تقييم واحد.`);
     renderAssess();save();return true;
   }finally{PATT=null}})();
   return PATT;
@@ -2071,7 +2088,7 @@ $('#b-link').onclick=async()=>{
   if(!res)return;
   const R=parseLink(res);
   if(!R){RB.link.show('وصل رد بلا نتائج. جرّب مرة أخرى.','err');return}
-  S.results=pt?mergeRes(S.results,R,pt,{cut,imgNote}):{...R,cut,imgNote};S.decisions=autoDec(cr,R.byCode,S.decisions);renderCounts();
+  S.results=pt?mergeRes(S.results,R,pt,{cut,imgNote}):{...R,cut,imgNote};S.decisions=autoDec(cr,R.byCode,S.decisions);renderCounts();renderPsel();
   save();RB.link.show(pt?`اكتمل تحليل ${PARTN[pt]}، ووُضعت اقتراحاته كقرارات مبدئية لمعاييره. اقرأها وعدّل ما تريد.`:'اكتمل التحليل، ووُضعت اقتراحاته كقرارات مبدئية لكل المعايير. اقرأها وعدّل ما تريد.');goStep('review');scrollTo(0,$('#gbar').offsetTop-20);
 };
 
@@ -2079,8 +2096,8 @@ $('#b-link').onclick=async()=>{
 function bandBars(cr=S.criteria){const b={P:[0,0],M:[0,0],D:[0,0]};for(const c of cr){const k=band(c.code);if(b[k]){b[k][1]++;if(S.decisions[c.id]?.d==='met')b[k][0]++}}return Object.entries(b).filter(([,v])=>v[1]).map(([k,[a,n]])=>`<div class="bb"><span class="lat">${k}</span><i><s style="width:${Math.round(a/n*100)}%"></s></i><span class="lat">${a}/${n}</span></div>`).join('')}
 function renderGbar(){
   const g=gradeOf(),prov=g.dec<g.n,sp=splitOn(S.criteria)&&g.n;
-  const ptl=g.part?`<p class="gpart">علامة ${PARTN[g.part]} حتى الآن. ${PARTN[3-g.part]} لم يُسلَّم بعد (${arN(g.left,'معيار واحد','معياران','معايير','معياراً')})، وأعلى علامة ممكنة في الواجب كاملاً: <b>${esc(GL[g.max])}</b>.</p>`:sp?`<p class="gpart">العلامة النهائية للواجب كاملاً${Object.keys(S.results?.parts||{}).length>1?'، من الجزئين':''}.</p>`:'';
-  $('#gbar').innerHTML=`<div class="big">${g.g==='-'?'—':esc(g.g)}</div><div><p class="gl">${esc(GL[g.g])} <span class="lat">${esc(GE[g.g])}</span></p>${ptl}<p class="mut">${g.n?`قررتَ ${g.dec} من ${g.n} معايير${g.part?` في ${PARTN[g.part]}`:''}${prov?'. الدرجة مؤقتة: المعيار غير المقرَّر يُحسب غير محقق.':'.'}${autoN(S)?` منها ${nAuto(autoN(S))} من اقتراح الذكاء الاصطناعي لم تراجعها بعد.`:''}`:'أضف المعايير أولاً.'}</p></div><div class="bars" aria-label="المعايير المحققة حسب المستوى">${bandBars(g.part?partCrit(S,g.part):S.criteria)}</div>`;
+  const ptl=g.part?`<p class="gpart">علامة ${pjoin(g.done)} حتى الآن. ${pjoin(g.wait)} ${g.wait.length>1?'لم يُسلَّما':'لم يُسلَّم'} بعد (${arN(g.left,'معيار واحد','معياران','معايير','معياراً')})، وأعلى علامة ممكنة في الواجب كاملاً: <b>${esc(GL[g.max])}</b>.</p>`:sp?`<p class="gpart">العلامة النهائية للواجب كاملاً${(k=>k>2?'، من الأجزاء الثلاثة':k>1?'، من الجزئين':'')(Object.keys(S.results?.parts||{}).length)}.</p>`:'';
+  $('#gbar').innerHTML=`<div class="big">${g.g==='-'?'—':esc(g.g)}</div><div><p class="gl">${esc(GL[g.g])} <span class="lat">${esc(GE[g.g])}</span></p>${ptl}<p class="mut">${g.n?`قررتَ ${g.dec} من ${g.n} معايير${g.part?` في ${pjoin(g.done)}`:''}${prov?'. الدرجة مؤقتة: المعيار غير المقرَّر يُحسب غير محقق.':'.'}${autoN(S)?` منها ${nAuto(autoN(S))} من اقتراح الذكاء الاصطناعي لم تراجعها بعد.`:''}`:'أضف المعايير أولاً.'}</p></div><div class="bars" aria-label="المعايير المحققة حسب المستوى">${bandBars(crOf(S,g))}</div>`;
 }
 const ul=(t,a)=>a?.length?`<h3>${esc(t)}</h3><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
 let CORP='';
@@ -2092,7 +2109,7 @@ function cardHTML(c){
 function renderReview(){
   renderGbar();CORP=corpus();const R=S.results;
   const noC=!S.criteria.length;
-  $('#overall').innerHTML=noC?'<div class="empty"><p>لا توجد معايير بعد، فلا يمكن التحليل ولا اتخاذ القرارات.</p><p>ابدأ من الخطوة الأولى: الصق معايير المهمة أو ارفع موجزها ثم اضغط «استخرج المعايير»، أو اختر معايير محفوظة من القائمة.</p><button type="button" class="btn red" data-go="crit">اذهب إلى خطوة المعايير</button></div>':!R?'<p class="empty">لم يُحلَّل عمل بعد. يمكنك اتخاذ القرارات يدوياً هنا، أو ارجع إلى «عمل الطالب» واضغط «اربط الأدلة واقترح الأحكام».</p>':(R.parts&&Object.keys(R.parts).length>1?[1,2,0].filter(k=>R.parts[k]).map(k=>{const x=R.parts[k];return `<div class="ov"><h3 class="ph">${PARTN[k]}</h3>${x.overall?.summary?`<p>${esc(x.overall.summary)}</p>`:''}${ul('نقاط القوة',x.overall?.strengths)}${ul('ما يحتاج تحسيناً',x.overall?.improvements)}${x.integrity?`<p class="warn"><b>إشارات تستحق التحقق من الأصالة:</b> ${esc(x.integrity)}</p>`:''}${x.cut?'<p class="warn">العمل طويل، فحُلِّل أوله فقط.</p>':''}</div>`}).join(''):`<div class="ov">${R.overall?.summary?`<p>${esc(R.overall.summary)}</p>`:''}${ul('نقاط القوة',R.overall?.strengths)}${ul('ما يحتاج تحسيناً',R.overall?.improvements)}${R.integrity?`<p class="warn"><b>إشارات تستحق التحقق من الأصالة:</b> ${esc(R.integrity)}</p>`:''}${R.cut?'<p class="warn">العمل طويل، فحُلِّل أوله فقط. اختر صفحات أقل لتحليل الباقي.</p>':''}${R.imgNote?`<p class="hint">${esc(R.imgNote)}</p>`:''}</div>`);
+  $('#overall').innerHTML=noC?'<div class="empty"><p>لا توجد معايير بعد، فلا يمكن التحليل ولا اتخاذ القرارات.</p><p>ابدأ من الخطوة الأولى: الصق معايير المهمة أو ارفع موجزها ثم اضغط «استخرج المعايير»، أو اختر معايير محفوظة من القائمة.</p><button type="button" class="btn red" data-go="crit">اذهب إلى خطوة المعايير</button></div>':!R?'<p class="empty">لم يُحلَّل عمل بعد. يمكنك اتخاذ القرارات يدوياً هنا، أو ارجع إلى «عمل الطالب» واضغط «اربط الأدلة واقترح الأحكام».</p>':(R.parts&&Object.keys(R.parts).length>1?[1,2,3,0].filter(k=>R.parts[k]).map(k=>{const x=R.parts[k];return `<div class="ov"><h3 class="ph">${PARTN[k]}</h3>${x.overall?.summary?`<p>${esc(x.overall.summary)}</p>`:''}${ul('نقاط القوة',x.overall?.strengths)}${ul('ما يحتاج تحسيناً',x.overall?.improvements)}${x.integrity?`<p class="warn"><b>إشارات تستحق التحقق من الأصالة:</b> ${esc(x.integrity)}</p>`:''}${x.cut?'<p class="warn">العمل طويل، فحُلِّل أوله فقط.</p>':''}</div>`}).join(''):`<div class="ov">${R.overall?.summary?`<p>${esc(R.overall.summary)}</p>`:''}${ul('نقاط القوة',R.overall?.strengths)}${ul('ما يحتاج تحسيناً',R.overall?.improvements)}${R.integrity?`<p class="warn"><b>إشارات تستحق التحقق من الأصالة:</b> ${esc(R.integrity)}</p>`:''}${R.cut?'<p class="warn">العمل طويل، فحُلِّل أوله فقط. اختر صفحات أقل لتحليل الباقي.</p>':''}${R.imgNote?`<p class="hint">${esc(R.imgNote)}</p>`:''}</div>`);
   $('#rv-list').innerHTML=partRows(S,cardHTML,(p,got)=>`<h3 class="ph">${PARTN[p]}${got?'':' <small>لم يُسلَّم بعد</small>'}</h3>`);
   $$('#overall [data-go]').forEach(b=>b.onclick=()=>{goStep(b.dataset.go);scrollTo(0,$('.steps').offsetTop-10)});
   updAdopt();
@@ -2118,7 +2135,7 @@ function recordParts(){
   const rowOf=c=>{const d=S.decisions[c.id]||{};return[c.code,c.text,DECL[d.d||''],d.note||'']},rows=S.criteria.map(rowOf);
   const grade=gradeLine(G),sp=splitOn(S.criteria);
   const html=`${docHead('سجل قرار التقييم','Assessment Record')}${kvTable(head)}<h4>قرارات المعايير</h4><table ${TB}><thead><tr><th>الرمز</th><th>المعيار</th><th>القرار</th><th>تعليق المقيّم</th></tr></thead><tbody>${partRows(S,c=>{const r=rowOf(c);return `<tr><td class="lat">${esc(r[0])}</td><td>${esc(r[1])}</td><td><b>${esc(r[2])}</b></td><td>${esc(r[3])}</td></tr>`},(p,got)=>`<tr><th colspan="4">${PARTN[p]}${got?'':' — لم يُسلَّم بعد'}</th></tr>`)}</tbody></table><p><b>الدرجة حسب قرارات المقيّم:</b> ${esc(grade)}</p><h4>ملاحظات المقيّم للطالب</h4><p class="pre">${esc(R.feedback||'—')}</p><h4>خطة التحسين</h4><p class="pre">${esc(R.actions||'—')}</p><p><b>مؤهل لإعادة التسليم:</b> ${R.resub?'نعم':'لا'}</p><h4>الإقرارات والتواقيع</h4><table class="sig" ${TB}><tr><th>الطالب</th><td>أقرّ بأن العمل الذي سلّمته من إنتاجي الشخصي، وأنني ذكرت مصادر كل ما استعنت به.</td><td>التوقيع: ${DOTS}<br>التاريخ: ${DOTS}</td></tr><tr><th>المقيّم${m.assessor?`<br>${esc(m.assessor)}`:''}</th><td>أقرّ بأن هذا التقييم تم وفق معايير الوحدة، وأن الأدلة تعود لهذا الطالب.</td><td>التوقيع: ${DOTS}<br>التاريخ: ${DOTS}</td></tr><tr><th>التحقق الداخلي${m.iv?`<br>${esc(m.iv)}`:''}</th><td>☐ أوافق على قرار التقييم &nbsp; ☐ يحتاج إلى إجراء<br>ملاحظات: ${DOTS}${DOTS}</td><td>التوقيع: ${DOTS}<br>التاريخ: ${DOTS}</td></tr></table>`;
-  const text=[m.school||'','سجل قرار التقييم',...head.map(([k,v])=>`${k}: ${v||'—'}`),'',...(sp?[1,2].flatMap(p=>{const cr=partCrit(S,p);return cr.length?[`— ${PARTN[p]}${partIn(S,p)?'':' (لم يُسلَّم بعد)'} —`,...cr.map(c=>{const r=rowOf(c);return`${r[0]} — ${r[2]}${r[3]?` — ${r[3]}`:''}\n   ${r[1]}`})]:[]}):rows.map(r=>`${r[0]} — ${r[2]}${r[3]?` — ${r[3]}`:''}\n   ${r[1]}`)),'',`الدرجة حسب قرارات المقيّم: ${grade}`,'','ملاحظات المقيّم للطالب:',R.feedback||'—','','خطة التحسين:',R.actions||'—','',`مؤهل لإعادة التسليم: ${R.resub?'نعم':'لا'}`,'',`توقيع الطالب: ${DOTS}   توقيع المقيّم: ${DOTS}   توقيع المحقق الداخلي: ${DOTS}`].filter((x,i)=>i||x).join('\n');
+  const text=[m.school||'','سجل قرار التقييم',...head.map(([k,v])=>`${k}: ${v||'—'}`),'',...(sp?partList(S).flatMap(p=>{const cr=partCrit(S,p);return cr.length?[`— ${PARTN[p]}${partIn(S,p)?'':' (لم يُسلَّم بعد)'} —`,...cr.map(c=>{const r=rowOf(c);return`${r[0]} — ${r[2]}${r[3]?` — ${r[3]}`:''}\n   ${r[1]}`})]:[]}):rows.map(r=>`${r[0]} — ${r[2]}${r[3]?` — ${r[3]}`:''}\n   ${r[1]}`)),'',`الدرجة حسب قرارات المقيّم: ${grade}`,'','ملاحظات المقيّم للطالب:',R.feedback||'—','','خطة التحسين:',R.actions||'—','',`مؤهل لإعادة التسليم: ${R.resub?'نعم':'لا'}`,'',`توقيع الطالب: ${DOTS}   توقيع المقيّم: ${DOTS}   توقيع المحقق الداخلي: ${DOTS}`].filter((x,i)=>i||x).join('\n');
   return{html,text};
 }
 const DOC_CSS='body{font-family:Arial,Tahoma,sans-serif;max-width:820px;margin:24px auto;line-height:1.6;color:#111}table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid #999;padding:6px 8px;text-align:right;vertical-align:top}.kv th{width:1%;white-space:nowrap;background:#f3f3f3}.rh{display:flex;align-items:center;gap:16px;border-bottom:3px solid #111;padding-bottom:10px;margin-bottom:12px}.rh img{max-height:64px;max-width:150px}.rs{margin:0;font-weight:bold}h3{margin:0}h4{border-bottom:1.5px solid #111;margin:18px 0 6px}.pre{white-space:pre-wrap}.lat{direction:ltr;unicode-bidi:isolate}.sig td,.sig th{height:60px}';
@@ -2534,11 +2551,11 @@ let btReady=false,tBt;
 function saveBatch(){if(!btReady)return;clearTimeout(tBt);tBt=setTimeout(()=>{WDB.put('batch',BT.filter(x=>x.status!=='reading').map(({_f,...x})=>x)).catch(()=>{})},400)}
 async function restoreBatch(){let a=null;try{a=await WDB.get('batch')}catch{}if(Array.isArray(a)&&!BT.length)BT=a.map(x=>({...x,images:x.images||[],status:x.status==='busy'?'ready':x.status}));btReady=true;renderBatch()}
 function btFiles(x,p){const o=[],b={pages:null,range:'',scanned:0,note:'',part:p};if(x.text.trim())o.push({...b,id:uid(),name:x.file,kind:'txt',text:x.text});if(x.images.length)o.push({...b,id:uid(),name:x.file,kind:'img',text:'',imgs:x.images.map(y=>({blob:y.blob,label:y.label}))});return o}
-function workMerge(w,x,p){const keep=(w?.files||[]).filter(f=>f.part!==p).map(f=>f.part?f:{...f,part:3-p});if(w?.workText?.trim()){const wp=w.wtPart||3-p;if(wp!==p)keep.push({id:uid(),name:`نص ملصق — ${PARTN[wp]}`,kind:'txt',pages:null,text:w.workText,range:'',scanned:0,note:'',part:wp})}return{files:[...keep,...btFiles(x,p)],workText:'',at:Date.now()}}
+function workMerge(w,x,p,od){od=od||(p===1?2:1);const keep=(w?.files||[]).filter(f=>f.part!==p).map(f=>f.part?f:{...f,part:od});if(w?.workText?.trim()){const wp=w.wtPart||od;if(wp!==p)keep.push({id:uid(),name:`نص ملصق — ${PARTN[wp]}`,kind:'txt',pages:null,text:w.workText,range:'',scanned:0,note:'',part:wp})}return{files:[...keep,...btFiles(x,p)],workText:'',at:Date.now()}}
 /* طالب سبق تقييمه في المهمة نفسها: لا يُحلَّل مرتين، إلا إذا كان هذا تسليم الجزء الذي لم يُقيَّم بعد */
 function btPrev(x){
   if(x.status!=='ready')return;x.pn='';const p=splitOn(S.criteria)?S.part||0:0,r=prevRec(x.name,true);if(!r)return;
-  if(p&&splitOn(r.criteria)&&!partIn(r,p)){x.pn=`يُضاف إلى تقييمه المحفوظ ${PARTL[3-p]}`;return}
+  if(p&&splitOn(r.criteria)&&!partIn(r,p)){x.pn=`يُضاف إلى تقييمه المحفوظ${partsDone(r).length?' '+pjoinL(partsDone(r)):''}`;return}
   x.status='done';x.prev=1;x.recId=r.id;x.sug=p?r.grade:gradeCalc(r.criteria,c=>r.results.byCode?.[key(c.code)]?.verdict==='met');WDB.get(r.id).then(w=>{if(!w)WDB.put(r.id,batchWork(x,p))}).catch(()=>{});
 }
 function btRecheck(){for(const x of BT){if(x.status==='done'&&x.prev){x.status='ready';x.prev=0;x.recId='';x.sug=''}btPrev(x)}renderBatch()}
@@ -2557,7 +2574,7 @@ function renderBatch(){
   $('#bt-crit').innerHTML=c.length?`<p><b>${esc([S.meta.unit,S.meta.assign].filter(Boolean).join(' — ')||'مهمة بلا اسم')}</b></p><p class="lat">${c.map(x=>esc(x.code||'?')).join(' · ')}</p><p class="hint">${c.length} معايير من مساحة التقييم${S.results?.demo?' (هذه معايير المثال التوضيحي)':''}.</p>`:'<p class="warn">لا معايير بعد. أضف معايير المهمة في مساحة التقييم أولاً.</p>';
   fillClassSel($('#bt-class'),$('#bt-class').value||S.meta.classId);
   const ST={reading:'يقرأ الملف…',ready:'جاهز للتحليل',busy:'يحلّل…',bad:'',error:'',done:''};
-  $('#bt-rows').innerHTML=BT.length?BT.map(x=>{const r=batchRec(x);const st=x.status==='done'?(r?(r.pending?`${x.prev?'حُلِّل من قبل':'حُلِّل'} — بانتظار قرارك`:(recAuto(r)?`${x.prev?'حُلِّل من قبل':'حُلِّل'} — قرارات مبدئية، راجعها`:(x.prev?'حُلِّل من قبل — قرّرتَ':'قرّرتَ'))):'حُذف من المكتبة'):(ST[x.status]||'')||x.err;const cls=x.status==='bad'||x.status==='error'?'err':x.status==='busy'||x.status==='reading'?'busy':'';const g=r?(r.pending?`مقترح: ${x.sug}`:`${r.part?`الجزء ${r.part}: `:''}${r.grade} (${GL[r.grade]||''})`):'';return `<tr><td><input class="bt-name" data-bn="${esc(x.id)}" value="${esc(x.name)}" aria-label="اسم الطالب" ${x.status==='done'?'disabled':''}></td><td>${(x.fl?x.fl.map(y=>y.n):[x.file]).map(fnm).join('، ')}${x.note?`<br><span class="hint">${esc(x.note)}</span>`:''}${x.pn&&x.status!=='done'?`<br><span class="hint">${esc(x.pn)}</span>`:''}</td><td><span class="st ${cls}">${esc(st)}</span></td><td class="lat">${esc(g)}</td><td>${r?`<button type="button" class="link" data-rv="${esc(x.id)}">${r.pending||recAuto(r)?'راجع وقرّر':'افتح'}</button>${btCtl||x.status!=='done'?'':` &nbsp; <button type="button" class="link" data-redo="${esc(x.id)}">أعد التحليل</button>`}`:x.status==='busy'?'':`<button type="button" class="link" data-rm="${esc(x.id)}">أزل</button>`}</td></tr>`}).join(''):'<tr><td class="empty" colspan="5">لم تُرفع أعمال بعد.</td></tr>';
+  $('#bt-rows').innerHTML=BT.length?BT.map(x=>{const r=batchRec(x);const st=x.status==='done'?(r?(r.pending?`${x.prev?'حُلِّل من قبل':'حُلِّل'} — بانتظار قرارك`:(recAuto(r)?`${x.prev?'حُلِّل من قبل':'حُلِّل'} — قرارات مبدئية، راجعها`:(x.prev?'حُلِّل من قبل — قرّرتَ':'قرّرتَ'))):'حُذف من المكتبة'):(ST[x.status]||'')||x.err;const cls=x.status==='bad'||x.status==='error'?'err':x.status==='busy'||x.status==='reading'?'busy':'';const g=r?(r.pending?`مقترح: ${x.sug}`:`${recDone(r).length?`${pnum(recDone(r))}: `:''}${r.grade} (${GL[r.grade]||''})`):'';return `<tr><td><input class="bt-name" data-bn="${esc(x.id)}" value="${esc(x.name)}" aria-label="اسم الطالب" ${x.status==='done'?'disabled':''}></td><td>${(x.fl?x.fl.map(y=>y.n):[x.file]).map(fnm).join('، ')}${x.note?`<br><span class="hint">${esc(x.note)}</span>`:''}${x.pn&&x.status!=='done'?`<br><span class="hint">${esc(x.pn)}</span>`:''}</td><td><span class="st ${cls}">${esc(st)}</span></td><td class="lat">${esc(g)}</td><td>${r?`<button type="button" class="link" data-rv="${esc(x.id)}">${r.pending||recAuto(r)?'راجع وقرّر':'افتح'}</button>${btCtl||x.status!=='done'?'':` &nbsp; <button type="button" class="link" data-redo="${esc(x.id)}">أعد التحليل</button>`}`:x.status==='busy'?'':`<button type="button" class="link" data-rm="${esc(x.id)}">أزل</button>`}</td></tr>`}).join(''):'<tr><td class="empty" colspan="5">لم تُرفع أعمال بعد.</td></tr>';
   const ready=BT.filter(x=>x.status==='ready'||x.status==='error').length,done=BT.filter(x=>x.status==='done').length;
   $('#bt-stats').textContent=BT.length?`${BT.length} ملفات · ${ready} جاهزة للتحليل · ${done} حُلِّلت${QUOTA?` · باقي لك اليوم ${QUOTA.remaining}`:''}`:'';
   $('#bt-go').disabled=!ready||!!btCtl;$('#bt-clear').disabled=!!btCtl;
@@ -2616,8 +2633,8 @@ $('#bt-go').onclick=async()=>{
       if(old&&pt){btMergePart(old,rec,R,pt,cut);rec=old}
       else if(old){const dec=Object.values(old.decisions||{}).some(d=>d.d);Object.assign(old,{savedAt:Date.now(),meta:{...old.meta,...rec.meta,email:old.meta?.email||rec.meta.email},guide:rec.guide,results:rec.results,pending:!dec},dec?{}:{criteria:rec.criteria});if(S.recordId===old.id){S.results={...R,cut};save()}rec=old}
       else L.records.unshift(rec);
-      rec.decisions=autoDec(pt?partCrit(rec,pt):rec.criteria,R.byCode,rec.decisions);{const G=gradeOf(rec);rec.grade=G.g;if(G.part)rec.part=G.part;else delete rec.part}rec.pending=false;if(S.recordId===rec.id){S.decisions=JSON.parse(JSON.stringify(rec.decisions));save()}
-      saveLib();x.recId=rec.id;x.prev=0;x.pn='';(pt?WDB.get(rec.id).catch(()=>null).then(w=>WDB.put(rec.id,workMerge(w,x,pt))):WDB.put(rec.id,batchWork(x))).catch(()=>{});x.sug=rec.grade;x.status='done';ok++;
+      rec.decisions=autoDec(pt?partCrit(rec,pt):rec.criteria,R.byCode,rec.decisions);{const G=gradeOf(rec);rec.grade=G.g;if(G.np)rec.np=Math.max(G.np,rec.np||0,npOf(S));if(G.part){rec.part=G.done;rec.wait=G.wait}else{delete rec.part;delete rec.wait}}rec.pending=false;if(S.recordId===rec.id){S.decisions=JSON.parse(JSON.stringify(rec.decisions));save()}
+      saveLib();x.recId=rec.id;x.prev=0;x.pn='';(pt?WDB.get(rec.id).catch(()=>null).then(w=>WDB.put(rec.id,workMerge(w,x,pt,partsDone(rec).find(k=>k!==pt)))):WDB.put(rec.id,batchWork(x))).catch(()=>{});x.sug=rec.grade;x.status='done';ok++;
     }catch(e){
       if(e?.code==='cancelled'){x.status='ready';break}
       x.status='error';x.err=ERR[e?.code]||ERR.upstream_error;fail++;
@@ -2644,7 +2661,7 @@ $('#b-next').onclick=async()=>{
   if(S.results?.demo){clearImgs();S=blank();renderAssess();save();return}
   const dirty=Object.values(S.decisions).some(d=>d.d)||S.files.length||S.workText.trim();
   if(dirty&&!S.recordId&&!(await confirmBox('لم تكتب اسم الطالب، فلم يُحفظ عمله في المكتبة. هل تنتقل للطالب التالي دون حفظ؟','انتقل دون حفظ')))return;
-  const keep={criteria:S.criteria,guide:S.guide,critSrc:S.critSrc,meta:{...S.meta,learner:'',email:'',emailAuto:false},deep:S.deep,part:S.part};
+  const keep={criteria:S.criteria,guide:S.guide,critSrc:S.critSrc,meta:{...S.meta,learner:'',email:'',emailAuto:false},deep:S.deep,part:S.part,np:S.np||0};
   clearImgs();S={...blank(),...keep,step:'work'};S.record.gender=blank().record.gender;renderAssess();save();$('#m-learner').focus();
 };
 $$('.steps [data-step]').forEach(b=>b.onclick=()=>goStep(b.dataset.step));
@@ -2684,12 +2701,12 @@ async function openRecord(r,text=''){
   if(dirty&&!(await confirmBox('في مساحة التقييم عمل بلا اسم طالب، فلم يُحفظ في المكتبة. فتح هذا التقييم يمسحه. متابعة؟','افتح')))return;
   let w=null;try{w=await WDB.get(r.id)}catch{}
   clearImgs();const b=blank();
-  S={...b,meta:{...b.meta,...r.meta},criteria:r.criteria.map(c=>({...c})),decisions:JSON.parse(JSON.stringify(r.decisions||{})),results:r.results?{...r.results,demo:false}:null,record:{...b.record,...r.record},iv:{...b.iv,...(r.iv||{}),a:{...(r.iv?.a||{})}},guide:r.guide||'',workText:text,recordId:r.id,step:'review',brief:S.brief,biv:S.biv,part:keepPart};
+  S={...b,meta:{...b.meta,...r.meta},criteria:r.criteria.map(c=>({...c})),decisions:JSON.parse(JSON.stringify(r.decisions||{})),results:r.results?{...r.results,demo:false}:null,record:{...b.record,...r.record},iv:{...b.iv,...(r.iv||{}),a:{...(r.iv?.a||{})}},guide:r.guide||'',workText:text,recordId:r.id,step:'review',brief:S.brief,biv:S.biv,part:keepPart,np:r.np||0};
   if(w)workLoad(w);else workSig='';
-  {const sg=stageOf(S);S.part=sg?3-sg:splitOn(S.criteria)?S.part||0:0}
+  {const sg=stageOf(S);S.part=sg.length?partsUsed(S).find(p=>!sg.includes(p)):splitOn(S.criteria)?Math.min(S.part||0,npOf(S)):0}
   save();location.hash='#assess';route();scrollTo(0,0);
 }
-const gradeCell=r=>r.pending?(r.results?'بانتظار قرارك':'لم يُحلَّل بعد'):`${r.part?`الجزء ${r.part}: `:''}${GL[r.grade]||r.grade}${recAuto(r)?' · مبدئية':''}${r.part?` · ينتظر الجزء ${3-r.part}`:''}`;
+const gradeCell=r=>r.pending?(r.results?'بانتظار قرارك':'لم يُحلَّل بعد'):`${recDone(r).length?`${pnum(recDone(r))}: `:''}${GL[r.grade]||r.grade}${recAuto(r)?' · مبدئية':''}${recWait(r).length?` · ينتظر ${pnum(recWait(r))}`:''}`;
 function renderRecs(){
   const cls=$('#r-class').value||'*',q=$('#r-q').value.trim(),sf=$('#r-st').value;
   const rs=L.records.filter(r=>(cls==='*'||r.meta.classId===cls)&&(!q||[r.meta.learner,r.meta.unit,r.meta.assign].join(' ').includes(q))&&(!sf||recSt(r)===sf));
@@ -2926,8 +2943,8 @@ function mailHTML(st,C){
 const OWA_MAX=20000;
 function mailText(st,lv=0){
   const G=gradeOf(st),g=G.g,R=st.results,m=me(),au=autoN(st),cut=(x,n)=>{x=String(x||'').replace(/\s+/g,' ').trim();return x.length>n?x.slice(0,n-1)+'…':x};
-  const o=[st.meta.learner?`مرحباً ${st.meta.learner}،`:'مرحباً،','',`هذا تقييم عملك${st.meta.unit?` في ${st.meta.unit}`:''}${st.meta.assign?` (${st.meta.assign})`:''}.`,'',`الدرجة: ${GL[g]||g}${GE[g]?` (${GE[g]})`:''}${G.part?` — ${PARTN[G.part]} فقط`:''}${au?' — مبدئية':G.dec<G.n?' — مؤقتة':''}`,...(G.part?[`${PARTN[3-G.part]} لم يُسلَّم بعد، والعلامة النهائية بعد تسليمه.`]:[]),'','المعايير:'];
-  for(const c of G.part?partCrit(st,G.part):st.criteria||[]){const d=st.decisions?.[c.id]||{},r=R?.byCode?.[key(c.code)],ok=d.d==='met';
+  const o=[st.meta.learner?`مرحباً ${st.meta.learner}،`:'مرحباً،','',`هذا تقييم عملك${st.meta.unit?` في ${st.meta.unit}`:''}${st.meta.assign?` (${st.meta.assign})`:''}.`,'',`الدرجة: ${GL[g]||g}${GE[g]?` (${GE[g]})`:''}${G.part?` — ${pjoin(G.done)} فقط`:''}${au?' — مبدئية':G.dec<G.n?' — مؤقتة':''}`,...(G.part?[G.wait.length>1?`${pjoin(G.wait)} لم يُسلَّما بعد، والعلامة النهائية بعد تسليمهما.`:`${PARTN[G.wait[0]]} لم يُسلَّم بعد، والعلامة النهائية بعد تسليمه.`]:[]),'','المعايير:'];
+  for(const c of crOf(st,G)){const d=st.decisions?.[c.id]||{},r=R?.byCode?.[key(c.code)],ok=d.d==='met';
     o.push(`${ok?'✅':d.d==='not'?'⬜':'•'} ${c.code||''} — ${ok?'محقق':d.d==='not'?'لم يتحقق بعد':'لم يُقرَّر بعد'}`);
     if(lv<3){const n=d.note||(!ok&&r?.gaps)||'';if(n)o.push(`      ${d.note?'':'الناقص: '}${cut(n,lv<2?260:110)}`)}}
   const ov=R?.overall;
@@ -3225,7 +3242,7 @@ const UI=()=>ls.get(KU)||{};
 function gw(f,m){return m}
 function bareName(n){return String(n||'').replace(/^\s*(أ\.|أ\s|الأستاذة?\s|المعلمة?\s)\s*/,'').trim()}
 const recSt=r=>r.pending?(r.results?'wait':'new'):recAuto(r)?'wait':r.sentAt?'sent':'ok';
-function pill(r){const s=recSt(r),G=(r.part?`الجزء ${r.part}: `:'')+esc(GL[r.grade]||r.grade||'');return(s==='new'?'<span class="pill">لم يُحلَّل بعد</span>':r.pending?'<span class="pill p-wait">بانتظار قرارك</span>':s==='wait'?`<span class="pill p-wait">${G} · مبدئية</span>`:s==='sent'?`<span class="pill p-sent">${G} · أُرسل ✓</span>`:`<span class="pill p-ok">${G} · معتمد</span>`)+(r.part&&!r.pending&&s!=='new'?` <span class="pill p-wait">ينتظر الجزء ${3-r.part}</span>`:'')}
+function pill(r){const s=recSt(r),G=(recDone(r).length?`${pnum(recDone(r))}: `:'')+esc(GL[r.grade]||r.grade||'');return(s==='new'?'<span class="pill">لم يُحلَّل بعد</span>':r.pending?'<span class="pill p-wait">بانتظار قرارك</span>':s==='wait'?`<span class="pill p-wait">${G} · مبدئية</span>`:s==='sent'?`<span class="pill p-sent">${G} · أُرسل ✓</span>`:`<span class="pill p-ok">${G} · معتمد</span>`)+(recWait(r).length&&!r.pending&&s!=='new'?` <span class="pill p-wait">ينتظر ${pnum(recWait(r))}</span>`:'')}
 const AVC=[['--cor-s','--cor-t'],['--sky-s','--sky-t'],['--gold-s','--gold-t'],['--mint-s','--mint-t'],['--lil-s','--lil-t']];
 function avatar(n){n=String(n||'').trim();let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))%997;return `<span class="nm"><i aria-hidden="true">${esc(n[0]||'؟')}</i>${esc(n)}</span>`}
 function addWork(d,n){d=new Date(d);d.setHours(12,0,0,0);let k=0;while(k<n){d.setDate(d.getDate()+1);const w=d.getDay();if(w!==5&&w!==6)k++}return d}
@@ -3263,7 +3280,7 @@ function renderHome(){
   const go=o=>esc(JSON.stringify(o));
   $('#h-kpi').innerHTML=[['wait','بانتظار مراجعتك','var(--gold)'],['ok','معتمدة ولم تُرسل','var(--mint)'],['sent','أُرسلت للطلاب','var(--sky)'],['new','لم تُحلَّل بعد','var(--line2)']].map(([k,l,c])=>`<li><button type="button" data-hgo="${go({tab:'recs',st:k})}"><em style="--c:${c}"></em><span>${l}</span><b class="${cnt[k]?'':'z'}">${cnt[k]}</b></button></li>`).join('');
   const dueOf=(cid,task)=>dueList().filter(d=>d.cid===cid&&dueK(d.task)===dueK(task)).sort((a,b)=>(a.part||0)-(b.part||0)),dueRow=(d,c)=>`<div class="cls-t"><div class="cls-h"><b>${esc(d.task)}</b><span>لم يُقيَّم أحد بعد</span></div><div class="cls-d">${dueBits(d,c,d.task)}</div></div>`;
-  const taskRow=o=>{const p=x=>(x/o.n*100).toFixed(1),c=L.classes.find(x=>x.id===o.cid),d=c&&dueOf(c.id,o.task),db=c?(d?.length?d.map(x=>dueBits(x,c,o.task)).join('')+dueMore(d,c,o.task):(o.sent<o.n||dueMiss(c,o.task).length)&&(c.students||[]).length?dueBits(null,c,o.task):''):'';return`<div class="cls-t"><div class="cls-h"><b>${esc(o.task||'مهمة بلا اسم')}</b><span>${stu(o.n)}</span></div>${db?`<div class="cls-d">${db}</div>`:''}<div class="prog" role="img" aria-label="معتمد ${o.ok}، بانتظار المراجعة ${o.wait}، لم يُحلَّل ${o.nw}"><i style="width:${p(o.ok)}%;background:var(--mint)"></i><i style="width:${p(o.wait)}%;background:var(--gold)"></i><i style="width:${p(o.nw)}%;background:var(--line)"></i></div><div class="legend"><em style="--c:var(--mint)">معتمد ${o.ok}</em><em style="--c:var(--gold)">بانتظار المراجعة ${o.wait}</em>${o.nw?`<em style="--c:var(--line)">لم يُحلَّل ${o.nw}</em>`:''}<em style="--c:var(--sky)">أُرسل ${o.sent}</em>${o.pt?`<em style="--c:var(--line2)">ينتظر جزءاً ثانياً ${o.pt}</em>`:''}<span class="acts2"><button type="button" class="link" data-hgo="${go({tab:'recs',cls:o.cid})}">التقييمات</button><button type="button" class="link" data-hgo="${go({tab:'trk',cls:o.cid,task:o.task})}">جدول المتابعة</button></span></div></div>`};
+  const taskRow=o=>{const p=x=>(x/o.n*100).toFixed(1),c=L.classes.find(x=>x.id===o.cid),d=c&&dueOf(c.id,o.task),db=c?(d?.length?d.map(x=>dueBits(x,c,o.task)).join('')+dueMore(d,c,o.task):(o.sent<o.n||dueMiss(c,o.task).length)&&(c.students||[]).length?dueBits(null,c,o.task):''):'';return`<div class="cls-t"><div class="cls-h"><b>${esc(o.task||'مهمة بلا اسم')}</b><span>${stu(o.n)}</span></div>${db?`<div class="cls-d">${db}</div>`:''}<div class="prog" role="img" aria-label="معتمد ${o.ok}، بانتظار المراجعة ${o.wait}، لم يُحلَّل ${o.nw}"><i style="width:${p(o.ok)}%;background:var(--mint)"></i><i style="width:${p(o.wait)}%;background:var(--gold)"></i><i style="width:${p(o.nw)}%;background:var(--line)"></i></div><div class="legend"><em style="--c:var(--mint)">معتمد ${o.ok}</em><em style="--c:var(--gold)">بانتظار المراجعة ${o.wait}</em>${o.nw?`<em style="--c:var(--line)">لم يُحلَّل ${o.nw}</em>`:''}<em style="--c:var(--sky)">أُرسل ${o.sent}</em>${o.pt?`<em style="--c:var(--line2)">ينتظر جزءاً آخر ${o.pt}</em>`:''}<span class="acts2"><button type="button" class="link" data-hgo="${go({tab:'recs',cls:o.cid})}">التقييمات</button><button type="button" class="link" data-hgo="${go({tab:'trk',cls:o.cid,task:o.task})}">جدول المتابعة</button></span></div></div>`};
   const SC={wait:'var(--gold)',ok:'var(--mint)',sent:'var(--sky)',new:'var(--line2)'},STT={wait:'بانتظار مراجعتك',ok:'معتمد ولم يُرسل',sent:'أُرسل له التقييم',new:'لم يُحلَّل بعد'};
   const last=c=>Math.max(0,...R.filter(r=>r.meta.classId===c.id).map(r=>r.savedAt||0)),CL=[...L.classes].sort((a,b)=>last(b)-last(a));
   let dots=false;
@@ -3329,7 +3346,7 @@ document.addEventListener('click',e=>{
 });
 
 /* WhatsApp summary */
-function waText(st){const G=gradeOf(st),met=[],no=[];for(const c of G.part?partCrit(st,G.part):st.criteria||[])(st.decisions?.[c.id]?.d==='met'?met:no).push(c.code||'?');const fb=String(st.record?.feedback||'').trim();return[`*مِحَكّ — نتيجة التقييم*`,`${st.record?.gender==='f'?'الطالبة':'الطالب'}: ${st.meta?.learner||'—'}`,`المهمة: ${[st.meta?.unit,st.meta?.assign].filter(Boolean).join(' — ')||'—'}`,`الدرجة: ${GL[G.g]||G.g}${G.part?` — ${PARTN[G.part]} فقط`:''}${autoN(st)?' (مبدئية)':G.dec<G.n?' (مؤقتة)':''}`,G.part?`${PARTN[3-G.part]}: لم يُسلَّم بعد`:'',met.length?`✅ المعايير المحققة: ${met.join('، ')}`:'',no.length?`⬜ لم تتحقق بعد: ${no.join('، ')}`:'',fb?`\n${gw('ملاحظات المعلّمة','ملاحظات المعلّم')}:\n${fb.length>700?fb.slice(0,700)+'…':fb}`:''].filter(Boolean).join('\n')}
+function waText(st){const G=gradeOf(st),met=[],no=[];for(const c of crOf(st,G))(st.decisions?.[c.id]?.d==='met'?met:no).push(c.code||'?');const fb=String(st.record?.feedback||'').trim();return[`*مِحَكّ — نتيجة التقييم*`,`${st.record?.gender==='f'?'الطالبة':'الطالب'}: ${st.meta?.learner||'—'}`,`المهمة: ${[st.meta?.unit,st.meta?.assign].filter(Boolean).join(' — ')||'—'}`,`الدرجة: ${GL[G.g]||G.g}${G.part?` — ${pjoin(G.done)} فقط`:''}${autoN(st)?' (مبدئية)':G.dec<G.n?' (مؤقتة)':''}`,G.part?`${pjoin(G.wait)}: ${G.wait.length>1?'لم يُسلَّما':'لم يُسلَّم'} بعد`:'',met.length?`✅ المعايير المحققة: ${met.join('، ')}`:'',no.length?`⬜ لم تتحقق بعد: ${no.join('، ')}`:'',fb?`\n${gw('ملاحظات المعلّمة','ملاحظات المعلّم')}:\n${fb.length>700?fb.slice(0,700)+'…':fb}`:''].filter(Boolean).join('\n')}
 function waURL(st){return 'https://wa.me/?text='+encodeURIComponent(waText(st))}
 $$('[data-warv]').forEach(b=>b.onclick=()=>{flush();if(S.results?.demo){toast('هذا مثال توضيحي. ابدأ تقييماً حقيقياً أولاً.');return}if(!S.criteria.length){toast('أضف المعايير أولاً.');return}window.open(waURL(S),'_blank','noopener')});
 
@@ -3480,7 +3497,7 @@ function dueRel(k){return k===0?'اليوم':k===1?'غداً':k===2?'بعد يو
 function dueTask(task){const r=L.records.find(x=>dueK(taskKey(x))===dueK(task));return r?taskKey(r):dueK(task)}
 function dueMiss(c,task,p){const has=new Set(L.records.filter(r=>r.meta.classId===c.id&&dueK(taskKey(r))===dueK(task)&&(!p||!splitOn(r.criteria)||partIn(r,p))).map(r=>nName(r.meta.learner)));return(c.students||[]).filter(s=>!has.has(nName(s.name)))}
 /* واجب مقسوم له موعد لجزء واحد فقط: رابط لموعد الجزء الآخر */
-function dueMore(ds,c,task){if(!c||ds.some(d=>!d.part)||!(ds.some(d=>d.part)||L.records.some(r=>r.meta.classId===c.id&&dueK(taskKey(r))===dueK(task)&&splitOn(r.criteria))))return'';return[1,2].filter(p=>!ds.some(d=>d.part===p)).map(p=>`<button type="button" class="link dadd" data-dueadd="${esc(c.id)}" data-duetask="${esc(task)}" data-duepart="${p}">حدّد موعد ${PARTN[p]}</button>`).join('')}
+function dueMore(ds,c,task){if(!c||ds.some(d=>!d.part)||!(ds.some(d=>d.part)||L.records.some(r=>r.meta.classId===c.id&&dueK(taskKey(r))===dueK(task)&&splitOn(r.criteria))))return'';const n=Math.max(2,...ds.map(d=>d.part||0),...L.records.filter(r=>r.meta.classId===c.id&&dueK(taskKey(r))===dueK(task)).map(npOf));return[1,2,3].slice(0,n).filter(p=>!ds.some(d=>d.part===p)).map(p=>`<button type="button" class="link dadd" data-dueadd="${esc(c.id)}" data-duetask="${esc(task)}" data-duepart="${p}">حدّد موعد ${PARTN[p]}</button>`).join('')}
 function dueBits(d,c,task){
   if(!d)return c?`<button type="button" class="link dadd" data-dueadd="${esc(c.id)}" data-duetask="${esc(task)}">حدّد موعد التسليم</button>`:'';
   const k=dueIn(d.date),day=dueDay(d.date),miss=c?dueMiss(c,d.task,d.part):[];
